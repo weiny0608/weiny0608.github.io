@@ -1,6 +1,19 @@
 {
-  "updatedAt": "2026-11-24T21:28:04+00:00",
+  "updatedAt": "2026-12-01T00:18:47+00:00",
   "results": [
+    {
+      "symbol": "WMT",
+      "reportDate": "2026-11-30",
+      "periodEnd": "2026-10-31",
+      "quarter": "Q3 FY2027",
+      "revenue": 188835000000,
+      "eps": 0.62,
+      "currency": "USD",
+      "accounting": "GAAP",
+      "epsBasis": "share",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/wmt-20261031.htm",
+      "sourceName": "SEC Form 10-Q"
+    },
     {
       "symbol": "WDAY",
       "reportDate": "2026-11-24",
@@ -975,19 +988,6 @@
       "epsBasis": "share",
       "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-08022026x8kxex99.htm",
       "sourceName": "SEC Form 8-K"
-    },
-    {
-      "symbol": "WMT",
-      "reportDate": "2026-08-28",
-      "periodEnd": "2026-07-31",
-      "quarter": "Q2 FY2027",
-      "revenue": 187937000000,
-      "eps": 0.8,
-      "currency": "USD",
-      "accounting": "GAAP",
-      "epsBasis": "share",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/wmt-20260731.htm",
-      "sourceName": "SEC Form 10-Q"
     },
     {
       "symbol": "MRVL",
@@ -3087,19 +3087,19 @@
     },
     {
       "symbol": "WMT",
-      "reportDate": "2026-08-28",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/wmt-20260731.htm",
+      "reportDate": "2026-11-30",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/wmt-20261031.htm",
       "sourceName": "SEC Form 10-Q",
       "currency": "USD",
       "accounting": "GAAP",
       "capexBasis": "ppe",
       "reportedPeriod": {
         "periodStart": "2026-02-01",
-        "periodEnd": "2026-07-31",
+        "periodEnd": "2026-10-31",
         "periodType": "ytd",
-        "operatingCashFlow": 19710000000,
-        "capitalExpenditure": 14181000000,
-        "value": 5529000000
+        "operatingCashFlow": 29436000000,
+        "capitalExpenditure": 22621000000,
+        "value": 6815000000
       },
       "supportingSources": [
         {
@@ -3108,12 +3108,12 @@
           "sourceName": "SEC Form 10-K"
         }
       ],
-      "periodStart": "2025-08-01",
-      "periodEnd": "2026-07-31",
+      "periodStart": "2025-11-01",
+      "periodEnd": "2026-10-31",
       "periodType": "ttm",
-      "operatingCashFlow": 42923000000,
-      "capitalExpenditure": 29414000000,
-      "value": 13509000000
+      "operatingCashFlow": 43549000000,
+      "capitalExpenditure": 30636000000,
+      "value": 12913000000
     },
     {
       "symbol": "XOM",
@@ -4475,15 +4475,15 @@
       "currency": "USD",
       "epsBasis": "share",
       "accounting": "GAAP",
-      "periodEnd": "2026-07-31",
-      "reportDate": "2026-08-28",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/wmt-20260731.htm",
+      "periodEnd": "2026-10-31",
+      "reportDate": "2026-11-30",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/wmt-20261031.htm",
       "sourceName": "SEC Form 10-Q",
-      "periodStart": "2025-08-01",
-      "eps": 2.7594,
+      "periodStart": "2025-11-01",
+      "eps": 2.6148,
       "method": "calculated_ttm",
-      "netIncome": 22076000000,
-      "weightedShares": 8000180822,
+      "netIncome": 20878000000,
+      "weightedShares": 7984602740,
       "supportingSources": [
         {
           "reportDate": "2026-03-13",
@@ -4491,8 +4491,8 @@
           "sourceName": "SEC Form 10-K"
         },
         {
-          "reportDate": "2025-08-29",
-          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000137/wmt-20250731.htm",
+          "reportDate": "2025-12-03",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000191/wmt-20251031.htm",
           "sourceName": "SEC Form 10-Q"
         }
       ]
@@ -15337,33 +15337,33 @@
     },
     {
       "symbol": "WMT",
-      "periodEnd": "2026-07-31",
+      "periodEnd": "2026-10-31",
       "eps": {
         "symbol": "WMT",
         "currency": "USD",
         "epsBasis": "share",
         "accounting": "GAAP",
         "method": "historical_diluted_eps_growth",
-        "periodEnd": "2026-07-31",
-        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/wmt-20260731.htm",
+        "periodEnd": "2026-10-31",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/wmt-20261031.htm",
         "sourceName": "SEC Form 10-Q",
-        "reportDate": "2026-08-28",
-        "baseEps": 2.7594,
+        "reportDate": "2026-11-30",
+        "baseEps": 2.6148,
         "baseFiscalYear": 2026,
-        "basePeriodEnd": "2026-07-31",
+        "basePeriodEnd": "2026-10-31",
         "basePeriodType": "ttm",
         "growthRate": 0.132877,
         "annualChange": null,
         "years": {
-          "2027": 2.94,
-          "2028": 3.33,
-          "2029": 3.77
+          "2027": 2.7,
+          "2028": 3.06,
+          "2029": 3.46
         },
         "supportingSources": [
           {
-            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/wmt-20260731.htm",
+            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/wmt-20261031.htm",
             "sourceName": "SEC Form 10-Q",
-            "reportDate": "2026-08-28"
+            "reportDate": "2026-11-30"
           },
           {
             "sourceUrl": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm",
@@ -15371,9 +15371,9 @@
             "reportDate": "2026-03-13"
           },
           {
-            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000137/wmt-20250731.htm",
+            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000191/wmt-20251031.htm",
             "sourceName": "SEC Form 10-Q",
-            "reportDate": "2025-08-29"
+            "reportDate": "2025-12-03"
           }
         ],
         "history": [
@@ -15406,21 +15406,21 @@
       "revenue": {
         "currency": "USD",
         "accounting": "GAAP",
-        "periodEnd": "2026-07-31",
+        "periodEnd": "2026-10-31",
         "baseFiscalYear": 2026,
-        "basePeriodEnd": "2026-07-31",
+        "basePeriodEnd": "2026-10-31",
         "basePeriodType": "ttm",
         "reportDate": "2026-03-13",
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm",
         "sourceName": "SEC Form 10-K",
         "supportingSources": [
           {
-            "reportDate": "2026-08-28",
-            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/wmt-20260731.htm",
+            "reportDate": "2026-11-30",
+            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/wmt-20261031.htm",
             "sourceName": "SEC Form 10-Q"
           }
         ],
-        "baseValue": 735840000000,
+        "baseValue": 745179000000,
         "growthRate": 0.05070009643201545,
         "method": "annual_revenue_growth",
         "history": [
@@ -15441,32 +15441,32 @@
           }
         ],
         "years": {
-          "2027": 754428556610,
-          "2028": 792678157181,
-          "2029": 832867016189
+          "2027": 754544922817,
+          "2028": 792800423166,
+          "2029": 832995481072
         }
       },
       "fcf": {
         "currency": "USD",
         "accounting": "GAAP",
-        "periodEnd": "2026-07-31",
+        "periodEnd": "2026-10-31",
         "baseFiscalYear": 2026,
         "sourceName": "SEC Form 10-K",
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm",
         "reportDate": "2026-03-13",
-        "basePeriodEnd": "2026-07-31",
+        "basePeriodEnd": "2026-10-31",
         "basePeriodType": "ttm",
-        "baseValue": 13509000000,
+        "baseValue": 12913000000,
         "supportingSources": [
           {
-            "reportDate": "2026-08-28",
-            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/wmt-20260731.htm",
+            "reportDate": "2026-11-30",
+            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/wmt-20261031.htm",
             "sourceName": "SEC Form 10-Q"
           },
           {
-            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/wmt-20260731.htm",
+            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/wmt-20261031.htm",
             "sourceName": "SEC Form 10-Q",
-            "reportDate": "2026-08-28"
+            "reportDate": "2026-11-30"
           }
         ],
         "capexBasis": "ppe",
@@ -15499,9 +15499,9 @@
           }
         ],
         "years": {
-          "2027": 14905926964,
-          "2028": 15661658898,
-          "2029": 16455706515
+          "2027": 14908226116,
+          "2028": 15664074618,
+          "2029": 16458244712
         }
       }
     },
