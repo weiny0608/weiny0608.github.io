@@ -1,5 +1,5 @@
 {
-  "state": "ok",
-  "last_attempt_at": "2026-12-04T04:45:59Z",
-  "message": "Updated 8 official meetings; data as of 2026-12-02"
+  "state": "error",
+  "last_attempt_at": "2026-12-05T12:13:32Z",
+  "message": "Timed out loading official CME probability downloads"
 }
