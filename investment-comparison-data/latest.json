@@ -1,6 +1,6 @@
 {
   "schema": "company-comparison-feed.v1",
-  "checkedAt": "2026-12-06T20:39:48.066Z",
+  "checkedAt": "2026-12-07T02:38:08.593Z",
   "companies": [
     {
       "ticker": "MSFT",
@@ -1591,13 +1591,13 @@
     "updatedAt": "2026-12-05T11:39:30+08:00"
   },
   "treasury": {
-    "yieldPct": 5.016,
-    "observedAt": "2026-12-04T17:05:00.000-0500"
+    "yieldPct": 5.036,
+    "observedAt": "2026-12-06T21:37:51.000-0500"
   },
   "sourceStatus": {
     "valuation": "來源模型，資料期間未提供",
     "financials": "原工具財務模型，資料期間未提供",
-    "quotes": "20/20 檔取得帶時間報價",
+    "quotes": "1/20 檔取得帶時間報價",
     "earnings": "2026-12-05T11:39:30+08:00",
     "macro": "2026-12-05T11:39:30+08:00"
   },
