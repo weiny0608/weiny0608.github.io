@@ -677,49 +677,14 @@
   window.EARNINGS_HUB = JSON.parse(JSON.stringify(EARNINGS_HUB_SNAPSHOT));
 
   // 自動檢核並推進六大總經指標之發布日 (releaseDate) 與下次發布日 (nextReleaseDate)
-  function resolveMacroReleaseSchedule(ind, todayStr, forceAdvanceReleaseDate) {
-    if (!ind || !ind.id) return;
-    const sched = Array.isArray(ind.releaseSchedule) && ind.releaseSchedule.length > 0
-      ? ind.releaseSchedule.slice().sort()
-      : (MACRO_RELEASE_SCHEDULES[ind.id] ? MACRO_RELEASE_SCHEDULES[ind.id].slice().sort() : []);
-    if (sched.length === 0) return;
-    ind.releaseSchedule = sched;
-
-    const pastOrToday = sched.filter(d => d <= todayStr);
-    const futureDates = sched.filter(d => d >= todayStr);
-
-    if (forceAdvanceReleaseDate || !ind.nextReleaseDate || ind.nextReleaseDate < todayStr) {
-      if (pastOrToday.length > 0) {
-        const latestIso = pastOrToday[pastOrToday.length - 1];
-        ind.releaseDate = `${latestIso.slice(5, 7)}/${latestIso.slice(8, 10)}`;
-      }
-      const strictFuture = sched.filter(d => d > todayStr);
-      if (strictFuture.length > 0) {
-        ind.nextReleaseDate = strictFuture[0];
-      } else {
-        const parts = sched[sched.length - 1].split('-').map(Number);
-        const dt = new Date(parts[0], parts[1] - 1, parts[2]);
-        while (dt.toISOString().slice(0, 10) <= todayStr) {
-          dt.setDate(dt.getDate() + 30);
-        }
-        ind.nextReleaseDate = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
-      }
-    } else if (futureDates.length > 0 && !ind.nextReleaseDate) {
-      ind.nextReleaseDate = futureDates[0];
-    }
-  }
-
   // 將六大總經指標渲染至網頁 DOM (支援 index.html 與 nasdaq/index.html)
   function applyMacroIndicatorsToPage(indicatorsList, sourceLabel) {
     if (!Array.isArray(indicatorsList) || indicatorsList.length === 0) return;
 
     const now = new Date();
     const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-
     indicatorsList.forEach(ind => {
       if (!ind || !ind.id) return;
-      resolveMacroReleaseSchedule(ind, todayStr, false);
 
       let box = document.getElementById(`ind-box-${ind.id}`);
       if (!box) {
@@ -769,6 +734,15 @@
           }
         }
         metaRightEl.innerHTML = releaseHtml;
+        if (['nfp', 'adp', 'unrate'].includes(ind.id) && /^\d{4}-\d{2}$/.test(ind.referencePeriod)) {
+          metaRightEl.prepend(document.createTextNode(`${ind.referencePeriod} · `));
+        }
+        if (/^\d{4}-\d{2}$/.test(ind.pendingReferencePeriod)) {
+          const pending = document.createElement('span');
+          pending.textContent = ` · ${ind.pendingReferencePeriod} 待更新`;
+          pending.style.color = '#b45309';
+          metaRightEl.append(pending);
+        }
       }
 
       if (ind.sourceUrl) {
@@ -778,6 +752,7 @@
           ind.referencePeriod ? `• 數據統計月份：${ind.referencePeriod}` : '',
           `• 最近發布日：${ind.releaseDate}`,
           ind.nextReleaseDate ? `• 下次發布日：${ind.nextReleaseDate}` : '',
+          ind.pendingReferencePeriod ? `• ${ind.pendingReferencePeriod} 數據待更新` : '',
           ind.fredSeries ? `• FRED 官方序列：${ind.fredSeries}` : '',
           `• 點擊卡片可查看 ${ind.sourceName || '官方機構'} 最新報告`
         ].filter(Boolean).join('\n');
@@ -805,265 +780,44 @@
 
     const syncStatusEl = document.getElementById('macro-indicators-sync-status');
     if (syncStatusEl && sourceLabel) {
-      syncStatusEl.innerHTML = `🟢 殖利率每日即時連線 ｜ 六大總經指標已自動同步 (${sourceLabel})`;
+      const hasPending = indicatorsList.some(ind => ind.pendingReferencePeriod);
+      syncStatusEl.textContent = hasPending
+        ? `🟠 部分總經數據待更新 ｜ ${sourceLabel}`
+        : `🟢 已載入總經資料 ｜ ${sourceLabel}`;
     }
   }
 
   window.applyMacroIndicatorsToPage = applyMacroIndicatorsToPage;
 
-  async function fetchFredSeriesObservations(seriesId, count) {
-    const rawUrl = `https://fred.stlouisfed.org/graph/fredgraph.csv?id=${encodeURIComponent(seriesId)}`;
-    const proxies = [
-      `https://corsproxy.io/?url=${encodeURIComponent(rawUrl)}`,
-      `https://api.allorigins.win/raw?url=${encodeURIComponent(rawUrl)}`
-    ];
-    for (const pUrl of proxies) {
-      try {
-        const res = await fetch(pUrl, { signal: AbortSignal.timeout(4500) });
-        if (!res.ok) continue;
-        const csvText = await res.text();
-        const lines = csvText.trim().split(/\r?\n/);
-        if (lines.length < 3) continue;
-        const obs = [];
-        for (let i = Math.max(1, lines.length - (count || 16)); i < lines.length; i++) {
-          const cols = lines[i].split(',');
-          if (cols.length >= 2) {
-            const dt = cols[0].trim();
-            const val = parseFloat(cols[1].trim());
-            if (/^\d{4}-\d{2}-\d{2}$/.test(dt) && !isNaN(val)) {
-              obs.push({ date: dt, period: dt.slice(0, 7), value: val });
-            }
-          }
-        }
-        if (obs.length > 0) return obs;
-      } catch (e) {}
-    }
-    return null;
-  }
-
-  async function syncMacroIndicatorsFromFredClient() {
-    const now = new Date();
-    const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-    let fredUpdated = false;
-    const getInd = id => (window.MACRO_INDICATORS_HUB || []).find(x => x.id === id);
-
-    const tasks = [
-      async () => {
-        const item = getInd('core_pce');
-        if (!item) return;
-        const obs = await fetchFredSeriesObservations('PCEPILFE', 16);
-        if (obs && obs.length >= 13) {
-          const latest = obs[obs.length - 1], prev12 = obs[obs.length - 13];
-          const prev1 = obs[obs.length - 2], prev13 = obs[obs.length - 14];
-          if (latest.period > (item.referencePeriod || '2026-08')) {
-            const yoy = ((latest.value / prev12.value) - 1.0) * 100.0;
-            const prevYoy = ((prev1.value / prev13.value) - 1.0) * 100.0;
-            item.value = `${yoy.toFixed(1)}%`;
-            item.numericValue = Number(yoy.toFixed(1));
-            item.prevValue = `${prevYoy.toFixed(1)}%`;
-            item.metaLeft = `前期: ${prevYoy.toFixed(1)}% ｜ 預期: ${item.consensus || item.value}`;
-            item.referencePeriod = latest.period;
-            resolveMacroReleaseSchedule(item, todayStr, true);
-            fredUpdated = true;
-          }
-        }
-      },
-      async () => {
-        const item = getInd('headline_pce');
-        if (!item) return;
-        const obs = await fetchFredSeriesObservations('PCEPI', 16);
-        if (obs && obs.length >= 13) {
-          const latest = obs[obs.length - 1], prev12 = obs[obs.length - 13];
-          const prev1 = obs[obs.length - 2], prev13 = obs[obs.length - 14];
-          if (latest.period > (item.referencePeriod || '2026-08')) {
-            const yoy = ((latest.value / prev12.value) - 1.0) * 100.0;
-            const prevYoy = ((prev1.value / prev13.value) - 1.0) * 100.0;
-            item.value = `${yoy.toFixed(1)}%`;
-            item.numericValue = Number(yoy.toFixed(1));
-            item.prevValue = `${prevYoy.toFixed(1)}%`;
-            item.metaLeft = `前期: ${prevYoy.toFixed(1)}% ｜ 預期: ${item.consensus || item.value}`;
-            item.referencePeriod = latest.period;
-            resolveMacroReleaseSchedule(item, todayStr, true);
-            fredUpdated = true;
-          }
-        }
-      },
-      async () => {
-        const item = getInd('nfp');
-        if (!item) return;
-        const obs = await fetchFredSeriesObservations('PAYEMS', 6);
-        if (obs && obs.length >= 3) {
-          const latest = obs[obs.length - 1], prev1 = obs[obs.length - 2], prev2 = obs[obs.length - 3];
-          if (latest.period > (item.referencePeriod || '2026-09')) {
-            const diffWan = (latest.value - prev1.value) / 10.0;
-            const prevWan = (prev1.value - prev2.value) / 10.0;
-            const sign = diffWan >= 0 ? '+' : '';
-            item.value = `${sign}${diffWan.toFixed(1)} 萬人`;
-            item.numericValue = Number(diffWan.toFixed(1));
-            item.prevValue = `${prevWan.toFixed(1)} 萬`;
-            item.metaLeft = `前期: ${prevWan.toFixed(1)} 萬 ｜ 均值: ${item.consensus || '4.5 萬'}`;
-            item.referencePeriod = latest.period;
-            resolveMacroReleaseSchedule(item, todayStr, true);
-            fredUpdated = true;
-          }
-        }
-      },
-      async () => {
-        const item = getInd('adp');
-        if (!item) return;
-        const obs = await fetchFredSeriesObservations('ADPMNUSNERSA', 6);
-        if (obs && obs.length >= 3) {
-          const latest = obs[obs.length - 1], prev1 = obs[obs.length - 2], prev2 = obs[obs.length - 3];
-          if (latest.period > (item.referencePeriod || '2026-09')) {
-            const divisor = latest.value > 500000 ? 10000.0 : 10.0;
-            const diffWan = (latest.value - prev1.value) / divisor;
-            const prevWan = (prev1.value - prev2.value) / divisor;
-            const sign = diffWan >= 0 ? '+' : '';
-            item.value = `${sign}${diffWan.toFixed(1)} 萬人`;
-            item.numericValue = Number(diffWan.toFixed(1));
-            item.prevValue = `${prevWan.toFixed(1)} 萬`;
-            item.metaLeft = `前期: ${prevWan.toFixed(1)} 萬 ｜ 預期: ${item.consensus || '8.0 萬'}`;
-            item.referencePeriod = latest.period;
-            resolveMacroReleaseSchedule(item, todayStr, true);
-            fredUpdated = true;
-          }
-        }
-      },
-      async () => {
-        const item = getInd('unrate');
-        if (!item) return;
-        const obs = await fetchFredSeriesObservations('UNRATE', 6);
-        if (obs && obs.length >= 2) {
-          const latest = obs[obs.length - 1], prev1 = obs[obs.length - 2];
-          if (latest.period > (item.referencePeriod || '2026-09')) {
-            item.value = `${latest.value.toFixed(1)}%`;
-            item.numericValue = Number(latest.value.toFixed(1));
-            item.prevValue = `${prev1.value.toFixed(1)}%`;
-            item.metaLeft = `前期: ${prev1.value.toFixed(1)}% ｜ 預期: ${latest.value.toFixed(1)}%`;
-            item.referencePeriod = latest.period;
-            resolveMacroReleaseSchedule(item, todayStr, true);
-            fredUpdated = true;
-          }
-        }
-      },
-      async () => {
-        const item = getInd('ppi');
-        if (!item) return;
-        const [obsH, obsC] = await Promise.all([
-          fetchFredSeriesObservations('PPIFIS', 16),
-          fetchFredSeriesObservations('PPIFES', 16)
-        ]);
-        if (obsH && obsH.length >= 13 && obsC && obsC.length >= 13) {
-          const latestH = obsH[obsH.length - 1], prev12H = obsH[obsH.length - 13];
-          const prev1H = obsH[obsH.length - 2], prev13H = obsH[obsH.length - 14];
-          const latestC = obsC[obsC.length - 1], prev12C = obsC[obsC.length - 13];
-          if (latestH.period > (item.referencePeriod || '2026-09')) {
-            const yoyH = ((latestH.value / prev12H.value) - 1.0) * 100.0;
-            const prevYoyH = ((prev1H.value / prev13H.value) - 1.0) * 100.0;
-            const yoyC = ((latestC.value / prev12C.value) - 1.0) * 100.0;
-            item.value = `${yoyH.toFixed(1)}% / ${yoyC.toFixed(1)}%`;
-            item.numericValue = Number(yoyH.toFixed(1));
-            item.coreNumericValue = Number(yoyC.toFixed(1));
-            item.prevValue = `${prevYoyH.toFixed(1)}%`;
-            item.metaLeft = `核心預期: ${item.consensus || `${yoyC.toFixed(1)}%`} ｜ 整體前期: ${prevYoyH.toFixed(1)}%`;
-            item.referencePeriod = latestH.period;
-            resolveMacroReleaseSchedule(item, todayStr, true);
-            fredUpdated = true;
-          }
-        }
-      }
-    ];
-
-    await Promise.allSettled(tasks.map(fn => fn()));
-    return fredUpdated;
-  }
-
-  async function syncMacroIndicatorsFromCloud(manualTrigger) {
-    let updatedFrom = null;
-    let syncDateTag = '';
-
-    const jsonPaths = ['./macro_indicators.json', '../macro_indicators.json'];
-    for (const path of jsonPaths) {
-      try {
-        const res = await fetch(`${path}?t=${Date.now()}`, { signal: AbortSignal.timeout(3500) });
-        if (!res.ok) continue;
-        const data = await res.json();
-        if (data && Array.isArray(data.indicators) && data.indicators.length >= 6) {
-          window.MACRO_INDICATORS_HUB = data.indicators;
-          if (data.updatedAt && /^\d{4}-\d{2}-\d{2}/.test(data.updatedAt)) {
-            syncDateTag = ` · ${data.updatedAt.slice(5, 7)}/${data.updatedAt.slice(8, 10)} 更新`;
-          }
-          updatedFrom = `官方排程 JSON 同步${syncDateTag}`;
-          applyMacroIndicatorsToPage(window.MACRO_INDICATORS_HUB, updatedFrom);
-          break;
-        }
-      } catch (e) {}
-    }
-
-    const sheetUrls = [
-      `https://docs.google.com/spreadsheets/d/${LIVE_QUOTES_SHEET_ID}/gviz/tq?tqx=out:json&sheet=MacroIndicators&t=${Date.now()}`,
-      `https://docs.google.com/spreadsheets/d/${MAIN_VALUATION_SHEET_ID}/gviz/tq?tqx=out:json&sheet=MacroIndicators&t=${Date.now()}`
-    ];
-    for (const sUrl of sheetUrls) {
-      try {
-        const res = await fetch(sUrl, { signal: AbortSignal.timeout(3500) });
-        if (!res.ok) continue;
-        const txt = await res.text();
-        const match = txt.match(/google\.visualization\.Query\.setResponse\(([\s\S]+)\);?/);
-        if (!match) continue;
-        const json = JSON.parse(match[1]);
-        const rows = (json.table && json.table.rows) || [];
-        let matched = 0;
-        rows.forEach(r => {
-          const c = r.c || [];
-          const id = c[0] && c[0].v ? String(c[0].v).trim() : '';
-          const target = window.MACRO_INDICATORS_HUB.find(x => x.id === id);
-          if (target) {
-            const val = c[2] && c[2].v !== null ? String(c[2].f || c[2].v).trim() : '';
-            const metaLeft = c[3] && c[3].v !== null ? String(c[3].v).trim() : '';
-            const relDate = c[4] && c[4].v !== null ? String(c[4].f || c[4].v).trim() : '';
-            const nextRel = c[5] && c[5].v !== null ? String(c[5].f || c[5].v).trim() : '';
-            const bText = c[6] && c[6].v !== null ? String(c[6].v).trim() : '';
-            const bClass = c[7] && c[7].v !== null ? String(c[7].v).trim() : '';
-            if (val) target.value = val;
-            if (metaLeft) target.metaLeft = metaLeft;
-            if (relDate) target.releaseDate = relDate;
-            if (nextRel) target.nextReleaseDate = nextRel;
-            if (bText) target.badgeText = bText;
-            if (bClass) target.badgeClass = bClass;
-            matched++;
-          }
-        });
-        if (matched >= 4) {
-          updatedFrom = 'Google Sheets 雲端中樞同步';
-          applyMacroIndicatorsToPage(window.MACRO_INDICATORS_HUB, updatedFrom);
-          break;
-        }
-      } catch (e) {}
-    }
-
-    // 若使用者手動點擊同步，或有指標已抵達發布日，啟動前端 FRED 即時序列檢核
-    const now = new Date();
-    const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-    const needsFredCheck = manualTrigger || (window.MACRO_INDICATORS_HUB || []).some(ind => !ind.nextReleaseDate || ind.nextReleaseDate <= todayStr);
-    if (needsFredCheck) {
-      try {
-        const fredChanged = await syncMacroIndicatorsFromFredClient();
-        if (fredChanged) {
-          updatedFrom = 'FRED 官方序列即時同步';
-          applyMacroIndicatorsToPage(window.MACRO_INDICATORS_HUB, updatedFrom);
-        }
-      } catch (e) {}
-    }
-
+  let macroRequest = null;
+  async function loadPublishedMacroIndicators() {
+    const url = new URL('/macro_indicators.json', window.location.origin);
     try {
-      localStorage.setItem('MACRO_INDICATORS_HUB_CACHE', JSON.stringify({
-        updatedAt: new Date().toISOString(),
-        indicators: window.MACRO_INDICATORS_HUB
-      }));
-    } catch (e) {}
+      const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(7000) });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
+      const ids = new Set((data.indicators || []).map(ind => ind.id));
+      if (!Object.keys(MACRO_RELEASE_SCHEDULES).every(id => ids.has(id))) {
+        throw new Error('Incomplete macro snapshot');
+      }
+      window.MACRO_INDICATORS_HUB = data.indicators;
+      const stamp = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(data.updatedAt || '')
+        ? `（${data.updatedAt.slice(0, 16).replace('T', ' ')} 台北）` : '';
+      applyMacroIndicatorsToPage(data.indicators, `資料檔更新${stamp}`);
+      return true;
+    } catch (error) {
+      const status = document.getElementById('macro-indicators-sync-status');
+      if (status) status.textContent = '🟠 暫時無法讀取最新總經資料，顯示上次資料';
+      console.warn('Macro snapshot unavailable:', error);
+      return false;
+    }
+  }
 
-    return !!updatedFrom;
+  function syncMacroIndicatorsFromCloud() {
+    if (!macroRequest) {
+      macroRequest = loadPublishedMacroIndicators().finally(() => { macroRequest = null; });
+    }
+    return macroRequest;
   }
 
   window.syncMacroIndicatorsFromCloud = syncMacroIndicatorsFromCloud;
@@ -1944,6 +1698,7 @@
         renderDynamicEarningsPanel();
         syncEarningsHubFromCloud(false);
         syncLiveQuotesFromCloud(false);
+        syncMacroIndicatorsFromCloud();
       }
     });
   }

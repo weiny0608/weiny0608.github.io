@@ -9,12 +9,18 @@ GitHub Actions 雲端全自動同步引擎 (Zero-Mac Dependency)
 自動更新 earnings_hub.json、macro_indicators.json、livequotes_hub.js、index.html 與 nasdaq/index.html，
 確保個人 Mac 休眠或關機時，六大總經指標數值、發布日與下期排程仍 100% 即時推進。
 """
+import argparse
+import calendar
+import html
 import json
+import math
 import os
 import re
+import subprocess
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone, timedelta
+from datetime import date, datetime, time, timezone, timedelta
+from zoneinfo import ZoneInfo
 
 MAIN_SHEET_ID = "1czITJdQ-NGsymNMc9DB2M1Enmxopg644XQb9_seGph8"
 LIVE_SHEET_ID = "14F4q5WvvjQRlGSSDcnK7QWBTxDZkT51RzN0bXo5vRYk"
@@ -81,67 +87,224 @@ def cell_val(c, idx):
 def fetch_fred_series(series_id, count=18):
     """從 St. Louis Fed FRED 官方公開 CSV 端點讀取最新時間序列"""
     url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    command = ["curl", "--fail", "--silent", "--show-error", "--location",
+               "--connect-timeout", "5", "--max-time", "12", "--retry", "1",
+               "--proto", "=https", "--proto-redir", "=https", url]
+    try:
+        csv = subprocess.run(command, check=True, capture_output=True, text=True, timeout=28).stdout
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
+        raise OSError(f"FRED CSV request failed for {series_id}") from exc
     obs = []
-    with urllib.request.urlopen(req, timeout=15) as resp:
-        lines = resp.read().decode("utf-8", errors="ignore").strip().splitlines()
-        for line in lines[max(1, len(lines) - count):]:
-            parts = line.split(",")
-            if len(parts) >= 2:
-                dt_str = parts[0].strip()
-                val_str = parts[1].strip()
-                try:
-                    val = float(val_str)
-                    obs.append({"date": dt_str, "period": dt_str[:7], "value": val})
-                except ValueError:
-                    continue
+    for line in csv.strip().splitlines()[-count:]:
+        parts = line.split(",")
+        if len(parts) != 2:
+            continue
+        day, raw = (part.strip() for part in parts)
+        try:
+            date.fromisoformat(day)
+            value = float(raw)
+        except ValueError:
+            continue
+        if math.isfinite(value):
+            obs.append({"date": day, "period": day[:7], "value": value})
     return obs
 
 
+EMPLOYMENT = {
+    "nfp": ("PAYEMS", 10.0, "CES0000000001"),
+    "adp": ("ADPMNUSNERSA", 10000.0, None),
+    "unrate": ("UNRATE", None, "LNS14000000"),
+}
+NEW_YORK = ZoneInfo("America/New_York")
+
+
+def prior_month(period, offset=1):
+    year, month = map(int, period.split("-"))
+    year, month = divmod(year * 12 + month - 1 - offset, 12)
+    return f"{year:04d}-{month + 1:02d}"
+
+
+def release_visible(indicator_id, release, now):
+    hour, minute = (8, 15) if indicator_id == "adp" else (8, 30)
+    scheduled = datetime.combine(date.fromisoformat(release), time(hour, minute), NEW_YORK)
+    return now >= scheduled
+
+
+def fetch_bls_series(series_id):
+    url = f"https://api.bls.gov/publicAPI/v2/timeseries/data/{series_id}"
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        payload = json.load(resp)
+    if payload.get("status") != "REQUEST_SUCCEEDED":
+        raise ValueError("BLS did not return a successful response")
+    obs = []
+    for row in payload["Results"]["series"][0]["data"]:
+        period = row["period"]
+        if not re.fullmatch(r"M(0[1-9]|1[0-2])", period):
+            continue
+        try:
+            value = float(row["value"])
+        except ValueError:
+            continue
+        if math.isfinite(value):
+            obs.append({"period": f"{row['year']}-{period[1:]}", "value": value})
+    return obs
+
+
+def read_public_text(url):
+    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(request, timeout=12) as response:
+        return response.read().decode("utf-8", errors="replace")
+
+
+def adp_release_observation(item, period, release):
+    # Match the official monthly release date and month; never match a weekly update.
+    list_url = "https://mediacenter.adp.com/press-releases?" + urllib.parse.urlencode(
+        {"keywords": "ADP National Employment Report", "year": release[:4]})
+    listing = read_public_text(list_url)
+    prefix = f"https://mediacenter.adp.com/{release}-ADP-National-Employment-Report-"
+    links = re.findall(r'href=["\'](' + re.escape(prefix) + r'[^"\'?#]+)', listing, re.I)
+    month = calendar.month_name[int(period[5:])]
+    prev_month = calendar.month_name[int(prior_month(period)[5:])]
+    for url in dict.fromkeys(html.unescape(link) for link in links):
+        report = read_public_text(url)
+        title_match = re.search(r"<title>([^<]*)</title>", report, re.I)
+        title = html.unescape(title_match[1]) if title_match else ""
+        headline = re.search(
+            rf"Private.Sector Employment (Increased|Decreased) by ([\d,]+) Jobs in {month}\b",
+            title, re.I,
+        )
+        if not headline:
+            continue
+        magnitude = int(headline[2].replace(",", ""))
+        current = round(magnitude * (1 if headline[1].lower() == "increased" else -1) / 10000, 1)
+        clean = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", report)).split())
+        revised = re.search(
+            rf"The {prev_month} total number of jobs (added|lost) was revised from [\d,]+ to ([\d,]+)",
+            clean, re.I,
+        )
+        previous = (f"{int(revised[2].replace(',', '')) * (1 if revised[1].lower() == 'added' else -1) / 10000:+.1f} 萬"
+                    if revised else "—")
+        expanding = current >= 5.0
+        return dict(value=f"{current:+.1f} 萬人", numericValue=current,
+                    prevValue=previous, metaLeft=f"前期: {previous} ｜ 預期: {item.get('consensus', '—')}",
+                    referencePeriod=period, releaseDateISO=release, releaseDate=release[5:].replace("-", "/"),
+                    sourceUrl=url, badgeText="穩健擴張" if expanding else "動能放緩",
+                    badgeClass="status-solid" if expanding else "status-easing")
+    return None
+
+
+def employment_observation(item, observations, now):
+    """Accept an observation only with adjacent months and its own release date."""
+    ind_id = item["id"]
+    _, divisor, _ = EMPLOYMENT[ind_id]
+    values = {obs["period"]: obs["value"] for obs in observations}
+    if not values:
+        return None
+    period = max(values)
+    stored = item.get("referencePeriod", "")
+    if period < stored:
+        return None
+    consecutive = [prior_month(period, offset) for offset in range(2 if divisor is None else 3)]
+    if not all(month in values and math.isfinite(values[month]) for month in consecutive):
+        return None
+    matching_dates = [
+        release for release in item["releaseSchedule"]
+        if prior_month(release[:7]) == period
+    ]
+    release = item.get("releaseDateISO") if period == stored else None
+    if not release:
+        if len(matching_dates) != 1:
+            return None
+        release = matching_dates[0]
+    if not release_visible(ind_id, release, now):
+        return None
+    latest, previous, *third = (values[month] for month in consecutive)
+    if divisor is None:
+        current, prev = round(latest, 1), round(previous, 1)
+        if not 0 <= current <= 100 or not 0 <= prev <= 100:
+            return None
+        value, prev_value = f"{current:.1f}%", f"{prev:.1f}%"
+        badge_text, badge_class = "失業率", "status-solid"
+        benchmark = f"預期: {item.get('consensus', '—')}"
+    else:
+        current, prev = round((latest - previous) / divisor, 1), round((previous - third[0]) / divisor, 1)
+        value, prev_value = f"{current:+.1f} 萬人", f"{prev:+.1f} 萬"
+        expanding = current >= (10.0 if ind_id == "nfp" else 5.0)
+        badge_text = "動能放緩" if not expanding else ("就業穩健" if ind_id == "nfp" else "穩健擴張")
+        badge_class = "status-solid" if expanding else "status-easing"
+        benchmark = (f"均值: {item.get('consensus', '—')}".replace("(均值)", "")
+                     if ind_id == "nfp" else f"預期: {item.get('consensus', '—')}")
+    if ind_id == "adp":
+        prior_url = item.get("sourceUrl", "")
+        source_url = (prior_url if prior_url.startswith(f"https://mediacenter.adp.com/{release}-")
+                      else "https://adpemploymentreport.com/")
+    else:
+        year, month, day = release.split("-")
+        source_url = f"https://www.bls.gov/news.release/archives/empsit_{month}{day}{year}.htm"
+    return dict(value=value, numericValue=current, prevValue=prev_value,
+                metaLeft=f"前期: {prev_value} ｜ {benchmark}", referencePeriod=period,
+                releaseDateISO=release, releaseDate=release[5:].replace("-", "/"),
+                sourceUrl=source_url, badgeText=badge_text, badgeClass=badge_class)
+
+
+def sync_employment_indicator(item, now):
+    ind_id = item["id"]
+    series, _, bls_series = EMPLOYMENT[ind_id]
+    before = dict(item)
+    item["releaseSchedule"] = sorted(set(OFFICIAL_RELEASE_SCHEDULES[ind_id]) | set(item.get("releaseSchedule", [])))
+    due = [d for d in item["releaseSchedule"] if release_visible(ind_id, d, now)]
+    upcoming = [d for d in item["releaseSchedule"] if d not in due]
+    latest_due = due[-1] if due else ""
+    expected = prior_month(latest_due[:7]) if latest_due else ""
+    try:
+        candidate = employment_observation(item, fetch_fred_series(series, 8), now)
+    except (OSError, ValueError) as exc:
+        print(f"[WARN] {series}: {exc}")
+        candidate = None
+    if bls_series and expected and (not candidate or candidate["referencePeriod"] < expected):
+        try:
+            fallback = employment_observation(item, fetch_bls_series(bls_series), now)
+            if fallback and (not candidate or fallback["referencePeriod"] >= candidate["referencePeriod"]):
+                candidate = fallback
+        except (OSError, ValueError, KeyError, IndexError) as exc:
+            print(f"[WARN] BLS {bls_series}: {exc}")
+    if ind_id == "adp" and expected and (not candidate or candidate["referencePeriod"] < expected):
+        try:
+            fallback = adp_release_observation(item, expected, latest_due)
+            if fallback:
+                candidate = fallback
+        except (OSError, ValueError) as exc:
+            print(f"[WARN] ADP release: {exc}")
+    if candidate:
+        item.update(candidate)
+    if expected > item.get("referencePeriod", ""):
+        item["pendingReleaseDate"] = latest_due
+        item["pendingReferencePeriod"] = expected
+        print(f"::warning::{ind_id}: still awaiting {expected}; retaining last confirmed observation")
+    else:
+        item.pop("pendingReleaseDate", None)
+        item.pop("pendingReferencePeriod", None)
+    item["nextReleaseDate"] = upcoming[0] if upcoming else ""
+    return before != item
+
+
 def resolve_macro_release_schedule(item, today_str, data_updated=False):
-    """
-    依據官方發布排程表自動推進 releaseDate (MM/DD) 與 nextReleaseDate (YYYY-MM-DD)：
-    - 若抓到新月份數據，或原定 nextReleaseDate 已經過期 (nextReleaseDate < today_str)，
-      自動將最近一次已到期的排程日設為最新 releaseDate，並將 nextReleaseDate 推進至下一個未來排程日。
-    - 若排程表全數過期，自動以 +30 天滾動推進，確保永遠不會卡在過期日期。
-    """
-    ind_id = item.get("id", "")
-    sched = list(item.get("releaseSchedule") or OFFICIAL_RELEASE_SCHEDULES.get(ind_id, []))
+    """Calendar changes alone must not relabel an older observation."""
+    sched = sorted(set(item.get("releaseSchedule") or OFFICIAL_RELEASE_SCHEDULES.get(item.get("id"), [])))
     if not sched:
         return False
-
-    sched = sorted(set(sched))
+    before = dict(item)
     item["releaseSchedule"] = sched
-    changed = False
-
-    past_or_today = [d for d in sched if d <= today_str]
-    future_dates = [d for d in sched if d > today_str]
-
-    cur_next = item.get("nextReleaseDate", "")
-    if data_updated or (cur_next and cur_next < today_str):
-        if past_or_today:
-            latest_rel_iso = past_or_today[-1]
-            mm_dd = f"{latest_rel_iso[5:7]}/{latest_rel_iso[8:10]}"
-            if item.get("releaseDate") != mm_dd:
-                item["releaseDate"] = mm_dd
-                changed = True
-
-        if future_dates:
-            next_iso = future_dates[0]
-        else:
-            last_dt = datetime.strptime(sched[-1], "%Y-%m-%d")
-            while last_dt.strftime("%Y-%m-%d") <= today_str:
-                last_dt += timedelta(days=30)
-            next_iso = last_dt.strftime("%Y-%m-%d")
-
-        if item.get("nextReleaseDate") != next_iso:
-            item["nextReleaseDate"] = next_iso
-            changed = True
-
-    return changed
+    if data_updated:
+        past = [d for d in sched if d <= today_str]
+        if past:
+            item["releaseDate"] = past[-1][5:].replace("-", "/")
+    item["nextReleaseDate"] = next((d for d in sched if d >= today_str), "")
+    return item != before
 
 
-def sync_macro_indicators(now_tpe):
+def sync_macro_indicators(now_tpe, employment_only=False):
     """
     同步六大核心總經指標 (Core PCE / Headline PCE / NFP / ADP / 失業率 / PPI)：
     1. 讀取 FRED 官方公開時間序列，偵測是否有新月份數據
@@ -159,167 +322,99 @@ def sync_macro_indicators(now_tpe):
     today_str = now_tpe.strftime("%Y-%m-%d")
     updated = False
 
-    # 1. Core PCE (PCEPILFE YoY %)
-    try:
-        obs = fetch_fred_series("PCEPILFE", 16)
-        if len(obs) >= 13 and "core_pce" in indicators:
-            latest, prev12 = obs[-1], obs[-13]
-            prev1, prev13 = obs[-2], obs[-14]
-            item = indicators["core_pce"]
-            data_up = False
-            if latest["period"] > item.get("referencePeriod", "2026-08"):
-                yoy = ((latest["value"] / prev12["value"]) - 1.0) * 100.0
-                prev_yoy = ((prev1["value"] / prev13["value"]) - 1.0) * 100.0
-                item["value"] = f"{yoy:.1f}%"
-                item["numericValue"] = round(yoy, 1)
-                item["prevValue"] = f"{prev_yoy:.1f}%"
-                item["metaLeft"] = f"前期: {prev_yoy:.1f}% ｜ 預期: {item.get('consensus', f'{yoy:.1f}%')}"
-                item["referencePeriod"] = latest["period"]
-                data_up = True
+    if not employment_only:
+        # 1. Core PCE (PCEPILFE YoY %)
+        try:
+            obs = fetch_fred_series("PCEPILFE", 16)
+            if len(obs) >= 13 and "core_pce" in indicators:
+                latest, prev12 = obs[-1], obs[-13]
+                prev1, prev13 = obs[-2], obs[-14]
+                item = indicators["core_pce"]
+                data_up = False
+                if latest["period"] > item.get("referencePeriod", "2026-08"):
+                    yoy = ((latest["value"] / prev12["value"]) - 1.0) * 100.0
+                    prev_yoy = ((prev1["value"] / prev13["value"]) - 1.0) * 100.0
+                    item["value"] = f"{yoy:.1f}%"
+                    item["numericValue"] = round(yoy, 1)
+                    item["prevValue"] = f"{prev_yoy:.1f}%"
+                    item["metaLeft"] = f"前期: {prev_yoy:.1f}% ｜ 預期: {item.get('consensus', f'{yoy:.1f}%')}"
+                    item["referencePeriod"] = latest["period"]
+                    data_up = True
+                    updated = True
+                if resolve_macro_release_schedule(item, today_str, data_up):
+                    updated = True
+        except Exception as e:
+            print(f"[WARN] Core PCE FRED fetch skipped: {e}")
+            if "core_pce" in indicators and resolve_macro_release_schedule(indicators["core_pce"], today_str, False):
                 updated = True
-            if resolve_macro_release_schedule(item, today_str, data_up):
-                updated = True
-    except Exception as e:
-        print(f"[WARN] Core PCE FRED fetch skipped: {e}")
-        if "core_pce" in indicators and resolve_macro_release_schedule(indicators["core_pce"], today_str, False):
-            updated = True
 
-    # 2. Headline PCE (PCEPI YoY %)
-    try:
-        obs = fetch_fred_series("PCEPI", 16)
-        if len(obs) >= 13 and "headline_pce" in indicators:
-            latest, prev12 = obs[-1], obs[-13]
-            prev1, prev13 = obs[-2], obs[-14]
-            item = indicators["headline_pce"]
-            data_up = False
-            if latest["period"] > item.get("referencePeriod", "2026-08"):
-                yoy = ((latest["value"] / prev12["value"]) - 1.0) * 100.0
-                prev_yoy = ((prev1["value"] / prev13["value"]) - 1.0) * 100.0
-                item["value"] = f"{yoy:.1f}%"
-                item["numericValue"] = round(yoy, 1)
-                item["prevValue"] = f"{prev_yoy:.1f}%"
-                item["metaLeft"] = f"前期: {prev_yoy:.1f}% ｜ 預期: {item.get('consensus', f'{yoy:.1f}%')}"
-                item["referencePeriod"] = latest["period"]
-                item["badgeText"] = "較前期趨緩" if yoy <= prev_yoy else "通膨微溫"
-                item["badgeClass"] = "status-easing" if yoy <= prev_yoy else "status-sticky"
-                data_up = True
+        # 2. Headline PCE (PCEPI YoY %)
+        try:
+            obs = fetch_fred_series("PCEPI", 16)
+            if len(obs) >= 13 and "headline_pce" in indicators:
+                latest, prev12 = obs[-1], obs[-13]
+                prev1, prev13 = obs[-2], obs[-14]
+                item = indicators["headline_pce"]
+                data_up = False
+                if latest["period"] > item.get("referencePeriod", "2026-08"):
+                    yoy = ((latest["value"] / prev12["value"]) - 1.0) * 100.0
+                    prev_yoy = ((prev1["value"] / prev13["value"]) - 1.0) * 100.0
+                    item["value"] = f"{yoy:.1f}%"
+                    item["numericValue"] = round(yoy, 1)
+                    item["prevValue"] = f"{prev_yoy:.1f}%"
+                    item["metaLeft"] = f"前期: {prev_yoy:.1f}% ｜ 預期: {item.get('consensus', f'{yoy:.1f}%')}"
+                    item["referencePeriod"] = latest["period"]
+                    item["badgeText"] = "較前期趨緩" if yoy <= prev_yoy else "通膨微溫"
+                    item["badgeClass"] = "status-easing" if yoy <= prev_yoy else "status-sticky"
+                    data_up = True
+                    updated = True
+                if resolve_macro_release_schedule(item, today_str, data_up):
+                    updated = True
+        except Exception as e:
+            print(f"[WARN] Headline PCE FRED fetch skipped: {e}")
+            if "headline_pce" in indicators and resolve_macro_release_schedule(indicators["headline_pce"], today_str, False):
                 updated = True
-            if resolve_macro_release_schedule(item, today_str, data_up):
-                updated = True
-    except Exception as e:
-        print(f"[WARN] Headline PCE FRED fetch skipped: {e}")
-        if "headline_pce" in indicators and resolve_macro_release_schedule(indicators["headline_pce"], today_str, False):
-            updated = True
 
-    # 3. Nonfarm Payrolls (PAYEMS MoM diff in 10k / 萬人)
-    try:
-        obs = fetch_fred_series("PAYEMS", 6)
-        if len(obs) >= 3 and "nfp" in indicators:
-            latest, prev1, prev2 = obs[-1], obs[-2], obs[-3]
-            item = indicators["nfp"]
-            data_up = False
-            if latest["period"] > item.get("referencePeriod", "2026-09"):
-                diff_wan = (latest["value"] - prev1["value"]) / 10.0
-                prev_wan = (prev1["value"] - prev2["value"]) / 10.0
-                sign = "+" if diff_wan >= 0 else ""
-                item["value"] = f"{sign}{diff_wan:.1f} 萬人"
-                item["numericValue"] = round(diff_wan, 1)
-                item["prevValue"] = f"{prev_wan:.1f} 萬"
-                item["metaLeft"] = f"前期: {prev_wan:.1f} 萬 ｜ 均值: {item.get('consensus', '4.5 萬')}"
-                item["referencePeriod"] = latest["period"]
-                item["badgeText"] = "就業穩健" if diff_wan >= 10.0 else "動能放緩"
-                item["badgeClass"] = "status-solid" if diff_wan >= 10.0 else "status-easing"
-                data_up = True
-                updated = True
-            if resolve_macro_release_schedule(item, today_str, data_up):
-                updated = True
-    except Exception as e:
-        print(f"[WARN] PAYEMS FRED fetch skipped: {e}")
-        if "nfp" in indicators and resolve_macro_release_schedule(indicators["nfp"], today_str, False):
-            updated = True
+    # Employment requires the observation month and its own release date.
+    for ind_id in EMPLOYMENT:
+        if ind_id in indicators:
+            updated = sync_employment_indicator(indicators[ind_id], now_tpe) or updated
 
-    # 4. ADP Employment (ADPMNUSNERSA MoM diff in 10k / 萬人)
-    try:
-        obs = fetch_fred_series("ADPMNUSNERSA", 6)
-        if len(obs) >= 3 and "adp" in indicators:
-            latest, prev1, prev2 = obs[-1], obs[-2], obs[-3]
-            item = indicators["adp"]
-            data_up = False
-            if latest["period"] > item.get("referencePeriod", "2026-09"):
-                divisor = 10000.0 if latest["value"] > 500000 else 10.0
-                diff_wan = (latest["value"] - prev1["value"]) / divisor
-                prev_wan = (prev1["value"] - prev2["value"]) / divisor
-                sign = "+" if diff_wan >= 0 else ""
-                item["value"] = f"{sign}{diff_wan:.1f} 萬人"
-                item["numericValue"] = round(diff_wan, 1)
-                item["prevValue"] = f"{prev_wan:.1f} 萬"
-                item["metaLeft"] = f"前期: {prev_wan:.1f} 萬 ｜ 預期: {item.get('consensus', '8.0 萬')}"
-                item["referencePeriod"] = latest["period"]
-                item["badgeText"] = "穩健擴張" if diff_wan >= 5.0 else "動能放緩"
-                item["badgeClass"] = "status-solid" if diff_wan >= 5.0 else "status-easing"
-                data_up = True
+    if not employment_only:
+        # 6. Producer Price Index (PPIFIS / PPIFES YoY %)
+        try:
+            obs_head = fetch_fred_series("PPIFIS", 16)
+            obs_core = fetch_fred_series("PPIFES", 16)
+            if len(obs_head) >= 13 and len(obs_core) >= 13 and "ppi" in indicators:
+                latest_h, prev12_h = obs_head[-1], obs_head[-13]
+                prev1_h, prev13_h = obs_head[-2], obs_head[-14]
+                latest_c, prev12_c = obs_core[-1], obs_core[-13]
+                item = indicators["ppi"]
+                data_up = False
+                if latest_h["period"] > item.get("referencePeriod", "2026-09"):
+                    yoy_h = ((latest_h["value"] / prev12_h["value"]) - 1.0) * 100.0
+                    prev_yoy_h = ((prev1_h["value"] / prev13_h["value"]) - 1.0) * 100.0
+                    yoy_c = ((latest_c["value"] / prev12_c["value"]) - 1.0) * 100.0
+                    item["value"] = f"{yoy_h:.1f}% / {yoy_c:.1f}%"
+                    item["numericValue"] = round(yoy_h, 1)
+                    item["coreNumericValue"] = round(yoy_c, 1)
+                    item["prevValue"] = f"{prev_yoy_h:.1f}%"
+                    item["metaLeft"] = f"核心預期: {item.get('consensus', f'{yoy_c:.1f}%')} ｜ 整體前期: {prev_yoy_h:.1f}%"
+                    item["referencePeriod"] = latest_h["period"]
+                    data_up = True
+                    updated = True
+                if resolve_macro_release_schedule(item, today_str, data_up):
+                    updated = True
+        except Exception as e:
+            print(f"[WARN] PPI FRED fetch skipped: {e}")
+            if "ppi" in indicators and resolve_macro_release_schedule(indicators["ppi"], today_str, False):
                 updated = True
-            if resolve_macro_release_schedule(item, today_str, data_up):
-                updated = True
-    except Exception as e:
-        print(f"[WARN] ADP FRED fetch skipped: {e}")
-        if "adp" in indicators and resolve_macro_release_schedule(indicators["adp"], today_str, False):
-            updated = True
 
-    # 5. Unemployment Rate (UNRATE %)
-    try:
-        obs = fetch_fred_series("UNRATE", 6)
-        if len(obs) >= 2 and "unrate" in indicators:
-            latest, prev1 = obs[-1], obs[-2]
-            item = indicators["unrate"]
-            data_up = False
-            if latest["period"] > item.get("referencePeriod", "2026-09"):
-                item["value"] = f"{latest['value']:.1f}%"
-                item["numericValue"] = round(latest["value"], 1)
-                item["prevValue"] = f"{prev1['value']:.1f}%"
-                item["metaLeft"] = f"前期: {prev1['value']:.1f}% ｜ 預期: {latest['value']:.1f}%"
-                item["referencePeriod"] = latest["period"]
-                data_up = True
-                updated = True
-            if resolve_macro_release_schedule(item, today_str, data_up):
-                updated = True
-    except Exception as e:
-        print(f"[WARN] UNRATE FRED fetch skipped: {e}")
-        if "unrate" in indicators and resolve_macro_release_schedule(indicators["unrate"], today_str, False):
-            updated = True
-
-    # 6. Producer Price Index (PPIFIS / PPIFES YoY %)
-    try:
-        obs_head = fetch_fred_series("PPIFIS", 16)
-        obs_core = fetch_fred_series("PPIFES", 16)
-        if len(obs_head) >= 13 and len(obs_core) >= 13 and "ppi" in indicators:
-            latest_h, prev12_h = obs_head[-1], obs_head[-13]
-            prev1_h, prev13_h = obs_head[-2], obs_head[-14]
-            latest_c, prev12_c = obs_core[-1], obs_core[-13]
-            item = indicators["ppi"]
-            data_up = False
-            if latest_h["period"] > item.get("referencePeriod", "2026-09"):
-                yoy_h = ((latest_h["value"] / prev12_h["value"]) - 1.0) * 100.0
-                prev_yoy_h = ((prev1_h["value"] / prev13_h["value"]) - 1.0) * 100.0
-                yoy_c = ((latest_c["value"] / prev12_c["value"]) - 1.0) * 100.0
-                item["value"] = f"{yoy_h:.1f}% / {yoy_c:.1f}%"
-                item["numericValue"] = round(yoy_h, 1)
-                item["coreNumericValue"] = round(yoy_c, 1)
-                item["prevValue"] = f"{prev_yoy_h:.1f}%"
-                item["metaLeft"] = f"核心預期: {item.get('consensus', f'{yoy_c:.1f}%')} ｜ 整體前期: {prev_yoy_h:.1f}%"
-                item["referencePeriod"] = latest_h["period"]
-                data_up = True
-                updated = True
-            if resolve_macro_release_schedule(item, today_str, data_up):
-                updated = True
-    except Exception as e:
-        print(f"[WARN] PPI FRED fetch skipped: {e}")
-        if "ppi" in indicators and resolve_macro_release_schedule(indicators["ppi"], today_str, False):
-            updated = True
-
-    macro_data["updatedAt"] = now_tpe.isoformat(timespec="seconds")
-    with open(MACRO_JSON_PATH, "w", encoding="utf-8") as f:
-        json.dump(macro_data, f, ensure_ascii=False, indent=2)
+    if updated:
+        macro_data["updatedAt"] = now_tpe.isoformat(timespec="seconds")
+        with open(MACRO_JSON_PATH, "w", encoding="utf-8") as f:
+            json.dump(macro_data, f, ensure_ascii=False, indent=2)
+            f.write("\n")
 
     # 同步寫入 index.html 與 nasdaq/index.html 的靜態預設 DOM
     for rel_html in ("index.html", os.path.join("nasdaq", "index.html")):
@@ -347,7 +442,13 @@ def sync_macro_indicators(now_tpe):
             )
             next_rel = item.get("nextReleaseDate", "")
             next_short = f"{next_rel[5:7]}/{next_rel[8:10]}" if len(next_rel) >= 10 else ""
-            right_label = f"發布: {item['releaseDate']} · 下期 {next_short}" if next_short else f"發布: {item['releaseDate']}"
+            right_label = f"發布: {item['releaseDate']}"
+            if ind_id in EMPLOYMENT and item.get("referencePeriod"):
+                right_label = f"{item['referencePeriod']} · {right_label}"
+            if item.get("pendingReferencePeriod"):
+                right_label += f" · {item['pendingReferencePeriod']} 待更新"
+            if next_short:
+                right_label += f" · 下期 {next_short}"
             html = re.sub(
                 rf'(<span id="ind-meta-right-{re.escape(ind_id)}">)([\s\S]*?)(</span>)',
                 rf'\g<1>{right_label}\g<3>',
@@ -420,4 +521,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--employment-only", action="store_true")
+    if parser.parse_args().employment_only:
+        sync_macro_indicators(datetime.now(timezone(timedelta(hours=8))), employment_only=True)
+    else:
+        main()

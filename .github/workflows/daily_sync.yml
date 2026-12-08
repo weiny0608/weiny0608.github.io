@@ -2,36 +2,68 @@ name: Daily Cloud Sync from Google Sheets & FRED
 
 on:
   schedule:
-    # 台北時間週二至週六清晨 06:15 (UTC 22:15 前一日) 全自動執行，完全不依賴個人 Mac 開機
+    # 台北週二至週六 06:15：保留原有 Google Sheets 與總經同步。
     - cron: '15 22 * * 1-5'
+    # 覆蓋美東發布時間（含冬夏令）並在稍晚重試，只更新就業指標。
+    - cron: '47 13,14,16,19 * * 1-5'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/daily_sync.yml'
+      - 'scripts/cloud_sheets_to_github_sync.py'
+      - 'scripts/test_cloud_macro_sync.py'
 
 permissions:
   contents: write
+  pages: write
+
+concurrency:
+  group: daily-cloud-sync
+  cancel-in-progress: false
 
 jobs:
   cloud-sync:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Verify macro freshness and release-date rules
+        run: python3 -B -m unittest discover -s scripts -p 'test_cloud_macro_sync.py'
 
-      - name: Sync Google Sheets & FRED to JSON/JS
-        run: python3 scripts/cloud_sheets_to_github_sync.py
+      - name: Sync official macro data and scheduled Sheets data
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ] || [ "$SCHEDULE" = "15 22 * * 1-5" ]; then
+            python3 scripts/cloud_sheets_to_github_sync.py
+          else
+            python3 scripts/cloud_sheets_to_github_sync.py --employment-only
+          fi
 
-      - name: Commit and Push if updated
+      - name: Commit and push if updated
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add earnings_hub.json macro_indicators.json livequotes_hub.js index.html nasdaq/index.html
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(cloud-sync): auto-sync Google Sheets & FRED data ($(date -u +'%Y-%m-%d %H:%M UTC'))"
-            git push
-          else
-            echo "No changes detected."
-          fi
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add earnings_hub.json macro_indicators.json index.html nasdaq/index.html
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "chore(cloud-sync): sync verified data ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep "$((attempt * 2))"
+          done
+          exit 1
+
+      - name: Request GitHub Pages publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent

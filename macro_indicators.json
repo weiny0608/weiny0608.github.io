@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T15:44:19+08:00",
+  "updatedAt": "2026-12-08T19:04:20+08:00",
   "source": "BEA / BLS / ADP Official Releases & FRED Auto-Sync Engine",
   "indicators": [
     {
@@ -67,13 +67,13 @@
       "name": "大非農新增就業 (Nonfarm Payrolls)",
       "fredSeries": "PAYEMS",
       "calcType": "mom_diff_10k",
-      "value": "+2.9 萬人",
-      "numericValue": 2.9,
-      "prevValue": "13.3 萬",
+      "value": "-0.6 萬人",
+      "numericValue": -0.6,
+      "prevValue": "+14.4 萬",
       "consensus": "4.5 萬(均值)",
-      "metaLeft": "前期: 13.3 萬 ｜ 均值: 4.5 萬",
+      "metaLeft": "前期: +14.4 萬 ｜ 均值: 4.5 萬",
       "releaseDate": "12/04",
-      "referencePeriod": "2026-09",
+      "referencePeriod": "2026-11",
       "nextReleaseDate": "2027-01-08",
       "releaseSchedule": [
         "2026-10-02",
@@ -89,20 +89,21 @@
       "badgeText": "動能放緩",
       "badgeClass": "status-easing",
       "sourceName": "BLS Employment Situation",
-      "sourceUrl": "https://www.bls.gov/news.release/empsit.nr0.htm"
+      "sourceUrl": "https://www.bls.gov/news.release/archives/empsit_12042026.htm",
+      "releaseDateISO": "2026-12-04"
     },
     {
       "id": "adp",
       "name": "小非農就業 (ADP Employment)",
       "fredSeries": "ADPMNUSNERSA",
       "calcType": "mom_diff_10k",
-      "value": "+8.6 萬人",
-      "numericValue": 8.6,
-      "prevValue": "8.6 萬",
+      "value": "+7.6 萬人",
+      "numericValue": 7.6,
+      "prevValue": "+6.7 萬",
       "consensus": "8.0 萬",
-      "metaLeft": "前期: 8.6 萬 ｜ 預期: 8.0 萬",
+      "metaLeft": "前期: +6.7 萬 ｜ 預期: 8.0 萬",
       "releaseDate": "12/02",
-      "referencePeriod": "2026-10",
+      "referencePeriod": "2026-11",
       "nextReleaseDate": "2027-01-06",
       "releaseSchedule": [
         "2026-09-30",
@@ -118,20 +119,21 @@
       "badgeText": "穩健擴張",
       "badgeClass": "status-solid",
       "sourceName": "ADP National Employment Report",
-      "sourceUrl": "https://mediacenter.adp.com/2026-11-04-ADP-National-Employment-Report-Private-Sector-Employment-Increased-by-86,000-Jobs-in-October"
+      "sourceUrl": "https://adpemploymentreport.com/",
+      "releaseDateISO": "2026-12-02"
     },
     {
       "id": "unrate",
       "name": "失業率 (Unemployment Rate)",
       "fredSeries": "UNRATE",
       "calcType": "level_pct",
-      "value": "4.2%",
-      "numericValue": 4.2,
-      "prevValue": "4.2%",
+      "value": "4.0%",
+      "numericValue": 4.0,
+      "prevValue": "4.1%",
       "consensus": "4.2%",
-      "metaLeft": "前期: 4.2% ｜ 預期: 4.2%",
+      "metaLeft": "前期: 4.1% ｜ 預期: 4.2%",
       "releaseDate": "12/04",
-      "referencePeriod": "2026-09",
+      "referencePeriod": "2026-11",
       "nextReleaseDate": "2027-01-08",
       "releaseSchedule": [
         "2026-10-02",
@@ -144,10 +146,11 @@
         "2027-05-07",
         "2027-06-04"
       ],
-      "badgeText": "健康低檔",
+      "badgeText": "失業率",
       "badgeClass": "status-solid",
       "sourceName": "BLS Employment Situation",
-      "sourceUrl": "https://www.bls.gov/news.release/empsit.nr0.htm"
+      "sourceUrl": "https://www.bls.gov/news.release/archives/empsit_12042026.htm",
+      "releaseDateISO": "2026-12-04"
     },
     {
       "id": "ppi",
