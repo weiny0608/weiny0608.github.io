@@ -1,6 +1,6 @@
 {
   "schema": "company-comparison-feed.v1",
-  "checkedAt": "2026-12-09T14:59:32.259Z",
+  "checkedAt": "2026-12-10T05:46:39.241Z",
   "companies": [
     {
       "ticker": "MSFT",
@@ -710,10 +710,10 @@
       "ticker": "MCD",
       "name": "麥當勞",
       "sector": "連鎖餐飲",
-      "price": 282.26,
-      "priceAsOf": "2026-12-08T10:37:12.353-0500",
+      "price": 282.3,
+      "priceAsOf": "2026-12-09",
       "priceSource": "CNBC",
-      "dividendYieldPct": 2.74,
+      "dividendYieldPct": 2.73,
       "epsForward": 13.2,
       "epsFuture": 15.9,
       "fairPE": 22,
@@ -1594,17 +1594,35 @@
     "updatedAt": "2026-12-09T14:47:47+08:00"
   },
   "treasury": {
-    "yieldPct": 4.985,
-    "observedAt": "2026-12-09T09:59:22.000-0500"
+    "yieldPct": 4.947,
+    "observedAt": "2026-12-10T00:46:27.000-0500"
   },
   "sourceStatus": {
     "valuation": "來源模型，資料期間未提供",
     "financials": "原工具財務模型，資料期間未提供",
-    "quotes": "19/20 檔取得帶時間報價",
+    "quotes": "20/20 檔取得帶時間報價",
     "earnings": "2026-12-09T14:47:47+08:00",
     "macro": "2026-12-09T14:47:47+08:00"
   },
   "syncWarnings": [
-    "MCD 沿用上一筆帶時間報價"
+    "MSFT 沿用上一筆帶時間報價",
+    "AAPL 沿用上一筆帶時間報價",
+    "NVDA 沿用上一筆帶時間報價",
+    "GOOGL 沿用上一筆帶時間報價",
+    "AMZN 沿用上一筆帶時間報價",
+    "TSM 沿用上一筆帶時間報價",
+    "ORCL 沿用上一筆帶時間報價",
+    "QCOM 沿用上一筆帶時間報價",
+    "TXN 沿用上一筆帶時間報價",
+    "INTC 沿用上一筆帶時間報價",
+    "IBM 沿用上一筆帶時間報價",
+    "VZ 沿用上一筆帶時間報價",
+    "JNJ 沿用上一筆帶時間報價",
+    "WMT 沿用上一筆帶時間報價",
+    "MRK 沿用上一筆帶時間報價",
+    "ABBV 沿用上一筆帶時間報價",
+    "PEP 沿用上一筆帶時間報價",
+    "DIS 沿用上一筆帶時間報價",
+    "XOM 沿用上一筆帶時間報價"
   ]
 }
