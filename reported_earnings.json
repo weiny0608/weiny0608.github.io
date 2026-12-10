@@ -1,6 +1,32 @@
 {
-  "updatedAt": "2026-12-03T13:47:03+00:00",
+  "updatedAt": "2026-12-10T01:42:02+00:00",
   "results": [
+    {
+      "symbol": "AVGO",
+      "reportDate": "2026-12-09",
+      "periodEnd": "2026-11-01",
+      "quarter": "Q1 FY2027",
+      "revenue": 35442000000.0,
+      "eps": 3.22,
+      "currency": "USD",
+      "accounting": "GAAP",
+      "epsBasis": "share",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm",
+      "sourceName": "SEC Form 8-K"
+    },
+    {
+      "symbol": "ADBE",
+      "reportDate": "2026-12-09",
+      "periodEnd": "2026-11-27",
+      "quarter": null,
+      "revenue": 6866000000.0,
+      "eps": 4.8,
+      "currency": "USD",
+      "accounting": "GAAP",
+      "epsBasis": "share",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm",
+      "sourceName": "SEC Form 8-K"
+    },
     {
       "symbol": "CRM",
       "reportDate": "2026-12-02",
@@ -977,19 +1003,6 @@
       "sourceName": "SEC Form 8-K"
     },
     {
-      "symbol": "ADBE",
-      "reportDate": "2026-09-22",
-      "periodEnd": "2026-08-28",
-      "quarter": "Q3 FY2026",
-      "revenue": 6760000000,
-      "eps": 4.62,
-      "currency": "USD",
-      "accounting": "GAAP",
-      "epsBasis": "share",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm",
-      "sourceName": "SEC Form 10-Q"
-    },
-    {
       "symbol": "ORCL",
       "reportDate": "2026-09-11",
       "periodEnd": "2026-08-31",
@@ -1001,19 +1014,6 @@
       "epsBasis": "share",
       "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm",
       "sourceName": "SEC Form 10-Q"
-    },
-    {
-      "symbol": "AVGO",
-      "reportDate": "2026-09-02",
-      "periodEnd": "2026-08-02",
-      "quarter": "Q3 FY2026",
-      "revenue": 29591000000,
-      "eps": 2.68,
-      "currency": "USD",
-      "accounting": "GAAP",
-      "epsBasis": "share",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-08022026x8kxex99.htm",
-      "sourceName": "SEC Form 8-K"
     },
     {
       "symbol": "SNPS",
@@ -2457,19 +2457,19 @@
     },
     {
       "symbol": "NVDA",
-      "reportDate": "2026-08-26",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+      "reportDate": "2026-12-09",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
       "sourceName": "SEC Form 10-Q",
       "currency": "USD",
       "accounting": "GAAP",
       "capexBasis": "productive_assets",
       "reportedPeriod": {
         "periodStart": "2026-01-26",
-        "periodEnd": "2026-07-26",
+        "periodEnd": "2026-10-25",
         "periodType": "ytd",
-        "operatingCashFlow": 74421000000,
-        "capitalExpenditure": 4434000000,
-        "value": 69987000000
+        "operatingCashFlow": 122675000000,
+        "capitalExpenditure": 8856000000,
+        "value": 113819000000
       },
       "supportingSources": [
         {
@@ -2478,12 +2478,12 @@
           "sourceName": "SEC Form 10-K"
         }
       ],
-      "periodStart": "2025-07-28",
-      "periodEnd": "2026-07-26",
+      "periodStart": "2025-10-27",
+      "periodEnd": "2026-10-25",
       "periodType": "ttm",
-      "operatingCashFlow": 134360000000,
-      "capitalExpenditure": 7354000000,
-      "value": 127006000000
+      "operatingCashFlow": 158863000000,
+      "capitalExpenditure": 10140000000,
+      "value": 148723000000
     },
     {
       "symbol": "NXPI",
@@ -3214,33 +3214,6 @@
       ]
     },
     {
-      "symbol": "ADBE",
-      "currency": "USD",
-      "epsBasis": "share",
-      "accounting": "GAAP",
-      "periodEnd": "2026-08-28",
-      "reportDate": "2026-09-22",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm",
-      "sourceName": "SEC Form 10-Q",
-      "periodStart": "2025-08-30",
-      "eps": 17.9177,
-      "method": "calculated_ttm",
-      "netIncome": 7284000000,
-      "weightedShares": 406525000,
-      "supportingSources": [
-        {
-          "reportDate": "2026-01-15",
-          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm",
-          "sourceName": "SEC Form 10-K"
-        },
-        {
-          "reportDate": "2025-09-24",
-          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/796343/000079634325000107/adbe-20250829.htm",
-          "sourceName": "SEC Form 10-Q"
-        }
-      ]
-    },
-    {
       "symbol": "ADI",
       "currency": "USD",
       "epsBasis": "share",
@@ -3399,74 +3372,6 @@
           "reportDate": "2025-10-31",
           "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000123/amzn-20250930.htm",
           "sourceName": "SEC Form 10-Q"
-        }
-      ]
-    },
-    {
-      "symbol": "AVGO",
-      "currency": "USD",
-      "epsBasis": "share",
-      "accounting": "GAAP",
-      "method": "sum_reported_quarters",
-      "eps": 7.83,
-      "periodStart": "2025-08-04",
-      "periodEnd": "2026-08-02",
-      "reportDate": "2026-09-10",
-      "sourceName": "SEC Form 10-Q",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm",
-      "supportingSources": [
-        {
-          "reportDate": "2026-06-09",
-          "sourceName": "SEC Form 10-Q",
-          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000054/avgo-20260503.htm"
-        },
-        {
-          "reportDate": "2026-03-11",
-          "sourceName": "SEC Form 10-Q",
-          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000016/avgo-20260201.htm"
-        },
-        {
-          "reportDate": "2025-12-11",
-          "sourceName": "SEC Form 8-K",
-          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000116/avgo-11022025x8kxex99.htm"
-        }
-      ],
-      "quarters": [
-        {
-          "periodStart": "2026-05-04",
-          "periodEnd": "2026-08-02",
-          "quarter": "Q3 FY2026",
-          "eps": 2.68,
-          "reportDate": "2026-09-10",
-          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm",
-          "sourceName": "SEC Form 10-Q"
-        },
-        {
-          "periodStart": "2026-02-02",
-          "periodEnd": "2026-05-03",
-          "quarter": "Q2 FY2026",
-          "eps": 1.91,
-          "reportDate": "2026-06-09",
-          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000054/avgo-20260503.htm",
-          "sourceName": "SEC Form 10-Q"
-        },
-        {
-          "periodStart": "2025-11-03",
-          "periodEnd": "2026-02-01",
-          "quarter": "Q1 FY2026",
-          "eps": 1.5,
-          "reportDate": "2026-03-11",
-          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000016/avgo-20260201.htm",
-          "sourceName": "SEC Form 10-Q"
-        },
-        {
-          "periodStart": "2025-08-04",
-          "periodEnd": "2025-11-02",
-          "quarter": "Q4 FY2025",
-          "eps": 1.74,
-          "reportDate": "2025-12-11",
-          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000116/avgo-11022025x8kxex99.htm",
-          "sourceName": "SEC Form 8-K"
         }
       ]
     },
@@ -3993,6 +3898,33 @@
         {
           "reportDate": "2025-10-01",
           "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320187/000032018725000097/nke-20250831.htm",
+          "sourceName": "SEC Form 10-Q"
+        }
+      ]
+    },
+    {
+      "symbol": "NVDA",
+      "currency": "USD",
+      "epsBasis": "share",
+      "accounting": "GAAP",
+      "periodEnd": "2026-10-25",
+      "reportDate": "2026-12-09",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodStart": "2025-10-27",
+      "eps": 9.3023,
+      "method": "calculated_ttm",
+      "netIncome": 226257000000,
+      "weightedShares": 24322750000,
+      "supportingSources": [
+        {
+          "reportDate": "2026-02-25",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "sourceName": "SEC Form 10-K"
+        },
+        {
+          "reportDate": "2025-11-19",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/nvda-20251026.htm",
           "sourceName": "SEC Form 10-Q"
         }
       ]
@@ -4824,43 +4756,33 @@
     },
     {
       "symbol": "ADBE",
-      "periodEnd": "2026-08-28",
+      "periodEnd": "2026-11-27",
       "eps": {
         "symbol": "ADBE",
         "currency": "USD",
         "epsBasis": "share",
         "accounting": "GAAP",
         "method": "historical_diluted_eps_growth",
-        "periodEnd": "2026-08-28",
-        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm",
-        "sourceName": "SEC Form 10-Q",
-        "reportDate": "2026-09-22",
-        "baseEps": 17.9177,
+        "periodEnd": "2026-11-27",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm",
+        "sourceName": "SEC Form 10-K",
+        "reportDate": "2026-01-15",
+        "baseEps": 16.7,
         "baseFiscalYear": 2025,
-        "basePeriodEnd": "2026-08-28",
-        "basePeriodType": "ttm",
-        "growthRate": 0.098738,
+        "basePeriodEnd": "2025-11-28",
+        "basePeriodType": "annual",
+        "growthRate": 0.147923,
         "annualChange": null,
         "years": {
-          "2027": 20.16,
-          "2028": 22.15,
-          "2029": 24.34
+          "2027": 22.01,
+          "2028": 25.26,
+          "2029": 29.0
         },
         "supportingSources": [
-          {
-            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm",
-            "sourceName": "SEC Form 10-Q",
-            "reportDate": "2026-09-22"
-          },
           {
             "sourceUrl": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm",
             "sourceName": "SEC Form 10-K",
             "reportDate": "2026-01-15"
-          },
-          {
-            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/796343/000079634325000107/adbe-20250829.htm",
-            "sourceName": "SEC Form 10-Q",
-            "reportDate": "2025-09-24"
           }
         ],
         "history": [
@@ -4893,22 +4815,16 @@
       "revenue": {
         "currency": "USD",
         "accounting": "GAAP",
-        "periodEnd": "2026-08-28",
+        "periodEnd": "2026-11-27",
         "baseFiscalYear": 2025,
-        "basePeriodEnd": "2026-08-28",
-        "basePeriodType": "ttm",
+        "basePeriodEnd": "2025-11-28",
+        "basePeriodType": "annual",
         "reportDate": "2026-01-15",
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm",
         "sourceName": "SEC Form 10-K",
-        "supportingSources": [
-          {
-            "reportDate": "2026-09-22",
-            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm",
-            "sourceName": "SEC Form 10-Q"
-          }
-        ],
-        "baseValue": 25970000000,
-        "growthRate": 0.10799113813179462,
+        "supportingSources": [],
+        "baseValue": 23769000000,
+        "growthRate": 0.10663449024701799,
         "method": "annual_revenue_growth",
         "history": [
           {
@@ -4928,36 +4844,24 @@
           }
         ],
         "years": {
-          "2027": 29529489396,
-          "2028": 32718412565,
-          "2029": 36251711176
+          "2027": 29108465664,
+          "2028": 32212432062,
+          "2029": 35647388335
         }
       },
       "fcf": {
         "currency": "USD",
         "accounting": "GAAP",
-        "periodEnd": "2026-08-28",
+        "periodEnd": "2026-11-27",
         "baseFiscalYear": 2025,
         "sourceName": "SEC Form 10-K",
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm",
         "reportDate": "2026-01-15",
-        "basePeriodEnd": "2026-08-28",
-        "basePeriodType": "ttm",
-        "baseValue": 10592000000,
-        "supportingSources": [
-          {
-            "reportDate": "2026-09-22",
-            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm",
-            "sourceName": "SEC Form 10-Q"
-          },
-          {
-            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm",
-            "sourceName": "SEC Form 10-Q",
-            "reportDate": "2026-09-22"
-          }
-        ],
+        "basePeriodEnd": "2025-11-28",
+        "basePeriodType": "annual",
+        "baseValue": 9852000000,
         "capexBasis": "ppe",
-        "margin": 0.386978062162295,
+        "margin": 0.36610090676586843,
         "method": "annual_fcf_margin",
         "history": [
           {
@@ -4986,9 +4890,9 @@
           }
         ],
         "years": {
-          "2027": 11427264583,
-          "2028": 12661307891,
-          "2029": 14028616941
+          "2027": 10656635674,
+          "2028": 11793000587,
+          "2029": 13050541193
         }
       }
     },
@@ -6110,49 +6014,29 @@
     },
     {
       "symbol": "AVGO",
-      "periodEnd": "2026-08-02",
+      "periodEnd": "2026-11-01",
       "eps": {
         "symbol": "AVGO",
         "currency": "USD",
         "epsBasis": "share",
         "accounting": "GAAP",
         "method": "historical_diluted_eps_growth",
-        "periodEnd": "2026-08-02",
-        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm",
-        "sourceName": "SEC Form 10-Q",
-        "reportDate": "2026-09-10",
-        "baseEps": 7.83,
+        "periodEnd": "2026-11-01",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm",
+        "sourceName": "SEC Form 10-K",
+        "reportDate": "2025-12-18",
+        "baseEps": 4.77,
         "baseFiscalYear": 2025,
-        "basePeriodEnd": "2026-08-02",
-        "basePeriodType": "ttm",
-        "growthRate": 0.25,
+        "basePeriodEnd": "2025-11-02",
+        "basePeriodType": "annual",
+        "growthRate": 0.025,
         "annualChange": null,
         "years": {
-          "2027": 10.35,
-          "2028": 12.94,
-          "2029": 16.18
+          "2027": 5.01,
+          "2028": 5.14,
+          "2029": 5.27
         },
         "supportingSources": [
-          {
-            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm",
-            "sourceName": "SEC Form 10-Q",
-            "reportDate": "2026-09-10"
-          },
-          {
-            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000054/avgo-20260503.htm",
-            "sourceName": "SEC Form 10-Q",
-            "reportDate": "2026-06-09"
-          },
-          {
-            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000016/avgo-20260201.htm",
-            "sourceName": "SEC Form 10-Q",
-            "reportDate": "2026-03-11"
-          },
-          {
-            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000116/avgo-11022025x8kxex99.htm",
-            "sourceName": "SEC Form 8-K",
-            "reportDate": "2025-12-11"
-          },
           {
             "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm",
             "sourceName": "SEC Form 10-K",
@@ -6189,21 +6073,15 @@
       "revenue": {
         "currency": "USD",
         "accounting": "GAAP",
-        "periodEnd": "2026-08-02",
+        "periodEnd": "2026-11-01",
         "baseFiscalYear": 2025,
-        "basePeriodEnd": "2026-08-02",
-        "basePeriodType": "ttm",
+        "basePeriodEnd": "2025-11-02",
+        "basePeriodType": "annual",
         "reportDate": "2025-12-18",
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm",
         "sourceName": "SEC Form 10-K",
-        "supportingSources": [
-          {
-            "reportDate": "2026-09-10",
-            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm",
-            "sourceName": "SEC Form 10-Q"
-          }
-        ],
-        "baseValue": 89104000000,
+        "supportingSources": [],
+        "baseValue": 63887000000,
         "growthRate": 0.3,
         "method": "annual_revenue_growth",
         "history": [
@@ -6224,36 +6102,24 @@
           }
         ],
         "years": {
-          "2027": 123770488357,
-          "2028": 160901634865,
-          "2029": 209172125324
+          "2027": 107969030000,
+          "2028": 140359739000,
+          "2029": 182467660700
         }
       },
       "fcf": {
         "currency": "USD",
         "accounting": "GAAP",
-        "periodEnd": "2026-08-02",
+        "periodEnd": "2026-11-01",
         "baseFiscalYear": 2025,
         "sourceName": "SEC Form 10-K",
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm",
         "reportDate": "2025-12-18",
-        "basePeriodEnd": "2026-08-02",
-        "basePeriodType": "ttm",
-        "baseValue": 39403000000,
-        "supportingSources": [
-          {
-            "reportDate": "2026-09-10",
-            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm",
-            "sourceName": "SEC Form 10-Q"
-          },
-          {
-            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm",
-            "sourceName": "SEC Form 10-Q",
-            "reportDate": "2026-09-10"
-          }
-        ],
+        "basePeriodEnd": "2025-11-02",
+        "basePeriodType": "annual",
+        "baseValue": 26914000000,
         "capexBasis": "ppe",
-        "margin": 0.43174432844459054,
+        "margin": 0.4212750637844945,
         "method": "annual_fcf_margin",
         "history": [
           {
@@ -6282,9 +6148,9 @@
           }
         ],
         "years": {
-          "2027": 53437206377,
-          "2028": 69468368290,
-          "2029": 90308878777
+          "2027": 45484660000,
+          "2028": 59130058000,
+          "2029": 76869075400
         }
       }
     },
@@ -11758,25 +11624,35 @@
         "accounting": "GAAP",
         "method": "historical_diluted_eps_growth",
         "periodEnd": "2026-10-25",
-        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
-        "sourceName": "SEC Form 10-K",
-        "reportDate": "2026-02-25",
-        "baseEps": 4.9,
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+        "sourceName": "SEC Form 10-Q",
+        "reportDate": "2026-12-09",
+        "baseEps": 9.3023,
         "baseFiscalYear": 2026,
-        "basePeriodEnd": "2026-01-25",
-        "basePeriodType": "annual",
+        "basePeriodEnd": "2026-10-25",
+        "basePeriodType": "ttm",
         "growthRate": 0.25,
         "annualChange": null,
         "years": {
-          "2027": 6.12,
-          "2028": 7.66,
-          "2029": 9.57
+          "2027": 9.84,
+          "2028": 12.3,
+          "2029": 15.38
         },
         "supportingSources": [
+          {
+            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+            "sourceName": "SEC Form 10-Q",
+            "reportDate": "2026-12-09"
+          },
           {
             "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
             "sourceName": "SEC Form 10-K",
             "reportDate": "2026-02-25"
+          },
+          {
+            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/nvda-20251026.htm",
+            "sourceName": "SEC Form 10-Q",
+            "reportDate": "2025-11-19"
           }
         ],
         "history": [
@@ -11811,13 +11687,19 @@
         "accounting": "GAAP",
         "periodEnd": "2026-10-25",
         "baseFiscalYear": 2026,
-        "basePeriodEnd": "2026-01-25",
-        "basePeriodType": "annual",
+        "basePeriodEnd": "2026-10-25",
+        "basePeriodType": "ttm",
         "reportDate": "2026-02-25",
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
         "sourceName": "SEC Form 10-K",
-        "supportingSources": [],
-        "baseValue": 215938000000,
+        "supportingSources": [
+          {
+            "reportDate": "2026-12-09",
+            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+            "sourceName": "SEC Form 10-Q"
+          }
+        ],
+        "baseValue": 361808000000,
         "growthRate": 0.3,
         "method": "annual_revenue_growth",
         "history": [
@@ -11838,9 +11720,9 @@
           }
         ],
         "years": {
-          "2027": 280719400000,
-          "2028": 364935220000,
-          "2029": 474415786000
+          "2027": 386593650735,
+          "2028": 502571745956,
+          "2029": 653343269742
         }
       },
       "fcf": {
@@ -11851,11 +11733,23 @@
         "sourceName": "SEC Form 10-K",
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
         "reportDate": "2026-02-25",
-        "basePeriodEnd": "2026-01-25",
-        "basePeriodType": "annual",
-        "baseValue": 96676000000,
+        "basePeriodEnd": "2026-10-25",
+        "basePeriodType": "ttm",
+        "baseValue": 148723000000,
+        "supportingSources": [
+          {
+            "reportDate": "2026-12-09",
+            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+            "sourceName": "SEC Form 10-Q"
+          },
+          {
+            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+            "sourceName": "SEC Form 10-Q",
+            "reportDate": "2026-12-09"
+          }
+        ],
         "capexBasis": "productive_assets",
-        "margin": 0.44770258129648327,
+        "margin": 0.4456184683508778,
         "method": "annual_fcf_margin",
         "history": [
           {
@@ -11884,9 +11778,9 @@
           }
         ],
         "years": {
-          "2027": 125678800000,
-          "2028": 163382440000,
-          "2029": 212397172000
+          "2027": 172273270515,
+          "2028": 223955251669,
+          "2029": 291141827170
         }
       }
     },
