@@ -193,20 +193,62 @@ def extract_meeting_downloads(hrefs: list[str], today: date) -> dict[date, str]:
     return downloads
 
 
-async def fetch_official_csvs(timeout_seconds: float = 120, *, headless: bool = True) -> dict[date, bytes]:
+async def dismiss_public_notices(page) -> int:
+    """Use the official close control on the dismissible market-data notice.
+
+    This notice advertises free site registration. It is not a login form or
+    access challenge: closing it is an ordinary supported page action.
+    """
+    close = page.locator(".cme-market-data-modal-wrapper").get_by_role(
+        "button", name="Close modal", exact=True)
+    if await close.count() and await close.first.is_visible():
+        await close.first.click(timeout=5000)
+        print("Closed the dismissible CME market-data notice", flush=True)
+        return 1
+    return 0
+
+
+async def run_collection_with_retries(collect_once, *, attempts: int = 3,
+                                      retry_delay: float = 2.0):
+    """Retry transient collection failures using fresh ordinary sessions."""
+    if not 1 <= attempts <= 3:
+        raise ValueError("Collection attempts must be between 1 and 3")
+    for attempt in range(1, attempts + 1):
+        try:
+            return await collect_once()
+        except CollectionError as error:
+            print(f"Collection attempt {attempt}/{attempts} failed: {error}",
+                  file=sys.stderr, flush=True)
+            if attempt == attempts:
+                raise CollectionError(f"After {attempts} attempt(s): {error}") from None
+            await asyncio.sleep(retry_delay)
+
+
+async def fetch_official_csvs(timeout_seconds: float = 120, *, headless: bool = True,
+                             attempts: int = 3) -> dict[date, bytes]:
     try:
         from playwright.async_api import async_playwright, TimeoutError as BrowserTimeout
     except ImportError:
         raise CollectionError("Playwright is not installed; install requirements.txt and Chromium") from None
 
+    phase = "starting browser"
+
+    def set_phase(value):
+        nonlocal phase
+        phase = value
+        print(f"FedWatch: {phase}", flush=True)
+
     async def fetch() -> dict[date, bytes]:
+        set_phase("starting browser")
         async with async_playwright() as playwright:
             browser = await playwright.chromium.launch(headless=headless, channel="chromium")
             try:
                 context = await browser.new_context(accept_downloads=True, locale="en-US")
                 page = await context.new_page()
-                page.set_default_timeout(timeout_seconds * 1000)
-                response = await page.goto(OFFICIAL_PARENT, wait_until="domcontentloaded")
+                page.set_default_timeout(min(timeout_seconds, 40) * 1000)
+                set_phase("loading official CME page")
+                response = await page.goto(OFFICIAL_PARENT, wait_until="domcontentloaded",
+                                           timeout=min(timeout_seconds, 60) * 1000)
                 if response is None or response.status >= 400:
                     status = response.status if response else "no response"
                     raise CollectionError(f"Official CME parent page could not be loaded (HTTP {status})")
@@ -219,16 +261,31 @@ async def fetch_official_csvs(timeout_seconds: float = 120, *, headless: bool = 
                 # The iframe is created and navigated by CME's own parent page.
                 # Entering through the parent provides the normal public session.
                 frame = page.frame_locator('iframe[src*="cmegroup-tools.quikstrike.net"]')
-                await frame.locator('a[id$="_lbDownloads"]').click()
+                set_phase("waiting for FedWatch tool")
+                downloads_button = frame.locator('a[id$="_lbDownloads"]')
+                await downloads_button.wait_for(state="visible")
+                set_phase("opening historical Downloads")
+                # The notice can appear after the iframe finishes loading. A
+                # normal click can time out when it covers the iframe; check
+                # again before retrying, without force-clicks or DOM changes.
+                for click_attempt in range(3):
+                    await dismiss_public_notices(page)
+                    try:
+                        await downloads_button.click(timeout=10000)
+                        break
+                    except BrowserTimeout:
+                        if click_attempt == 2:
+                            raise
                 links = frame.locator('a[href*="Export/FedWatch/MeetingExport.aspx"]')
                 await links.first.wait_for(state="visible")
                 hrefs = await links.evaluate_all("elements => elements.map(element => element.href)")
                 urls = extract_meeting_downloads(hrefs, datetime.now(NEW_YORK).date())
                 collected = {}
                 for meeting_date, url in sorted(urls.items()):
+                    set_phase(f"downloading official history for {meeting_date.isoformat()}")
                     # Use the browser's ordinary request context and the exact
                     # rendered link. Do not forge Referer, cookies, or credentials.
-                    result = await context.request.get(url, timeout=timeout_seconds * 1000)
+                    result = await context.request.get(url, timeout=min(timeout_seconds, 30) * 1000)
                     if result.status != 200:
                         raise CollectionError(f"Official CSV download failed for {meeting_date.isoformat()} (HTTP {result.status})")
                     if "text/html" in result.headers.get("content-type", "").lower():
@@ -242,18 +299,21 @@ async def fetch_official_csvs(timeout_seconds: float = 120, *, headless: bool = 
             finally:
                 await browser.close()
 
-    try:
-        return await asyncio.wait_for(fetch(), timeout=timeout_seconds)
-    except CollectionError:
-        raise
-    except asyncio.TimeoutError:
-        raise CollectionError("Timed out loading official CME probability downloads") from None
-    except Exception as error:
-        # Playwright exceptions may contain the entire session-bearing URL.
-        # Only expose the exception class, never its raw message or traceback.
-        detail = re.sub(r"https?://\S+", "[official address]", str(error))
-        detail = re.sub(r"(?i)(insid|qsid)=[^\s&]+", r"\1=[redacted]", detail)
-        raise CollectionError(f"Official browser collection failed ({type(error).__name__}): {detail[:500]}") from None
+    async def one_attempt():
+        try:
+            return await asyncio.wait_for(fetch(), timeout=timeout_seconds)
+        except CollectionError:
+            raise
+        except (asyncio.TimeoutError, BrowserTimeout):
+            raise CollectionError(f"Timed out while {phase}") from None
+        except Exception as error:
+            # Browser errors may contain the session URL. Keep the phase and
+            # sanitized diagnostic, but never publish session identifiers.
+            detail = re.sub(r"https?://\S+", "[official address]", str(error))
+            detail = re.sub(r"(?i)(insid|qsid)=[^\s&]+", r"\1=[redacted]", detail)
+            raise CollectionError(f"Failed while {phase} ({type(error).__name__}): {detail[:500]}") from None
+
+    return await run_collection_with_retries(one_attempt, attempts=attempts)
 
 
 def atomic_write_json(path: Path, value: dict) -> None:
@@ -321,13 +381,16 @@ async def update_files(output_dir: Path, timeout_seconds: float = 120, *,
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=Path(__file__).resolve().parent)
-    parser.add_argument("--timeout", type=float, default=120, help="Total collection timeout in seconds (default: 120)")
+    parser.add_argument("--timeout", type=float, default=120, help="Timeout per collection attempt in seconds (default: 120)")
+    parser.add_argument("--attempts", type=int, choices=range(1, 4), default=3,
+                        help="Fresh-session collection attempts, from 1 to 3 (default: 3)")
     parser.add_argument("--headed", action="store_true", help="Use a regular browser window; on Linux run with xvfb-run")
     arguments = parser.parse_args()
     if not math.isfinite(arguments.timeout) or arguments.timeout <= 0:
         parser.error("--timeout must be a finite positive number")
     async def download(timeout):
-        return await fetch_official_csvs(timeout, headless=not arguments.headed)
+        return await fetch_official_csvs(timeout, headless=not arguments.headed,
+                                        attempts=arguments.attempts)
     return asyncio.run(update_files(arguments.output_dir, arguments.timeout, downloader=download))
 
 

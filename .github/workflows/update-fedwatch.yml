@@ -10,7 +10,7 @@ on:
     paths:
       - '.github/workflows/update-fedwatch.yml'
       - 'fedwatch-data/collector.py'
-      - 'fedwatch-data/test_collector.py'
+      - 'fedwatch-data/test_*.py'
       - 'fedwatch-data/requirements.txt'
 
 permissions:
