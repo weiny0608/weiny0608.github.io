@@ -65,7 +65,7 @@ class NoticePage:
 
     def locator(self, selector):
         self.selectors.append(selector)
-        if selector != ".cme-market-data-modal-wrapper":
+        if selector != "#cme-market-data-modal-wrapper, .cme-market-data-modal-wrapper":
             raise AssertionError("Do not query or dismiss an unrelated page dialog")
         return self.notice
 
@@ -100,7 +100,7 @@ class PublicNoticeTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(await dismiss_public_notices(page), 0)
         self.assertTrue(page.auth_visible)
         self.assertEqual(page.auth_close_count, 0)
-        self.assertTrue(all(selector == ".cme-market-data-modal-wrapper" for selector in page.selectors))
+        self.assertTrue(all(selector == "#cme-market-data-modal-wrapper, .cme-market-data-modal-wrapper" for selector in page.selectors))
 
 
 class CollectionRecoveryTests(unittest.IsolatedAsyncioTestCase):

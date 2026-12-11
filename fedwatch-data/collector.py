@@ -199,7 +199,7 @@ async def dismiss_public_notices(page) -> int:
     This notice advertises free site registration. It is not a login form or
     access challenge: closing it is an ordinary supported page action.
     """
-    close = page.locator(".cme-market-data-modal-wrapper").get_by_role(
+    close = page.locator("#cme-market-data-modal-wrapper, .cme-market-data-modal-wrapper").get_by_role(
         "button", name="Close modal", exact=True)
     if await close.count() and await close.first.is_visible():
         await close.first.click(timeout=5000)
