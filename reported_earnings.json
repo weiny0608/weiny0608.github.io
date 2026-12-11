@@ -1,6 +1,19 @@
 {
-  "updatedAt": "2026-12-10T01:42:02+00:00",
+  "updatedAt": "2026-12-11T04:40:42+00:00",
   "results": [
+    {
+      "symbol": "COST",
+      "reportDate": "2026-12-10",
+      "periodEnd": "2026-11-22",
+      "quarter": "Q1 FY2027",
+      "revenue": 75767000000.0,
+      "eps": 5.66,
+      "currency": "USD",
+      "accounting": "GAAP",
+      "epsBasis": "share",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000181/costex9918-k121026.htm",
+      "sourceName": "SEC Form 8-K"
+    },
     {
       "symbol": "AVGO",
       "reportDate": "2026-12-09",
@@ -987,19 +1000,6 @@
       "accounting": "GAAP",
       "epsBasis": "share",
       "sourceUrl": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm",
-      "sourceName": "SEC Form 8-K"
-    },
-    {
-      "symbol": "COST",
-      "reportDate": "2026-09-24",
-      "periodEnd": "2026-08-30",
-      "quarter": "Q4 FY2026",
-      "revenue": 95723000000.0,
-      "eps": 6.75,
-      "currency": "USD",
-      "accounting": "GAAP",
-      "epsBasis": "share",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000084/costex9918-k92426.htm",
       "sourceName": "SEC Form 8-K"
     },
     {
@@ -3428,19 +3428,6 @@
           "sourceName": "SEC Form 10-Q"
         }
       ]
-    },
-    {
-      "symbol": "COST",
-      "currency": "USD",
-      "epsBasis": "share",
-      "accounting": "GAAP",
-      "periodEnd": "2026-08-30",
-      "reportDate": "2026-10-07",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
-      "sourceName": "SEC Form 10-K",
-      "periodStart": "2025-09-01",
-      "eps": 20.76,
-      "method": "reported_annual"
     },
     {
       "symbol": "CRM",
@@ -6918,14 +6905,14 @@
     },
     {
       "symbol": "COST",
-      "periodEnd": "2026-08-30",
+      "periodEnd": "2026-11-22",
       "eps": {
         "symbol": "COST",
         "currency": "USD",
         "epsBasis": "share",
         "accounting": "GAAP",
         "method": "historical_diluted_eps_growth",
-        "periodEnd": "2026-08-30",
+        "periodEnd": "2026-11-22",
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
         "sourceName": "SEC Form 10-K",
         "reportDate": "2026-10-07",
@@ -6977,7 +6964,7 @@
       "revenue": {
         "currency": "USD",
         "accounting": "GAAP",
-        "periodEnd": "2026-08-30",
+        "periodEnd": "2026-11-22",
         "baseFiscalYear": 2026,
         "basePeriodEnd": "2026-08-30",
         "basePeriodType": "annual",
@@ -7014,7 +7001,7 @@
       "fcf": {
         "currency": "USD",
         "accounting": "GAAP",
-        "periodEnd": "2026-08-30",
+        "periodEnd": "2026-11-22",
         "baseFiscalYear": 2026,
         "sourceName": "SEC Form 10-K",
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
