@@ -4,43 +4,13 @@
     "name": "CME FedWatch",
     "url": "https://www.cmegroup.com/cn-t/markets/interest-rates/cme-fedwatch-tool.html"
   },
-  "retrieved_at": "2026-12-11T01:16:09Z",
-  "data_as_of": "2026-12-09",
+  "retrieved_at": "2026-12-11T19:50:08Z",
+  "data_as_of": "2026-12-10",
   "meetings": [
     {
       "meeting_date": "2027-01-27",
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-10",
       "rates": [
-        {
-          "lower_bps": 125,
-          "upper_bps": 150,
-          "probability": 0.0
-        },
-        {
-          "lower_bps": 150,
-          "upper_bps": 175,
-          "probability": 0.0
-        },
-        {
-          "lower_bps": 175,
-          "upper_bps": 200,
-          "probability": 0.0
-        },
-        {
-          "lower_bps": 200,
-          "upper_bps": 225,
-          "probability": 0.0
-        },
-        {
-          "lower_bps": 225,
-          "upper_bps": 250,
-          "probability": 0.0
-        },
-        {
-          "lower_bps": 250,
-          "upper_bps": 275,
-          "probability": 0.0
-        },
         {
           "lower_bps": 275,
           "upper_bps": 300,
@@ -69,17 +39,17 @@
         {
           "lower_bps": 400,
           "upper_bps": 425,
-          "probability": 0.234417
+          "probability": 0.242222
         },
         {
           "lower_bps": 425,
           "upper_bps": 450,
-          "probability": 0.741165
+          "probability": 0.757778
         },
         {
           "lower_bps": 450,
           "upper_bps": 475,
-          "probability": 0.024417
+          "probability": 0.0
         },
         {
           "lower_bps": 475,
@@ -95,30 +65,10 @@
           "lower_bps": 525,
           "upper_bps": 550,
           "probability": 0.0
-        },
-        {
-          "lower_bps": 550,
-          "upper_bps": 575,
-          "probability": 0.0
-        },
-        {
-          "lower_bps": 575,
-          "upper_bps": 600,
-          "probability": 0.0
-        },
-        {
-          "lower_bps": 600,
-          "upper_bps": 625,
-          "probability": 0.0
-        },
-        {
-          "lower_bps": 625,
-          "upper_bps": 650,
-          "probability": 0.0
         }
       ],
       "previous_day": {
-        "as_of": "2026-12-08",
+        "as_of": "2026-12-09",
         "rates": [
           {
             "lower_bps": 125,
@@ -178,17 +128,17 @@
           {
             "lower_bps": 400,
             "upper_bps": 425,
-            "probability": 0.292099
+            "probability": 0.234417
           },
           {
             "lower_bps": 425,
             "upper_bps": 450,
-            "probability": 0.665802
+            "probability": 0.741165
           },
           {
             "lower_bps": 450,
             "upper_bps": 475,
-            "probability": 0.042099
+            "probability": 0.024417
           },
           {
             "lower_bps": 475,
@@ -228,7 +178,7 @@
         ]
       },
       "previous_week": {
-        "as_of": "2026-12-02",
+        "as_of": "2026-12-03",
         "rates": [
           {
             "lower_bps": 125,
@@ -340,38 +290,8 @@
     },
     {
       "meeting_date": "2027-03-17",
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-10",
       "rates": [
-        {
-          "lower_bps": 0,
-          "upper_bps": 25,
-          "probability": 0.0
-        },
-        {
-          "lower_bps": 25,
-          "upper_bps": 50,
-          "probability": 0.0
-        },
-        {
-          "lower_bps": 50,
-          "upper_bps": 75,
-          "probability": 0.0
-        },
-        {
-          "lower_bps": 75,
-          "upper_bps": 100,
-          "probability": 0.0
-        },
-        {
-          "lower_bps": 100,
-          "upper_bps": 125,
-          "probability": 0.0
-        },
-        {
-          "lower_bps": 125,
-          "upper_bps": 150,
-          "probability": 0.0
-        },
         {
           "lower_bps": 150,
           "upper_bps": 175,
@@ -425,22 +345,22 @@
         {
           "lower_bps": 400,
           "upper_bps": 425,
-          "probability": 0.07133
+          "probability": 0.08374
         },
         {
           "lower_bps": 425,
           "upper_bps": 450,
-          "probability": 0.388614
+          "probability": 0.420457
         },
         {
           "lower_bps": 450,
           "upper_bps": 475,
-          "probability": 0.523069
+          "probability": 0.495803
         },
         {
           "lower_bps": 475,
           "upper_bps": 500,
-          "probability": 0.016987
+          "probability": 0.0
         },
         {
           "lower_bps": 500,
@@ -476,30 +396,10 @@
           "lower_bps": 650,
           "upper_bps": 675,
           "probability": 0.0
-        },
-        {
-          "lower_bps": 675,
-          "upper_bps": 700,
-          "probability": 0.0
-        },
-        {
-          "lower_bps": 700,
-          "upper_bps": 725,
-          "probability": 0.0
-        },
-        {
-          "lower_bps": 725,
-          "upper_bps": 750,
-          "probability": 0.0
-        },
-        {
-          "lower_bps": 750,
-          "upper_bps": 775,
-          "probability": 0.0
         }
       ],
       "previous_day": {
-        "as_of": "2026-12-08",
+        "as_of": "2026-12-09",
         "rates": [
           {
             "lower_bps": 0,
@@ -584,22 +484,22 @@
           {
             "lower_bps": 400,
             "upper_bps": 425,
-            "probability": 0.077198
+            "probability": 0.07133
           },
           {
             "lower_bps": 425,
             "upper_bps": 450,
-            "probability": 0.390863
+            "probability": 0.388614
           },
           {
             "lower_bps": 450,
             "upper_bps": 475,
-            "probability": 0.500966
+            "probability": 0.523069
           },
           {
             "lower_bps": 475,
             "upper_bps": 500,
-            "probability": 0.030973
+            "probability": 0.016987
           },
           {
             "lower_bps": 500,
@@ -659,7 +559,7 @@
         ]
       },
       "previous_week": {
-        "as_of": "2026-12-02",
+        "as_of": "2026-12-03",
         "rates": [
           {
             "lower_bps": 0,
@@ -744,22 +644,22 @@
           {
             "lower_bps": 400,
             "upper_bps": 425,
-            "probability": 0.05991
+            "probability": 0.064465
           },
           {
             "lower_bps": 425,
             "upper_bps": 450,
-            "probability": 0.356216
+            "probability": 0.364652
           },
           {
             "lower_bps": 450,
             "upper_bps": 475,
-            "probability": 0.542122
+            "probability": 0.530158
           },
           {
             "lower_bps": 475,
             "upper_bps": 500,
-            "probability": 0.041751
+            "probability": 0.040725
           },
           {
             "lower_bps": 500,
@@ -821,13 +721,8 @@
     },
     {
       "meeting_date": "2027-04-28",
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-10",
       "rates": [
-        {
-          "lower_bps": 0,
-          "upper_bps": 25,
-          "probability": 0.0
-        },
         {
           "lower_bps": 25,
           "upper_bps": 50,
@@ -906,27 +801,27 @@
         {
           "lower_bps": 400,
           "upper_bps": 425,
-          "probability": 0.045345
+          "probability": 0.05144
         },
         {
           "lower_bps": 425,
           "upper_bps": 450,
-          "probability": 0.273032
+          "probability": 0.29058
         },
         {
           "lower_bps": 450,
           "upper_bps": 475,
-          "probability": 0.474089
+          "probability": 0.466741
         },
         {
           "lower_bps": 475,
           "upper_bps": 500,
-          "probability": 0.201346
+          "probability": 0.191238
         },
         {
           "lower_bps": 500,
           "upper_bps": 525,
-          "probability": 0.006188
+          "probability": 0.0
         },
         {
           "lower_bps": 525,
@@ -982,30 +877,10 @@
           "lower_bps": 775,
           "upper_bps": 800,
           "probability": 0.0
-        },
-        {
-          "lower_bps": 800,
-          "upper_bps": 825,
-          "probability": 0.0
-        },
-        {
-          "lower_bps": 825,
-          "upper_bps": 850,
-          "probability": 0.0
-        },
-        {
-          "lower_bps": 850,
-          "upper_bps": 875,
-          "probability": 0.0
-        },
-        {
-          "lower_bps": 875,
-          "upper_bps": 900,
-          "probability": 0.0
         }
       ],
       "previous_day": {
-        "as_of": "2026-12-08",
+        "as_of": "2026-12-09",
         "rates": [
           {
             "lower_bps": 0,
@@ -1090,27 +965,27 @@
           {
             "lower_bps": 400,
             "upper_bps": 425,
-            "probability": 0.049076
+            "probability": 0.045345
           },
           {
             "lower_bps": 425,
             "upper_bps": 450,
-            "probability": 0.276599
+            "probability": 0.273032
           },
           {
             "lower_bps": 450,
             "upper_bps": 475,
-            "probability": 0.460857
+            "probability": 0.474089
           },
           {
             "lower_bps": 475,
             "upper_bps": 500,
-            "probability": 0.202185
+            "probability": 0.201346
           },
           {
             "lower_bps": 500,
             "upper_bps": 525,
-            "probability": 0.011283
+            "probability": 0.006188
           },
           {
             "lower_bps": 525,
@@ -1190,7 +1065,7 @@
         ]
       },
       "previous_week": {
-        "as_of": "2026-12-02",
+        "as_of": "2026-12-03",
         "rates": [
           {
             "lower_bps": 0,
@@ -1275,27 +1150,27 @@
           {
             "lower_bps": 400,
             "upper_bps": 425,
-            "probability": 0.038086
+            "probability": 0.042363
           },
           {
             "lower_bps": 425,
             "upper_bps": 450,
-            "probability": 0.248276
+            "probability": 0.261731
           },
           {
             "lower_bps": 450,
             "upper_bps": 475,
-            "probability": 0.474399
+            "probability": 0.473413
           },
           {
             "lower_bps": 475,
             "upper_bps": 500,
-            "probability": 0.224029
+            "probability": 0.208531
           },
           {
             "lower_bps": 500,
             "upper_bps": 525,
-            "probability": 0.015209
+            "probability": 0.013963
           },
           {
             "lower_bps": 525,
@@ -1377,7 +1252,7 @@
     },
     {
       "meeting_date": "2027-06-09",
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-10",
       "rates": [
         {
           "lower_bps": 0,
@@ -1462,32 +1337,32 @@
         {
           "lower_bps": 400,
           "upper_bps": 425,
-          "probability": 0.027499
+          "probability": 0.032334
         },
         {
           "lower_bps": 425,
           "upper_bps": 450,
-          "probability": 0.183421
+          "probability": 0.201757
         },
         {
           "lower_bps": 450,
           "upper_bps": 475,
-          "probability": 0.394959
+          "probability": 0.40131
         },
         {
           "lower_bps": 475,
           "upper_bps": 500,
-          "probability": 0.30869
+          "probability": 0.293568
         },
         {
           "lower_bps": 500,
           "upper_bps": 525,
-          "probability": 0.082997
+          "probability": 0.071031
         },
         {
           "lower_bps": 525,
           "upper_bps": 550,
-          "probability": 0.002436
+          "probability": 0.0
         },
         {
           "lower_bps": 550,
@@ -1563,30 +1438,10 @@
           "lower_bps": 900,
           "upper_bps": 925,
           "probability": 0.0
-        },
-        {
-          "lower_bps": 925,
-          "upper_bps": 950,
-          "probability": 0.0
-        },
-        {
-          "lower_bps": 950,
-          "upper_bps": 975,
-          "probability": 0.0
-        },
-        {
-          "lower_bps": 975,
-          "upper_bps": 1000,
-          "probability": 0.0
-        },
-        {
-          "lower_bps": 1000,
-          "upper_bps": 1025,
-          "probability": 0.0
         }
       ],
       "previous_day": {
-        "as_of": "2026-12-08",
+        "as_of": "2026-12-09",
         "rates": [
           {
             "lower_bps": 0,
@@ -1671,32 +1526,32 @@
           {
             "lower_bps": 400,
             "upper_bps": 425,
-            "probability": 0.028884
+            "probability": 0.027499
           },
           {
             "lower_bps": 425,
             "upper_bps": 450,
-            "probability": 0.18299
+            "probability": 0.183421
           },
           {
             "lower_bps": 450,
             "upper_bps": 475,
-            "probability": 0.385048
+            "probability": 0.394959
           },
           {
             "lower_bps": 475,
             "upper_bps": 500,
-            "probability": 0.30861
+            "probability": 0.30869
           },
           {
             "lower_bps": 500,
             "upper_bps": 525,
-            "probability": 0.089825
+            "probability": 0.082997
           },
           {
             "lower_bps": 525,
             "upper_bps": 550,
-            "probability": 0.004642
+            "probability": 0.002436
           },
           {
             "lower_bps": 550,
@@ -1796,7 +1651,7 @@
         ]
       },
       "previous_week": {
-        "as_of": "2026-12-02",
+        "as_of": "2026-12-03",
         "rates": [
           {
             "lower_bps": 0,
@@ -1881,32 +1736,32 @@
           {
             "lower_bps": 400,
             "upper_bps": 425,
-            "probability": 0.021736
+            "probability": 0.025024
           },
           {
             "lower_bps": 425,
             "upper_bps": 450,
-            "probability": 0.158044
+            "probability": 0.171947
           },
           {
             "lower_bps": 450,
             "upper_bps": 475,
-            "probability": 0.377328
+            "probability": 0.386775
           },
           {
             "lower_bps": 475,
             "upper_bps": 500,
-            "probability": 0.33151
+            "probability": 0.316943
           },
           {
             "lower_bps": 500,
             "upper_bps": 525,
-            "probability": 0.104853
+            "probability": 0.093597
           },
           {
             "lower_bps": 525,
             "upper_bps": 550,
-            "probability": 0.006529
+            "probability": 0.005715
           },
           {
             "lower_bps": 550,
@@ -2008,7 +1863,7 @@
     },
     {
       "meeting_date": "2027-07-28",
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-10",
       "rates": [
         {
           "lower_bps": 0,
@@ -2093,37 +1948,37 @@
         {
           "lower_bps": 400,
           "upper_bps": 425,
-          "probability": 0.025672
+          "probability": 0.02947
         },
         {
           "lower_bps": 425,
           "upper_bps": 450,
-          "probability": 0.173063
+          "probability": 0.186751
         },
         {
           "lower_bps": 450,
           "upper_bps": 475,
-          "probability": 0.380906
+          "probability": 0.383635
         },
         {
           "lower_bps": 475,
           "upper_bps": 500,
-          "probability": 0.31442
+          "probability": 0.303111
         },
         {
           "lower_bps": 500,
           "upper_bps": 525,
-          "probability": 0.097989
+          "probability": 0.090742
         },
         {
           "lower_bps": 525,
           "upper_bps": 550,
-          "probability": 0.007787
+          "probability": 0.006291
         },
         {
           "lower_bps": 550,
           "upper_bps": 575,
-          "probability": 0.000162
+          "probability": 0.0
         },
         {
           "lower_bps": 575,
@@ -2219,30 +2074,10 @@
           "lower_bps": 1025,
           "upper_bps": 1050,
           "probability": 0.0
-        },
-        {
-          "lower_bps": 1050,
-          "upper_bps": 1075,
-          "probability": 0.0
-        },
-        {
-          "lower_bps": 1075,
-          "upper_bps": 1100,
-          "probability": 0.0
-        },
-        {
-          "lower_bps": 1100,
-          "upper_bps": 1125,
-          "probability": 0.0
-        },
-        {
-          "lower_bps": 1125,
-          "upper_bps": 1150,
-          "probability": 0.0
         }
       ],
       "previous_day": {
-        "as_of": "2026-12-08",
+        "as_of": "2026-12-09",
         "rates": [
           {
             "lower_bps": 0,
@@ -2327,37 +2162,37 @@
           {
             "lower_bps": 400,
             "upper_bps": 425,
-            "probability": 0.026326
+            "probability": 0.025672
           },
           {
             "lower_bps": 425,
             "upper_bps": 450,
-            "probability": 0.16934
+            "probability": 0.173063
           },
           {
             "lower_bps": 450,
             "upper_bps": 475,
-            "probability": 0.367152
+            "probability": 0.380906
           },
           {
             "lower_bps": 475,
             "upper_bps": 500,
-            "probability": 0.31538
+            "probability": 0.31442
           },
           {
             "lower_bps": 500,
             "upper_bps": 525,
-            "probability": 0.109203
+            "probability": 0.097989
           },
           {
             "lower_bps": 525,
             "upper_bps": 550,
-            "probability": 0.012187
+            "probability": 0.007787
           },
           {
             "lower_bps": 550,
             "upper_bps": 575,
-            "probability": 0.000411
+            "probability": 0.000162
           },
           {
             "lower_bps": 575,
@@ -2477,7 +2312,7 @@
         ]
       },
       "previous_week": {
-        "as_of": "2026-12-02",
+        "as_of": "2026-12-03",
         "rates": [
           {
             "lower_bps": 0,
@@ -2562,37 +2397,37 @@
           {
             "lower_bps": 400,
             "upper_bps": 425,
-            "probability": 0.01933
+            "probability": 0.022254
           },
           {
             "lower_bps": 425,
             "upper_bps": 450,
-            "probability": 0.142953
+            "probability": 0.15568
           },
           {
             "lower_bps": 450,
             "upper_bps": 475,
-            "probability": 0.35305
+            "probability": 0.36299
           },
           {
             "lower_bps": 475,
             "upper_bps": 500,
-            "probability": 0.336582
+            "probability": 0.324674
           },
           {
             "lower_bps": 500,
             "upper_bps": 525,
-            "probability": 0.129947
+            "probability": 0.118324
           },
           {
             "lower_bps": 525,
             "upper_bps": 550,
-            "probability": 0.017415
+            "probability": 0.015445
           },
           {
             "lower_bps": 550,
             "upper_bps": 575,
-            "probability": 0.000723
+            "probability": 0.000633
           },
           {
             "lower_bps": 575,
@@ -2714,7 +2549,7 @@
     },
     {
       "meeting_date": "2027-09-15",
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-10",
       "rates": [
         {
           "lower_bps": 0,
@@ -2799,42 +2634,42 @@
         {
           "lower_bps": 400,
           "upper_bps": 425,
-          "probability": 0.025159
+          "probability": 0.02947
         },
         {
           "lower_bps": 425,
           "upper_bps": 450,
-          "probability": 0.170115
+          "probability": 0.186751
         },
         {
           "lower_bps": 450,
           "upper_bps": 475,
-          "probability": 0.376749
+          "probability": 0.383635
         },
         {
           "lower_bps": 475,
           "upper_bps": 500,
-          "probability": 0.31575
+          "probability": 0.303111
         },
         {
           "lower_bps": 500,
           "upper_bps": 525,
-          "probability": 0.102318
+          "probability": 0.090742
         },
         {
           "lower_bps": 525,
           "upper_bps": 550,
-          "probability": 0.009591
+          "probability": 0.006291
         },
         {
           "lower_bps": 550,
           "upper_bps": 575,
-          "probability": 0.000314
+          "probability": 0.0
         },
         {
           "lower_bps": 575,
           "upper_bps": 600,
-          "probability": 3e-06
+          "probability": 0.0
         },
         {
           "lower_bps": 600,
@@ -2950,30 +2785,10 @@
           "lower_bps": 1150,
           "upper_bps": 1175,
           "probability": 0.0
-        },
-        {
-          "lower_bps": 1175,
-          "upper_bps": 1200,
-          "probability": 0.0
-        },
-        {
-          "lower_bps": 1200,
-          "upper_bps": 1225,
-          "probability": 0.0
-        },
-        {
-          "lower_bps": 1225,
-          "upper_bps": 1250,
-          "probability": 0.0
-        },
-        {
-          "lower_bps": 1250,
-          "upper_bps": 1275,
-          "probability": 0.0
         }
       ],
       "previous_day": {
-        "as_of": "2026-12-08",
+        "as_of": "2026-12-09",
         "rates": [
           {
             "lower_bps": 0,
@@ -3058,42 +2873,42 @@
           {
             "lower_bps": 400,
             "upper_bps": 425,
-            "probability": 0.024747
+            "probability": 0.025159
           },
           {
             "lower_bps": 425,
             "upper_bps": 450,
-            "probability": 0.160759
+            "probability": 0.170115
           },
           {
             "lower_bps": 450,
             "upper_bps": 475,
-            "probability": 0.355283
+            "probability": 0.376749
           },
           {
             "lower_bps": 475,
             "upper_bps": 500,
-            "probability": 0.318487
+            "probability": 0.31575
           },
           {
             "lower_bps": 500,
             "upper_bps": 525,
-            "probability": 0.121574
+            "probability": 0.102318
           },
           {
             "lower_bps": 525,
             "upper_bps": 550,
-            "probability": 0.018008
+            "probability": 0.009591
           },
           {
             "lower_bps": 550,
             "upper_bps": 575,
-            "probability": 0.001118
+            "probability": 0.000314
           },
           {
             "lower_bps": 575,
             "upper_bps": 600,
-            "probability": 2.5e-05
+            "probability": 3e-06
           },
           {
             "lower_bps": 600,
@@ -3233,7 +3048,7 @@
         ]
       },
       "previous_week": {
-        "as_of": "2026-12-02",
+        "as_of": "2026-12-03",
         "rates": [
           {
             "lower_bps": 0,
@@ -3318,42 +3133,42 @@
           {
             "lower_bps": 400,
             "upper_bps": 425,
-            "probability": 0.017783
+            "probability": 0.020028
           },
           {
             "lower_bps": 425,
             "upper_bps": 450,
-            "probability": 0.133063
+            "probability": 0.142338
           },
           {
             "lower_bps": 450,
             "upper_bps": 475,
-            "probability": 0.336242
+            "probability": 0.342259
           },
           {
             "lower_bps": 475,
             "upper_bps": 500,
-            "probability": 0.3379
+            "probability": 0.328506
           },
           {
             "lower_bps": 500,
             "upper_bps": 525,
-            "probability": 0.146478
+            "probability": 0.138959
           },
           {
             "lower_bps": 525,
             "upper_bps": 550,
-            "probability": 0.026418
+            "probability": 0.025733
           },
           {
             "lower_bps": 550,
             "upper_bps": 575,
-            "probability": 0.002058
+            "probability": 0.002114
           },
           {
             "lower_bps": 575,
             "upper_bps": 600,
-            "probability": 5.8e-05
+            "probability": 6.3e-05
           },
           {
             "lower_bps": 600,
@@ -3495,7 +3310,7 @@
     },
     {
       "meeting_date": "2027-11-17",
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-10",
       "rates": [
         {
           "lower_bps": 0,
@@ -3575,47 +3390,47 @@
         {
           "lower_bps": 375,
           "upper_bps": 400,
-          "probability": 0.008128
+          "probability": 0.009521
         },
         {
           "lower_bps": 400,
           "upper_bps": 425,
-          "probability": 0.071991
+          "probability": 0.080284
         },
         {
           "lower_bps": 425,
           "upper_bps": 450,
-          "probability": 0.236874
+          "probability": 0.25036
         },
         {
           "lower_bps": 450,
           "upper_bps": 475,
-          "probability": 0.357042
+          "probability": 0.35762
         },
         {
           "lower_bps": 475,
           "upper_bps": 500,
-          "probability": 0.246795
+          "probability": 0.234499
         },
         {
           "lower_bps": 500,
           "upper_bps": 525,
-          "probability": 0.07236
+          "probability": 0.063458
         },
         {
           "lower_bps": 525,
           "upper_bps": 550,
-          "probability": 0.006594
+          "probability": 0.004259
         },
         {
           "lower_bps": 550,
           "upper_bps": 575,
-          "probability": 0.000214
+          "probability": 0.0
         },
         {
           "lower_bps": 575,
           "upper_bps": 600,
-          "probability": 2e-06
+          "probability": 0.0
         },
         {
           "lower_bps": 600,
@@ -3756,30 +3571,10 @@
           "lower_bps": 1275,
           "upper_bps": 1300,
           "probability": 0.0
-        },
-        {
-          "lower_bps": 1300,
-          "upper_bps": 1325,
-          "probability": 0.0
-        },
-        {
-          "lower_bps": 1325,
-          "upper_bps": 1350,
-          "probability": 0.0
-        },
-        {
-          "lower_bps": 1350,
-          "upper_bps": 1375,
-          "probability": 0.0
-        },
-        {
-          "lower_bps": 1375,
-          "upper_bps": 1400,
-          "probability": 0.0
         }
       ],
       "previous_day": {
-        "as_of": "2026-12-08",
+        "as_of": "2026-12-09",
         "rates": [
           {
             "lower_bps": 0,
@@ -3859,47 +3654,47 @@
           {
             "lower_bps": 375,
             "upper_bps": 400,
-            "probability": 0.005711
+            "probability": 0.008128
           },
           {
             "lower_bps": 400,
             "upper_bps": 425,
-            "probability": 0.056134
+            "probability": 0.071991
           },
           {
             "lower_bps": 425,
             "upper_bps": 450,
-            "probability": 0.205649
+            "probability": 0.236874
           },
           {
             "lower_bps": 450,
             "upper_bps": 475,
-            "probability": 0.346792
+            "probability": 0.357042
           },
           {
             "lower_bps": 475,
             "upper_bps": 500,
-            "probability": 0.273045
+            "probability": 0.246795
           },
           {
             "lower_bps": 500,
             "upper_bps": 525,
-            "probability": 0.097674
+            "probability": 0.07236
           },
           {
             "lower_bps": 525,
             "upper_bps": 550,
-            "probability": 0.01411
+            "probability": 0.006594
           },
           {
             "lower_bps": 550,
             "upper_bps": 575,
-            "probability": 0.000865
+            "probability": 0.000214
           },
           {
             "lower_bps": 575,
             "upper_bps": 600,
-            "probability": 1.9e-05
+            "probability": 2e-06
           },
           {
             "lower_bps": 600,
@@ -4064,7 +3859,7 @@
         ]
       },
       "previous_week": {
-        "as_of": "2026-12-02",
+        "as_of": "2026-12-03",
         "rates": [
           {
             "lower_bps": 0,
@@ -4144,47 +3939,47 @@
           {
             "lower_bps": 375,
             "upper_bps": 400,
-            "probability": 0.002462
+            "probability": 0.003698
           },
           {
             "lower_bps": 400,
             "upper_bps": 425,
-            "probability": 0.033745
+            "probability": 0.042609
           },
           {
             "lower_bps": 425,
             "upper_bps": 450,
-            "probability": 0.161196
+            "probability": 0.179246
           },
           {
             "lower_bps": 450,
             "upper_bps": 475,
-            "probability": 0.336472
+            "probability": 0.33972
           },
           {
             "lower_bps": 475,
             "upper_bps": 500,
-            "probability": 0.311395
+            "probability": 0.293513
           },
           {
             "lower_bps": 500,
             "upper_bps": 525,
-            "probability": 0.129854
+            "probability": 0.118056
           },
           {
             "lower_bps": 525,
             "upper_bps": 550,
-            "probability": 0.023045
+            "probability": 0.021372
           },
           {
             "lower_bps": 550,
             "upper_bps": 575,
-            "probability": 0.001781
+            "probability": 0.001735
           },
           {
             "lower_bps": 575,
             "upper_bps": 600,
-            "probability": 5e-05
+            "probability": 5.2e-05
           },
           {
             "lower_bps": 600,
