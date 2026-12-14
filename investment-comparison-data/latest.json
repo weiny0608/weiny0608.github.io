@@ -1,6 +1,6 @@
 {
   "schema": "company-comparison-feed.v1",
-  "checkedAt": "2026-12-13T10:01:51.760Z",
+  "checkedAt": "2026-12-14T01:58:58.874Z",
   "companies": [
     {
       "ticker": "MSFT",
@@ -1594,8 +1594,8 @@
     "updatedAt": "2026-12-12T19:52:38+08:00"
   },
   "treasury": {
-    "yieldPct": 4.895,
-    "observedAt": "2026-12-11T17:05:00.000-0500"
+    "yieldPct": 4.905,
+    "observedAt": "2026-12-13T20:57:27.000-0500"
   },
   "sourceStatus": {
     "valuation": "來源模型，資料期間未提供",
