@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T00:02:24+08:00",
+  "updatedAt": "2026-12-17T09:28:18+08:00",
   "source": "BEA / BLS / ADP Official Releases & FRED Auto-Sync Engine",
   "indicators": [
     {
@@ -27,10 +27,11 @@
         "2027-05-28",
         "2027-06-25"
       ],
-      "badgeText": "Fed核心指標",
+      "badgeText": "年增率走高",
       "badgeClass": "status-sticky",
       "sourceName": "BEA Personal Income & Outlays",
-      "sourceUrl": "https://www.bea.gov/news/2026/personal-income-and-outlays-september-2026"
+      "sourceUrl": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
+      "releaseDateISO": "2026-11-25"
     },
     {
       "id": "headline_pce",
@@ -57,10 +58,11 @@
         "2027-05-28",
         "2027-06-25"
       ],
-      "badgeText": "通膨微溫",
+      "badgeText": "年增率走高",
       "badgeClass": "status-sticky",
       "sourceName": "BEA Personal Income & Outlays",
-      "sourceUrl": "https://www.bea.gov/news/2026/personal-income-and-outlays-september-2026"
+      "sourceUrl": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
+      "releaseDateISO": "2026-11-25"
     },
     {
       "id": "nfp",
@@ -162,7 +164,7 @@
       "coreNumericValue": 4.9,
       "prevValue": "6.3%",
       "consensus": "4.4%",
-      "metaLeft": "核心預期: 4.4% ｜ 整體前期: 6.3%",
+      "metaLeft": "整體前期: 6.3% ｜ 核心不含食品及能源",
       "releaseDate": "12/15",
       "referencePeriod": "2026-11",
       "nextReleaseDate": "2027-01-14",
@@ -177,10 +179,11 @@
         "2027-05-13",
         "2027-06-11"
       ],
-      "badgeText": "通膨升溫",
-      "badgeClass": "status-sticky",
+      "badgeText": "年增率趨緩",
+      "badgeClass": "status-easing",
       "sourceName": "BLS Producer Price Index",
-      "sourceUrl": "https://www.bls.gov/news.release/ppi.nr0.htm"
+      "sourceUrl": "https://www.bls.gov/news.release/archives/ppi_12152026.htm",
+      "releaseDateISO": "2026-12-15"
     }
   ]
 }

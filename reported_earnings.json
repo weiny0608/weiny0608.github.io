@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T05:11:41+00:00",
+  "updatedAt": "2026-12-17T01:28:18+00:00",
   "results": [
     {
       "symbol": "ORCL",
@@ -15365,6 +15365,18 @@
           }
         ]
       }
+    }
+  ],
+  "balanceSheets": [
+    {
+      "symbol": "ORCL",
+      "reportDate": "2026-12-15",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-11-30",
+      "currency": "USD",
+      "cashAndEquivalents": 33884000000,
+      "borrowingsExcludingLeases": 134851000000
     }
   ]
 }

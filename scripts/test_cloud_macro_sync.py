@@ -75,10 +75,30 @@ class MacroSyncTests(unittest.TestCase):
         self.assertEqual(item["pendingReferencePeriod"], "2026-12")
 
     def test_calendar_without_new_value_does_not_relabel_other_indicators(self):
-        item = dict(id="ppi", releaseDate="11/13", nextReleaseDate="2026-12-15")
-        sync.resolve_macro_release_schedule(item, "2026-12-16", False)
+        item = dict(id="ppi", releaseDate="11/13", referencePeriod="2026-10", nextReleaseDate="2026-12-15")
+        sync.sync_inflation_indicator(item, eastern(2026, 12, 16, 9, 0), [[], []])
+        self.assertEqual(item["pendingReferencePeriod"], "2026-11")
         self.assertEqual(item["releaseDate"], "11/13")
         self.assertEqual(item["nextReleaseDate"], "2027-01-14")
+
+    def test_inflation_requires_paired_period_and_official_date(self):
+        item = dict(id="ppi", referencePeriod="2026-10")
+        observations = [dict(period=p, value=v) for p, v in
+                        (("2025-10", 100), ("2025-11", 100), ("2026-10", 106.3), ("2026-11", 105.7))]
+        official = lambda key, period: ("2026-12-15", "https://www.bls.gov/example")
+        now = eastern(2026, 12, 15, 9, 0)
+        self.assertIsNone(sync.inflation_observation(item, [observations, observations[:-1]], now, official))
+        self.assertIsNone(sync.inflation_observation(item, [observations, observations], now, lambda *a: None))
+        row = sync.inflation_observation(item, [observations, observations], now, official)
+        self.assertEqual((row["releaseDateISO"], row["referencePeriod"], row["badgeText"]),
+                         ("2026-12-15", "2026-11", "年增率趨緩"))
+
+    def test_inflation_archive_identity_and_date(self):
+        pce = "EMBARGOED UNTIL RELEASE AT 8:30 a.m. EST, Wednesday, November 25, 2026 <h1>Personal Income and Outlays, October 2026</h1>"
+        ppi = "Transmission of material in this release is embargoed until USDL 26-1858 8:30 a.m. (ET) Tuesday, December 15, 2026 PRODUCER PRICE INDEXES - NOVEMBER 2026"
+        self.assertEqual(sync.inflation_release("core_pce", "2026-10", lambda _: pce)[0], "2026-11-25")
+        self.assertIsNone(sync.inflation_release("core_pce", "2026-11", lambda _: pce))
+        self.assertTrue(sync.inflation_release("ppi", "2026-11", lambda _: ppi)[1].endswith("ppi_12152026.htm"))
 
     def test_adp_official_article_fallback_checks_month_and_direction(self):
         link = "https://mediacenter.adp.com/2026-12-02-ADP-National-Employment-Report-Example"

@@ -289,132 +289,136 @@ def sync_employment_indicator(item, now):
     return before != item
 
 
-def resolve_macro_release_schedule(item, today_str, data_updated=False):
-    """Calendar changes alone must not relabel an older observation."""
-    sched = sorted(set(item.get("releaseSchedule") or OFFICIAL_RELEASE_SCHEDULES.get(item.get("id"), [])))
-    if not sched:
-        return False
+INFLATION_SERIES = {"core_pce": ("PCEPILFE",), "headline_pce": ("PCEPI",),
+                    "ppi": ("PPIFIS", "PPIFES")}
+
+def inflation_release(ind_id, period, read=read_public_text):
+    """Require an official release whose headline and date identify this observation."""
+    year, month = map(int, period.split("-"))
+    name = calendar.month_name[month]
+    if ind_id == "ppi":
+        url = "https://www.bls.gov/news.release/ppi.nr0.htm"
+        headline = rf"PRODUCER PRICE INDEXES\s*[-–—]\s*{name}\s+{year}"
+        stamp = r"embargoed until.{0,130}?8:30\s+a\.m\.\s*\(ET\)"
+    else:
+        slug = f"personal-income-and-outlays-{name.lower()}-{year}"
+        headline = rf"Personal Income and Outlays,\s*{name}\s+{year}"
+        stamp = r"EMBARGOED UNTIL RELEASE AT\s+8:30\s+a\.m\.\s+E[DS]T"
+    urls = [url] if ind_id == "ppi" else [
+        f"https://www.bea.gov/news/{y}/{slug}" for y in (year, year + 1)
+    ]
+    for url in urls:
+        try:
+            doc = html.unescape(re.sub(r"<[^>]+>", " ", read(url)))
+        except (OSError, ValueError):
+            continue
+        doc = " ".join(doc.split())
+        if not re.search(headline, doc, re.I):
+            continue
+        match = re.search(stamp + r"[\s,]+\w+,\s+(\w+\s+\d{1,2},\s+\d{4})", doc, re.I)
+        if not match:
+            continue
+        try:
+            issued = datetime.strptime(match[1], "%B %d, %Y").date()
+        except ValueError:
+            continue
+        if not date(year, month, 1) < issued <= date.fromisoformat(period + "-01") + timedelta(days=100):
+            continue
+        if ind_id == "ppi":
+            url = f"https://www.bls.gov/news.release/archives/ppi_{issued:%m%d%Y}.htm"
+        return issued.isoformat(), url
+    return None
+
+def inflation_observation(item, series, now, resolver=inflation_release):
+    ind_id = item["id"]
+    by_period = [{x["period"]: x["value"] for x in obs} for obs in series]
+    if not all(by_period):
+        return None
+    newest = {max(values) for values in by_period}
+    if len(newest) != 1:
+        return None
+    period = newest.pop()
+    stored = item.get("referencePeriod", "")
+    if period < stored:
+        return None
+    needed = [period, prior_month(period, 12), prior_month(period), prior_month(period, 13)]
+    if not all(all(k in values and math.isfinite(values[k]) and values[k] > 0 for k in needed) for values in by_period):
+        return None
+    if period == stored and item.get("releaseDateISO"):
+        published = (item["releaseDateISO"], item["sourceUrl"])
+    else:
+        published = resolver(ind_id, period)
+    if not published or not release_visible(ind_id, published[0], now):
+        return None
+    release, url = published
+    current, prior = [
+        round((by_period[0][needed[i]] / by_period[0][needed[i + 1]] - 1) * 100, 1) for i in (0, 2)
+    ]
+    movement = "年增率趨緩" if current < prior else ("年增率走高" if current > prior else "年增率持平")
+    consensus = item.get("consensus") if period == stored else None
+    out = dict(referencePeriod=period, releaseDateISO=release, releaseDate=release[5:].replace("-", "/"),
+               sourceUrl=url, value=f"{current:.1f}%", numericValue=current, prevValue=f"{prior:.1f}%",
+               metaLeft=f"前期: {prior:.1f}%" + (f" ｜ 預期: {consensus}" if consensus else ""),
+               badgeText=movement, badgeClass="status-easing" if current < prior else "status-sticky")
+    if ind_id == "ppi":
+        core = round((by_period[1][needed[0]] / by_period[1][needed[1]] - 1) * 100, 1)
+        out.update(value=f"{current:.1f}% / {core:.1f}%", coreNumericValue=core,
+                   metaLeft=f"整體前期: {prior:.1f}% ｜ 核心不含食品及能源")
+    return out
+
+def sync_inflation_indicator(item, now, observations, resolver=inflation_release):
     before = dict(item)
-    item["releaseSchedule"] = sched
-    if data_updated:
-        past = [d for d in sched if d <= today_str]
-        if past:
-            item["releaseDate"] = past[-1][5:].replace("-", "/")
-    item["nextReleaseDate"] = next((d for d in sched if d >= today_str), "")
+    key = item["id"]
+    schedule = sorted(set(OFFICIAL_RELEASE_SCHEDULES[key]) | set(item.get("releaseSchedule", [])))
+    due = [d for d in schedule if release_visible(key, d, now)]
+    item["releaseSchedule"] = schedule
+    candidate = inflation_observation(item, observations, now, resolver)
+    if candidate:
+        if candidate["referencePeriod"] != item.get("referencePeriod"):
+            item.pop("consensus", None)
+        item.update(candidate)
+    # A future scheduled release is advisory. It is never used as the actual release date.
+    expected = prior_month(due[-1][:7]) if due else ""
+    if expected > item.get("referencePeriod", ""):
+        item.update(pendingReferencePeriod=expected, pendingReleaseDate=due[-1])
+        print(f"::warning::{key}: awaiting verified observation for {expected}")
+    else:
+        item.pop("pendingReferencePeriod", None)
+        item.pop("pendingReleaseDate", None)
+    item["nextReleaseDate"] = next((d for d in schedule if d not in due), "")
     return item != before
 
-
 def sync_macro_indicators(now_tpe, employment_only=False):
-    """
-    同步六大核心總經指標 (Core PCE / Headline PCE / NFP / ADP / 失業率 / PPI)：
-    1. 讀取 FRED 官方公開時間序列，偵測是否有新月份數據
-    2. 檢查並自動推進 releaseDate 與 nextReleaseDate
-    3. 同步寫入 macro_indicators.json、livequotes_hub.js、index.html 與 nasdaq/index.html
-    """
     if not os.path.exists(MACRO_JSON_PATH):
-        print(f"Warning: {MACRO_JSON_PATH} not found.")
-        return False
-
+        raise FileNotFoundError(MACRO_JSON_PATH)
     with open(MACRO_JSON_PATH, "r", encoding="utf-8") as f:
         macro_data = json.load(f)
-
     indicators = {item["id"]: item for item in macro_data.get("indicators", [])}
-    today_str = now_tpe.strftime("%Y-%m-%d")
     updated = False
-
-    if not employment_only:
-        # 1. Core PCE (PCEPILFE YoY %)
-        try:
-            obs = fetch_fred_series("PCEPILFE", 16)
-            if len(obs) >= 13 and "core_pce" in indicators:
-                latest, prev12 = obs[-1], obs[-13]
-                prev1, prev13 = obs[-2], obs[-14]
-                item = indicators["core_pce"]
-                data_up = False
-                if latest["period"] > item.get("referencePeriod", "2026-08"):
-                    yoy = ((latest["value"] / prev12["value"]) - 1.0) * 100.0
-                    prev_yoy = ((prev1["value"] / prev13["value"]) - 1.0) * 100.0
-                    item["value"] = f"{yoy:.1f}%"
-                    item["numericValue"] = round(yoy, 1)
-                    item["prevValue"] = f"{prev_yoy:.1f}%"
-                    item["metaLeft"] = f"前期: {prev_yoy:.1f}% ｜ 預期: {item.get('consensus', f'{yoy:.1f}%')}"
-                    item["referencePeriod"] = latest["period"]
-                    data_up = True
-                    updated = True
-                if resolve_macro_release_schedule(item, today_str, data_up):
-                    updated = True
-        except Exception as e:
-            print(f"[WARN] Core PCE FRED fetch skipped: {e}")
-            if "core_pce" in indicators and resolve_macro_release_schedule(indicators["core_pce"], today_str, False):
-                updated = True
-
-        # 2. Headline PCE (PCEPI YoY %)
-        try:
-            obs = fetch_fred_series("PCEPI", 16)
-            if len(obs) >= 13 and "headline_pce" in indicators:
-                latest, prev12 = obs[-1], obs[-13]
-                prev1, prev13 = obs[-2], obs[-14]
-                item = indicators["headline_pce"]
-                data_up = False
-                if latest["period"] > item.get("referencePeriod", "2026-08"):
-                    yoy = ((latest["value"] / prev12["value"]) - 1.0) * 100.0
-                    prev_yoy = ((prev1["value"] / prev13["value"]) - 1.0) * 100.0
-                    item["value"] = f"{yoy:.1f}%"
-                    item["numericValue"] = round(yoy, 1)
-                    item["prevValue"] = f"{prev_yoy:.1f}%"
-                    item["metaLeft"] = f"前期: {prev_yoy:.1f}% ｜ 預期: {item.get('consensus', f'{yoy:.1f}%')}"
-                    item["referencePeriod"] = latest["period"]
-                    item["badgeText"] = "較前期趨緩" if yoy <= prev_yoy else "通膨微溫"
-                    item["badgeClass"] = "status-easing" if yoy <= prev_yoy else "status-sticky"
-                    data_up = True
-                    updated = True
-                if resolve_macro_release_schedule(item, today_str, data_up):
-                    updated = True
-        except Exception as e:
-            print(f"[WARN] Headline PCE FRED fetch skipped: {e}")
-            if "headline_pce" in indicators and resolve_macro_release_schedule(indicators["headline_pce"], today_str, False):
-                updated = True
-
-    # Employment requires the observation month and its own release date.
     for ind_id in EMPLOYMENT:
         if ind_id in indicators:
             updated = sync_employment_indicator(indicators[ind_id], now_tpe) or updated
-
     if not employment_only:
-        # 6. Producer Price Index (PPIFIS / PPIFES YoY %)
-        try:
-            obs_head = fetch_fred_series("PPIFIS", 16)
-            obs_core = fetch_fred_series("PPIFES", 16)
-            if len(obs_head) >= 13 and len(obs_core) >= 13 and "ppi" in indicators:
-                latest_h, prev12_h = obs_head[-1], obs_head[-13]
-                prev1_h, prev13_h = obs_head[-2], obs_head[-14]
-                latest_c, prev12_c = obs_core[-1], obs_core[-13]
-                item = indicators["ppi"]
-                data_up = False
-                if latest_h["period"] > item.get("referencePeriod", "2026-09"):
-                    yoy_h = ((latest_h["value"] / prev12_h["value"]) - 1.0) * 100.0
-                    prev_yoy_h = ((prev1_h["value"] / prev13_h["value"]) - 1.0) * 100.0
-                    yoy_c = ((latest_c["value"] / prev12_c["value"]) - 1.0) * 100.0
-                    item["value"] = f"{yoy_h:.1f}% / {yoy_c:.1f}%"
-                    item["numericValue"] = round(yoy_h, 1)
-                    item["coreNumericValue"] = round(yoy_c, 1)
-                    item["prevValue"] = f"{prev_yoy_h:.1f}%"
-                    item["metaLeft"] = f"核心預期: {item.get('consensus', f'{yoy_c:.1f}%')} ｜ 整體前期: {prev_yoy_h:.1f}%"
-                    item["referencePeriod"] = latest_h["period"]
-                    data_up = True
-                    updated = True
-                if resolve_macro_release_schedule(item, today_str, data_up):
-                    updated = True
-        except Exception as e:
-            print(f"[WARN] PPI FRED fetch skipped: {e}")
-            if "ppi" in indicators and resolve_macro_release_schedule(indicators["ppi"], today_str, False):
-                updated = True
+        from functools import lru_cache
+        read = lru_cache(maxsize=5)(read_public_text)
+        release = lambda key, period: inflation_release(key, period, read)
+        for ind_id, series in INFLATION_SERIES.items():
+            if ind_id not in indicators:
+                continue
+            try:
+                obs = [fetch_fred_series(symbol, 20) for symbol in series]
+            except (OSError, ValueError) as exc:
+                print(f"::warning::{ind_id}: {exc}; retaining last verified observation")
+                obs = [[] for _ in series]
+            updated = sync_inflation_indicator(indicators[ind_id], now_tpe, obs, release) or updated
 
     if updated:
         macro_data["updatedAt"] = now_tpe.isoformat(timespec="seconds")
-        with open(MACRO_JSON_PATH, "w", encoding="utf-8") as f:
+        temp_path = MACRO_JSON_PATH + ".tmp"
+        with open(temp_path, "w", encoding="utf-8") as f:
             json.dump(macro_data, f, ensure_ascii=False, indent=2)
             f.write("\n")
+        os.replace(temp_path, MACRO_JSON_PATH)
 
     # 同步寫入 index.html 與 nasdaq/index.html 的靜態預設 DOM
     for rel_html in ("index.html", os.path.join("nasdaq", "index.html")):
@@ -443,7 +447,7 @@ def sync_macro_indicators(now_tpe, employment_only=False):
             next_rel = item.get("nextReleaseDate", "")
             next_short = f"{next_rel[5:7]}/{next_rel[8:10]}" if len(next_rel) >= 10 else ""
             right_label = f"發布: {item['releaseDate']}"
-            if ind_id in EMPLOYMENT and item.get("referencePeriod"):
+            if item.get("referencePeriod"):
                 right_label = f"{item['referencePeriod']} · {right_label}"
             if item.get("pendingReferencePeriod"):
                 right_label += f" · {item['pendingReferencePeriod']} 待更新"
@@ -523,7 +527,11 @@ def main():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--employment-only", action="store_true")
-    if parser.parse_args().employment_only:
+    parser.add_argument("--macro-only", action="store_true")
+    args = parser.parse_args()
+    if args.macro_only:
+        sync_macro_indicators(datetime.now(timezone(timedelta(hours=8))))
+    elif args.employment_only:
         sync_macro_indicators(datetime.now(timezone(timedelta(hours=8))), employment_only=True)
     else:
         main()

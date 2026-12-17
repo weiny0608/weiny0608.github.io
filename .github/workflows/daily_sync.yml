@@ -4,7 +4,7 @@ on:
   schedule:
     # 台北週二至週六 06:15：保留原有 Google Sheets 與總經同步。
     - cron: '15 22 * * 1-5'
-    # 覆蓋美東發布時間（含冬夏令）並在稍晚重試，只更新就業指標。
+    # 覆蓋美東發布時間（含冬夏令）並在稍晚重試，只同步總經，不讀 Google Sheets。
     - cron: '47 13,14,16,19 * * 1-5'
   workflow_dispatch:
   push:
@@ -46,7 +46,7 @@ jobs:
           if [ "$EVENT" = "workflow_dispatch" ] || [ "$SCHEDULE" = "15 22 * * 1-5" ]; then
             python3 scripts/cloud_sheets_to_github_sync.py
           else
-            python3 scripts/cloud_sheets_to_github_sync.py --employment-only
+            python3 scripts/cloud_sheets_to_github_sync.py --macro-only
           fi
 
       - name: Commit and push if updated

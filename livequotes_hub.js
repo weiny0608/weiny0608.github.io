@@ -734,7 +734,7 @@
           }
         }
         metaRightEl.innerHTML = releaseHtml;
-        if (['nfp', 'adp', 'unrate'].includes(ind.id) && /^\d{4}-\d{2}$/.test(ind.referencePeriod)) {
+        if (/^\d{4}-\d{2}$/.test(ind.referencePeriod)) {
           metaRightEl.prepend(document.createTextNode(`${ind.referencePeriod} · `));
         }
         if (/^\d{4}-\d{2}$/.test(ind.pendingReferencePeriod)) {

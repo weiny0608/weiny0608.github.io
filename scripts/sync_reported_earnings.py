@@ -11,6 +11,7 @@ import time
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 from html.parser import HTMLParser
+from http.client import IncompleteRead
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urljoin, urlsplit
@@ -90,6 +91,10 @@ class SecClient:
                     raise
                 retry_after = exc.headers.get('Retry-After', '')
                 time.sleep(min(60, int(retry_after)) if retry_after.isdigit() else 3)
+            except IncompleteRead as exc:
+                if attempt:
+                    raise OSError('SEC response was truncated after retry') from exc
+                time.sleep(2)
             except (TimeoutError, URLError):
                 if attempt:
                     raise
@@ -370,6 +375,66 @@ def latest_cash_flow(client, symbol, cik, today):
         **record, 'periodStart': start.isoformat(), 'periodEnd': end.isoformat(), 'periodType': period_type,
         'operatingCashFlow': operating, 'capitalExpenditure': capital, 'value': operating - capital,
     }
+
+
+def exact_balance_value(concepts, tag, unit, accession, end):
+    rows = concepts.get(tag, {}).get('units', {}).get(unit, [])
+    values = {int(r['val']) for r in rows if r.get('accn') == accession
+              and r.get('end') == end and not r.get('start') and type(r.get('val')) in (int, float)
+              and math.isfinite(r['val']) and r['val'] >= 0 and int(r['val']) == r['val']}
+    return next(iter(values)) if len(values) == 1 else None
+
+
+def oracle_inline_borrowings(document, end):
+    """Oracle's actual balance sheet tags; no segment, duration, or note-only facts."""
+    contexts = set()
+    for attrs, body in re.findall(r'<xbrli:context\b([^>]*)>(.*?)</xbrli:context>', document, re.I | re.S):
+        identifier = re.search(r'\bid="([^"]+)"', attrs)
+        if identifier and re.search(r'<xbrli:instant>\s*' + re.escape(end) + r'\s*</xbrli:instant>', body, re.I) and not re.search(r'<(?:xbrli:(?:segment|scenario)|xbrldi:)', body, re.I):
+            contexts.add(identifier[1])
+    amounts = []
+    for tag in ('NotesPayableCurrent', 'LongTermNotesAndLoans'):
+        matches = set()
+        for attrs, body in re.findall(r'<ix:nonFraction\b([^>]*)>([^<]*)</ix:nonFraction>', document, re.I):
+            attr = dict(re.findall(r'([\w:-]+)="([^"]*)"', attrs))
+            if (attr.get('name') == 'us-gaap:' + tag and attr.get('contextRef') in contexts
+                    and attr.get('unitRef') == 'U_USD' and attr.get('sign') is None
+                    and attr.get('format') in ('ixt:num-dot-decimal', 'ixt:numdotdecimal')
+                    and attr.get('scale') in ('0', '3', '6') and re.fullmatch(r'[\d,]+', body.strip())):
+                matches.add(int(body.strip().replace(',', '')) * 10 ** int(attr['scale']))
+        if len(matches) != 1:
+            return None
+        amounts.append(matches.pop())
+    return sum(amounts)
+
+
+def latest_balance_sheet(client, symbol, cik, today):
+    padded = str(cik).zfill(10)
+    submissions = client.json(f'{DATA}/submissions/CIK{padded}.json')
+    filings = [(filed, row) for filed, row in recent_filings(submissions, today - timedelta(days=550))
+               if row['form'] in REPORT_FORMS and filed <= today and iso_date(row.get('reportDate'))]
+    if not filings:
+        return None
+    filed, filing = max(filings, key=lambda pair: (pair[1]['reportDate'], pair[0]))
+    end, accession = filing['reportDate'], filing['accessionNumber']
+    source = cash_flow_provenance(cik, filed, filing)
+    facts = client.json(f'{DATA}/api/xbrl/companyfacts/CIK{padded}.json').get('facts', {})
+    taxonomy = 'ifrs-full' if filing['form'] == '20-F' else 'us-gaap'
+    concepts = facts.get(taxonomy, {})
+    unit = 'TWD' if symbol == 'TSM' else 'USD'
+    cash_tag = 'CashAndCashEquivalents' if taxonomy == 'ifrs-full' else 'CashAndCashEquivalentsAtCarryingValue'
+    cash = exact_balance_value(concepts, cash_tag, unit, accession, end)
+    # Debt tags differ by issuer. Never fill a total from one maturity bucket or an undated model.
+    debt = None
+    if symbol == 'ORCL' and unit == 'USD':
+        try:
+            debt = oracle_inline_borrowings(client.get(source['sourceUrl']), end)
+        except (OSError, ValueError) as exc:
+            print(f'{symbol}: inline debt unavailable ({exc})', file=sys.stderr)
+    if cash is None and debt is None:
+        return None
+    return {'symbol': symbol, **source, 'periodEnd': end, 'currency': unit,
+            'cashAndEquivalents': cash, 'borrowingsExcludingLeases': debt}
 
 
 def exact_duration_facts(concepts, tag, unit, filing):
@@ -979,6 +1044,7 @@ def update_feed(client, symbols, selected, previous, now):
     results = {item['symbol']: item for item in previous.get('results', []) if item['symbol'] in symbols}
     cash_flows = {item['symbol']: item for item in previous.get('cashFlows', []) if item['symbol'] in symbols}
     trailing_eps = {item['symbol']: item for item in previous.get('trailingEps', []) if item['symbol'] in symbols}
+    balances = {item['symbol']: item for item in previous.get('balanceSheets', []) if item['symbol'] in symbols}
     completed = 0
     for symbol in selected:
         cik = cik_by_ticker.get(ticker_key(symbol))
@@ -1006,6 +1072,16 @@ def update_feed(client, symbols, selected, previous, now):
         if cash_flow:
             cash_flows[symbol] = prefer_cash_flow(cash_flows.get(symbol), cash_flow)
         try:
+            balance = latest_balance_sheet(client, symbol, cik, now.date())
+        except (OSError, ValueError) as exc:
+            print(f'{symbol}: balance sheet facts unavailable ({exc})', file=sys.stderr)
+            balance = None
+        old_balance = balances.get(symbol, {})
+        if balance and (balance['periodEnd'], balance['reportDate']) >= (old_balance.get('periodEnd', ''), old_balance.get('reportDate', '')):
+            if (balance['periodEnd'], balance['reportDate']) == (old_balance.get('periodEnd'), old_balance.get('reportDate')):
+                balance = {**old_balance, **{k: v for k, v in balance.items() if v is not None}}
+            balances[symbol] = balance
+        try:
             eps = (latest_tsm_ads_eps(client, cik, results.get(symbol), now.date()) if symbol == 'TSM'
                    else latest_trailing_eps(client, symbol, cik, results.get(symbol), now.date()))
             if eps is None and symbol not in ('AMD', 'TSM'):
@@ -1017,7 +1093,13 @@ def update_feed(client, symbols, selected, previous, now):
             trailing_eps[symbol] = eps
     if not completed:
         raise RuntimeError('No SEC company filings could be checked. Existing feed retained.')
-    return result_feed(previous, results, symbols, now, cash_flows, trailing_eps)
+    feed = result_feed(previous, results, symbols, now, cash_flows, trailing_eps)
+    if balances:
+        sorted_balances = [balances[symbol] for symbol in sorted(balances)]
+        feed = {**feed, 'balanceSheets': sorted_balances}
+        if sorted_balances != previous.get('balanceSheets'):
+            feed['updatedAt'] = now.isoformat(timespec='seconds')
+    return feed
 
 
 def result_feed(previous, results, symbols, now, cash_flows, trailing_eps):
@@ -1033,6 +1115,8 @@ def result_feed(previous, results, symbols, now, cash_flows, trailing_eps):
         'results': sorted(results.values(), key=lambda item: (item['reportDate'], item['symbol']), reverse=True),
         'coverage': {'total': len(symbols), 'withResults': len(results)},
     }
+    if 'balanceSheets' in previous:
+        feed['balanceSheets'] = previous['balanceSheets']
     if cash_flows or 'cashFlows' in previous:
         feed['cashFlows'] = [cash_flows[symbol] for symbol in sorted(cash_flows)]
     if trailing_eps or 'trailingEps' in previous:
@@ -1124,6 +1208,10 @@ def refresh_feed(client, symbols, selected, previous, now):
         except (OSError, ValueError) as exc:
             print(f'AMD: issuer trailing EPS unavailable ({exc})', file=sys.stderr)
     feed = result_feed(previous, results, symbols, now, cash_flows, trailing_eps)
+    if 'balanceSheets' in sec_feed:
+        feed = {**feed, 'balanceSheets': sec_feed['balanceSheets']}
+        if sec_feed['balanceSheets'] != previous.get('balanceSheets'):
+            feed['updatedAt'] = now.isoformat(timespec='seconds')
     years, forecasts = refresh_valuation_forecasts(client, valuation_stocks(ROOT), selected, previous, results,
                                                    cash_flows, trailing_eps, now, not sec_error)
     if previous.get('forecastYears') != years or previous.get('valuationForecasts') != forecasts:

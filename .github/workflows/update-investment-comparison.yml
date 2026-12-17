@@ -9,6 +9,7 @@ on:
       - 'nasdaq/index.html'
       - 'large-company-financial-dashboard/index.html'
       - 'earnings_hub.json'
+      - 'reported_earnings.json'
       - 'macro_indicators.json'
       - 'investment-comparison-data/*.js'
       - 'investment-comparison-data/*.mjs'
