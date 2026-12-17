@@ -1,6 +1,19 @@
 {
-  "updatedAt": "2026-12-17T01:32:43+00:00",
+  "updatedAt": "2026-12-17T21:27:42+00:00",
   "results": [
+    {
+      "symbol": "MU",
+      "reportDate": "2026-12-17",
+      "periodEnd": "2026-12-03",
+      "quarter": "Q1 FY2027",
+      "revenue": 63613000000.0,
+      "eps": 41.19,
+      "currency": "USD",
+      "accounting": "GAAP",
+      "epsBasis": "share",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/a2027q1ex991-pressrelease.htm",
+      "sourceName": "SEC Form 8-K"
+    },
     {
       "symbol": "ORCL",
       "reportDate": "2026-12-15",
@@ -1001,19 +1014,6 @@
       "epsBasis": "share",
       "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000193/nke-20260831.htm",
       "sourceName": "SEC Form 10-Q"
-    },
-    {
-      "symbol": "MU",
-      "reportDate": "2026-09-30",
-      "periodEnd": "2026-09-03",
-      "quarter": "Q4 FY2026",
-      "revenue": 54229000000.0,
-      "eps": 32.87,
-      "currency": "USD",
-      "accounting": "GAAP",
-      "epsBasis": "share",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm",
-      "sourceName": "SEC Form 8-K"
     },
     {
       "symbol": "SNPS",
@@ -4555,19 +4555,6 @@
           "sourceName": "SEC Form 10-Q"
         }
       ]
-    },
-    {
-      "symbol": "MU",
-      "currency": "USD",
-      "epsBasis": "share",
-      "accounting": "GAAP",
-      "periodEnd": "2026-09-03",
-      "reportDate": "2026-10-09",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm",
-      "sourceName": "SEC Form 10-K",
-      "periodStart": "2025-08-29",
-      "eps": 74.33,
-      "method": "reported_annual"
     },
     {
       "symbol": "NKE",
@@ -11536,14 +11523,14 @@
     },
     {
       "symbol": "MU",
-      "periodEnd": "2026-09-03",
+      "periodEnd": "2026-12-03",
       "eps": {
         "symbol": "MU",
         "currency": "USD",
         "epsBasis": "share",
         "accounting": "GAAP",
         "method": "historical_diluted_eps_growth",
-        "periodEnd": "2026-09-03",
+        "periodEnd": "2026-12-03",
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm",
         "sourceName": "SEC Form 10-K",
         "reportDate": "2026-10-09",
@@ -11595,7 +11582,7 @@
       "revenue": {
         "currency": "USD",
         "accounting": "GAAP",
-        "periodEnd": "2026-09-03",
+        "periodEnd": "2026-12-03",
         "baseFiscalYear": 2026,
         "basePeriodEnd": "2026-09-03",
         "basePeriodType": "annual",
@@ -11632,7 +11619,7 @@
       "fcf": {
         "currency": "USD",
         "accounting": "GAAP",
-        "periodEnd": "2026-09-03",
+        "periodEnd": "2026-12-03",
         "baseFiscalYear": 2026,
         "sourceName": "SEC Form 10-K",
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm",
