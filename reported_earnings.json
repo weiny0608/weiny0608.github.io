@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T01:28:18+00:00",
+  "updatedAt": "2026-12-17T01:32:43+00:00",
   "results": [
     {
       "symbol": "ORCL",
@@ -1059,6 +1059,688 @@
     "total": 82,
     "withResults": 81
   },
+  "balanceSheets": [
+    {
+      "symbol": "AAPL",
+      "reportDate": "2026-11-03",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+      "sourceName": "SEC Form 10-K",
+      "periodEnd": "2026-09-26",
+      "currency": "USD",
+      "cashAndEquivalents": 36305000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "ABBV",
+      "reportDate": "2026-11-03",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/abbv-20260930.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 10774000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "ADBE",
+      "reportDate": "2026-09-22",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-08-28",
+      "currency": "USD",
+      "cashAndEquivalents": 4359000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "ADI",
+      "reportDate": "2026-11-24",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/6281/000000628126000089/adi-20261031.htm",
+      "sourceName": "SEC Form 10-K",
+      "periodEnd": "2026-10-31",
+      "currency": "USD",
+      "cashAndEquivalents": 4898454000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "AMAT",
+      "reportDate": "2026-12-11",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/amat-20261025.htm",
+      "sourceName": "SEC Form 10-K",
+      "periodEnd": "2026-10-25",
+      "currency": "USD",
+      "cashAndEquivalents": 7239000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "AMD",
+      "reportDate": "2026-11-04",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-26",
+      "currency": "USD",
+      "cashAndEquivalents": 7404000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "AMGN",
+      "reportDate": "2026-11-04",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/318154/000031815426000155/amgn-20260930.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 13190000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "AMZN",
+      "reportDate": "2026-10-30",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 55783000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "AVGO",
+      "reportDate": "2026-12-16",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm",
+      "sourceName": "SEC Form 10-K",
+      "periodEnd": "2026-11-01",
+      "currency": "USD",
+      "cashAndEquivalents": 28624000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "BA",
+      "reportDate": "2026-10-27",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/12927/000162828026067508/ba-20260930.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 9498000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "CAT",
+      "reportDate": "2026-11-04",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000057/cat-20260930.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 7929000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "CDNS",
+      "reportDate": "2026-10-28",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/813672/000081367226000121/cdns-20260930.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 1452020000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "COST",
+      "reportDate": "2026-12-16",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000185/cost-20261122.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-11-22",
+      "currency": "USD",
+      "cashAndEquivalents": 22333000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "CRM",
+      "reportDate": "2026-12-03",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-10-31",
+      "currency": "USD",
+      "cashAndEquivalents": 6624000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "CRWD",
+      "reportDate": "2026-11-23",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000038/crwd-20261031.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-10-31",
+      "currency": "USD",
+      "cashAndEquivalents": 5366651000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "CSCO",
+      "reportDate": "2026-11-17",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000185/csco-20261024.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-10-24",
+      "currency": "USD",
+      "cashAndEquivalents": 7778000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "CVS",
+      "reportDate": "2026-11-04",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/64803/000006480326000108/cvs-20260930.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 11738000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "DIS",
+      "reportDate": "2026-11-17",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000066/dis-20261003.htm",
+      "sourceName": "SEC Form 10-K",
+      "periodEnd": "2026-10-03",
+      "currency": "USD",
+      "cashAndEquivalents": 6679000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "DOW",
+      "reportDate": "2026-10-23",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1751788/000175178826000160/dow-20260930.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 4142000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "FTNT",
+      "reportDate": "2026-10-30",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1262039/000126203926000027/ftnt-20260930.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 3750600000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "GM",
+      "reportDate": "2026-10-20",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1467858/000146785826000059/gm-20260930.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 23196000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "GOOG",
+      "reportDate": "2026-10-29",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 56334000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "GOOGL",
+      "reportDate": "2026-10-29",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 56334000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "GS",
+      "reportDate": "2026-11-02",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/886982/000088698226000532/gs-20260930.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 176767000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "HD",
+      "reportDate": "2026-11-20",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/354950/000162828026075287/hd-20261101.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-11-01",
+      "currency": "USD",
+      "cashAndEquivalents": 1968000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "HON",
+      "reportDate": "2026-10-22",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/773840/000077384026000143/hon-20260930.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 5694000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "IBM",
+      "reportDate": "2026-10-22",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/51143/000005114326000095/ibm-20260930.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 9233000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "INTC",
+      "reportDate": "2026-10-30",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000191/intc-20260926.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-26",
+      "currency": "USD",
+      "cashAndEquivalents": 21846000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "INTU",
+      "reportDate": "2026-11-19",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/896878/000089687826000045/intu-20261031.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-10-31",
+      "currency": "USD",
+      "cashAndEquivalents": 4042000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "JNJ",
+      "reportDate": "2026-10-21",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000197/jnj-20260927.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-27",
+      "currency": "USD",
+      "cashAndEquivalents": 16910000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "KLAC",
+      "reportDate": "2026-10-29",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/319201/000031920126000034/klac-20260930.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 1531950000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "KO",
+      "reportDate": "2026-10-28",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/21344/000162828026067844/ko-20261002.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-10-02",
+      "currency": "USD",
+      "cashAndEquivalents": 13454000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "LLY",
+      "reportDate": "2026-10-29",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000108/lly-20260930.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 4885000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "LRCX",
+      "reportDate": "2026-10-22",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/707549/000070754926000054/lrcx-20260927.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-27",
+      "currency": "USD",
+      "cashAndEquivalents": 7437384000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "MA",
+      "reportDate": "2026-10-29",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000124/ma-20260930.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 10147000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "MCD",
+      "reportDate": "2026-11-06",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 1193000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "META",
+      "reportDate": "2026-10-22",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 11222000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "MRK",
+      "reportDate": "2026-11-04",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000248/mrk-20260930.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 9550000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "MRVL",
+      "reportDate": "2026-12-01",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000034/mrvl-20261031.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-10-31",
+      "currency": "USD",
+      "cashAndEquivalents": 3922000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "MS",
+      "reportDate": "2026-11-05",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/895421/000089542126000293/ms-20260930.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 138669000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "MSFT",
+      "reportDate": "2026-10-28",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 20281000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "MU",
+      "reportDate": "2026-10-09",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm",
+      "sourceName": "SEC Form 10-K",
+      "periodEnd": "2026-09-03",
+      "currency": "USD",
+      "cashAndEquivalents": 38364000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "NFLX",
+      "reportDate": "2026-10-21",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000291/nflx-20260930.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 8194275000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "NKE",
+      "reportDate": "2026-10-02",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000193/nke-20260831.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-08-31",
+      "currency": "USD",
+      "cashAndEquivalents": 6903000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "NOW",
+      "reportDate": "2026-10-28",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 2393000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "NVDA",
+      "reportDate": "2026-12-09",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-10-25",
+      "currency": "USD",
+      "cashAndEquivalents": 29089000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "NXPI",
+      "reportDate": "2026-10-27",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1413447/000141344726000059/nxpi-20260927.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-27",
+      "currency": "USD",
+      "cashAndEquivalents": 3943000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "ORCL",
+      "reportDate": "2026-12-15",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-11-30",
+      "currency": "USD",
+      "cashAndEquivalents": 33884000000,
+      "borrowingsExcludingLeases": 134851000000
+    },
+    {
+      "symbol": "PANW",
+      "reportDate": "2026-11-19",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000033/panw-20261031.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-10-31",
+      "currency": "USD",
+      "cashAndEquivalents": 2594000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "PEP",
+      "reportDate": "2026-10-08",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000048/pep-20260905.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-05",
+      "currency": "USD",
+      "cashAndEquivalents": 10675000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "PFE",
+      "reportDate": "2026-11-03",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000127/pfe-20260927.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-27",
+      "currency": "USD",
+      "cashAndEquivalents": 1824000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "PLTR",
+      "reportDate": "2026-11-03",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000048/pltr-20260930.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 3619414000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "QCOM",
+      "reportDate": "2026-11-04",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/804328/000080432826000128/qcom-20260927.htm",
+      "sourceName": "SEC Form 10-K",
+      "periodEnd": "2026-09-27",
+      "currency": "USD",
+      "cashAndEquivalents": 4636000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "RTX",
+      "reportDate": "2026-10-20",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000031/rtx-20260930.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 9173000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "SHW",
+      "reportDate": "2026-10-27",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000056/shw-20260930.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 264200000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "SNPS",
+      "reportDate": "2026-08-26",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/883241/000088324126000025/snps-20260731.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-07-31",
+      "currency": "USD",
+      "cashAndEquivalents": 3606286000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "T",
+      "reportDate": "2026-10-21",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/732717/000073271726000372/t-20260930.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 10767000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "TMO",
+      "reportDate": "2026-10-30",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/97745/000009774526000179/tmo-20260926.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-26",
+      "currency": "USD",
+      "cashAndEquivalents": 5461000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "TSLA",
+      "reportDate": "2026-10-22",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 17853000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "TXN",
+      "reportDate": "2026-10-23",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000169/txn-20260930.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 4211000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "UBER",
+      "reportDate": "2026-11-04",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 9558000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "UNH",
+      "reportDate": "2026-11-03",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000266/unh-20260930.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 25845000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "UNP",
+      "reportDate": "2026-10-22",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000321/unp-20260930.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 2211000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "V",
+      "reportDate": "2026-11-05",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm",
+      "sourceName": "SEC Form 10-K",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 12938000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "VZ",
+      "reportDate": "2026-10-29",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000052/vz-20260930.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 4495000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "WDAY",
+      "reportDate": "2026-11-24",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1327811/000132781126000058/wday-20261031.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-10-31",
+      "currency": "USD",
+      "cashAndEquivalents": 2500000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "WMT",
+      "reportDate": "2026-11-30",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/wmt-20261031.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-10-31",
+      "currency": "USD",
+      "cashAndEquivalents": 13432000000,
+      "borrowingsExcludingLeases": null
+    },
+    {
+      "symbol": "XOM",
+      "reportDate": "2026-11-02",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000020/xom-20260930.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodEnd": "2026-09-30",
+      "currency": "USD",
+      "cashAndEquivalents": 12153000000,
+      "borrowingsExcludingLeases": null
+    }
+  ],
   "cashFlows": [
     {
       "symbol": "AAPL",
@@ -1287,33 +1969,18 @@
     },
     {
       "symbol": "AVGO",
-      "reportDate": "2026-09-10",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm",
-      "sourceName": "SEC Form 10-Q",
+      "reportDate": "2026-12-16",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm",
+      "sourceName": "SEC Form 10-K",
       "currency": "USD",
       "accounting": "GAAP",
       "capexBasis": "ppe",
-      "reportedPeriod": {
-        "periodStart": "2025-11-03",
-        "periodEnd": "2026-08-02",
-        "periodType": "ytd",
-        "operatingCashFlow": 32950000000,
-        "capitalExpenditure": 1013000000,
-        "value": 31937000000
-      },
-      "supportingSources": [
-        {
-          "reportDate": "2025-12-18",
-          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm",
-          "sourceName": "SEC Form 10-K"
-        }
-      ],
-      "periodStart": "2025-08-04",
-      "periodEnd": "2026-08-02",
-      "periodType": "ttm",
-      "operatingCashFlow": 40653000000,
-      "capitalExpenditure": 1250000000,
-      "value": 39403000000
+      "periodStart": "2025-11-03",
+      "periodEnd": "2026-11-01",
+      "periodType": "annual",
+      "operatingCashFlow": 47239000000,
+      "capitalExpenditure": 1958000000,
+      "value": 45281000000
     },
     {
       "symbol": "AXP",
@@ -1482,18 +2149,33 @@
     },
     {
       "symbol": "COST",
-      "reportDate": "2026-10-07",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
-      "sourceName": "SEC Form 10-K",
+      "reportDate": "2026-12-16",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000185/cost-20261122.htm",
+      "sourceName": "SEC Form 10-Q",
       "currency": "USD",
       "accounting": "GAAP",
       "capexBasis": "ppe",
-      "periodStart": "2025-09-01",
-      "periodEnd": "2026-08-30",
-      "periodType": "annual",
-      "operatingCashFlow": 15817000000,
-      "capitalExpenditure": 6435000000,
-      "value": 9382000000
+      "reportedPeriod": {
+        "periodStart": "2026-08-31",
+        "periodEnd": "2026-11-22",
+        "periodType": "quarter",
+        "operatingCashFlow": 5426000000,
+        "capitalExpenditure": 2180000000,
+        "value": 3246000000
+      },
+      "supportingSources": [
+        {
+          "reportDate": "2026-10-07",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
+          "sourceName": "SEC Form 10-K"
+        }
+      ],
+      "periodStart": "2025-11-24",
+      "periodEnd": "2026-11-22",
+      "periodType": "ttm",
+      "operatingCashFlow": 16555000000,
+      "capitalExpenditure": 7089000000,
+      "value": 9466000000
     },
     {
       "symbol": "CRM",
@@ -3361,6 +4043,19 @@
       ]
     },
     {
+      "symbol": "AVGO",
+      "currency": "USD",
+      "epsBasis": "share",
+      "accounting": "GAAP",
+      "periodEnd": "2026-11-01",
+      "reportDate": "2026-12-16",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm",
+      "sourceName": "SEC Form 10-K",
+      "periodStart": "2025-11-03",
+      "eps": 9.31,
+      "method": "reported_annual"
+    },
+    {
       "symbol": "CAT",
       "currency": "USD",
       "epsBasis": "share",
@@ -3410,6 +4105,33 @@
         {
           "reportDate": "2025-10-29",
           "sourceUrl": "https://www.sec.gov/Archives/edgar/data/813672/000081367225000148/cdns-20250930.htm",
+          "sourceName": "SEC Form 10-Q"
+        }
+      ]
+    },
+    {
+      "symbol": "COST",
+      "currency": "USD",
+      "epsBasis": "share",
+      "accounting": "GAAP",
+      "periodEnd": "2026-11-22",
+      "reportDate": "2026-12-16",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000185/cost-20261122.htm",
+      "sourceName": "SEC Form 10-Q",
+      "periodStart": "2025-11-24",
+      "eps": 21.9175,
+      "method": "calculated_ttm",
+      "netIncome": 9739000000,
+      "weightedShares": 444348769,
+      "supportingSources": [
+        {
+          "reportDate": "2026-10-07",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
+          "sourceName": "SEC Form 10-K"
+        },
+        {
+          "reportDate": "2025-12-17",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000169/cost-20251123.htm",
           "sourceName": "SEC Form 10-Q"
         }
       ]
@@ -5824,51 +6546,51 @@
         "accounting": "GAAP",
         "method": "historical_diluted_eps_growth",
         "periodEnd": "2026-11-01",
-        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm",
         "sourceName": "SEC Form 10-K",
-        "reportDate": "2025-12-18",
-        "baseEps": 4.77,
-        "baseFiscalYear": 2025,
-        "basePeriodEnd": "2025-11-02",
+        "reportDate": "2026-12-16",
+        "baseEps": 9.31,
+        "baseFiscalYear": 2026,
+        "basePeriodEnd": "2026-11-01",
         "basePeriodType": "annual",
-        "growthRate": 0.025,
+        "growthRate": 0.25,
         "annualChange": null,
         "years": {
-          "2027": 5.01,
-          "2028": 5.14,
-          "2029": 5.27
+          "2027": 11.64,
+          "2028": 14.55,
+          "2029": 18.18
         },
         "supportingSources": [
           {
-            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm",
+            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm",
             "sourceName": "SEC Form 10-K",
-            "reportDate": "2025-12-18"
+            "reportDate": "2026-12-16"
           }
         ],
         "history": [
           {
+            "periodStart": "2025-11-03",
+            "periodEnd": "2026-11-01",
+            "eps": 9.31,
+            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm",
+            "sourceName": "SEC Form 10-K",
+            "reportDate": "2026-12-16"
+          },
+          {
             "periodStart": "2024-11-04",
             "periodEnd": "2025-11-02",
             "eps": 4.77,
-            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm",
+            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm",
             "sourceName": "SEC Form 10-K",
-            "reportDate": "2025-12-18"
+            "reportDate": "2026-12-16"
           },
           {
             "periodStart": "2023-10-30",
             "periodEnd": "2024-11-03",
             "eps": 1.23,
-            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm",
+            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm",
             "sourceName": "SEC Form 10-K",
-            "reportDate": "2025-12-18"
-          },
-          {
-            "periodStart": "2022-10-31",
-            "periodEnd": "2023-10-29",
-            "eps": 3.3,
-            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm",
-            "sourceName": "SEC Form 10-K",
-            "reportDate": "2025-12-18"
+            "reportDate": "2026-12-16"
           }
         ]
       },
@@ -5876,17 +6598,22 @@
         "currency": "USD",
         "accounting": "GAAP",
         "periodEnd": "2026-11-01",
-        "baseFiscalYear": 2025,
-        "basePeriodEnd": "2025-11-02",
+        "baseFiscalYear": 2026,
+        "basePeriodEnd": "2026-11-01",
         "basePeriodType": "annual",
-        "reportDate": "2025-12-18",
-        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm",
+        "reportDate": "2026-12-16",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm",
         "sourceName": "SEC Form 10-K",
         "supportingSources": [],
-        "baseValue": 63887000000,
+        "baseValue": 106531000000,
         "growthRate": 0.3,
         "method": "annual_revenue_growth",
         "history": [
+          {
+            "periodStart": "2025-11-03",
+            "periodEnd": "2026-11-01",
+            "value": 106531000000
+          },
           {
             "periodStart": "2024-11-04",
             "periodEnd": "2025-11-02",
@@ -5896,34 +6623,37 @@
             "periodStart": "2023-10-30",
             "periodEnd": "2024-11-03",
             "value": 51574000000
-          },
-          {
-            "periodStart": "2022-10-31",
-            "periodEnd": "2023-10-29",
-            "value": 35819000000
           }
         ],
         "years": {
-          "2027": 107969030000,
-          "2028": 140359739000,
-          "2029": 182467660700
+          "2027": 138490300000,
+          "2028": 180037390000,
+          "2029": 234048607000
         }
       },
       "fcf": {
         "currency": "USD",
         "accounting": "GAAP",
         "periodEnd": "2026-11-01",
-        "baseFiscalYear": 2025,
+        "baseFiscalYear": 2026,
         "sourceName": "SEC Form 10-K",
-        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm",
-        "reportDate": "2025-12-18",
-        "basePeriodEnd": "2025-11-02",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm",
+        "reportDate": "2026-12-16",
+        "basePeriodEnd": "2026-11-01",
         "basePeriodType": "annual",
-        "baseValue": 26914000000,
+        "baseValue": 45281000000,
         "capexBasis": "ppe",
         "margin": 0.4212750637844945,
         "method": "annual_fcf_margin",
         "history": [
+          {
+            "periodStart": "2025-11-03",
+            "periodEnd": "2026-11-01",
+            "revenue": 106531000000,
+            "operatingCashFlow": 47239000000,
+            "capitalExpenditure": 1958000000,
+            "value": 45281000000
+          },
           {
             "periodStart": "2024-11-04",
             "periodEnd": "2025-11-02",
@@ -5939,20 +6669,12 @@
             "operatingCashFlow": 19962000000,
             "capitalExpenditure": 548000000,
             "value": 19414000000
-          },
-          {
-            "periodStart": "2022-10-31",
-            "periodEnd": "2023-10-29",
-            "revenue": 35819000000,
-            "operatingCashFlow": 18085000000,
-            "capitalExpenditure": 452000000,
-            "value": 17633000000
           }
         ],
         "years": {
-          "2027": 45484660000,
-          "2028": 59130058000,
-          "2029": 76869075400
+          "2027": 58342509966,
+          "2028": 75845262956,
+          "2029": 98598841843
         }
       }
     },
@@ -6728,25 +7450,35 @@
         "accounting": "GAAP",
         "method": "historical_diluted_eps_growth",
         "periodEnd": "2026-11-22",
-        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
-        "sourceName": "SEC Form 10-K",
-        "reportDate": "2026-10-07",
-        "baseEps": 20.76,
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000185/cost-20261122.htm",
+        "sourceName": "SEC Form 10-Q",
+        "reportDate": "2026-12-16",
+        "baseEps": 21.9175,
         "baseFiscalYear": 2026,
-        "basePeriodEnd": "2026-08-30",
-        "basePeriodType": "annual",
-        "growthRate": 0.120271,
+        "basePeriodEnd": "2026-11-22",
+        "basePeriodType": "ttm",
+        "growthRate": 0.140546,
         "annualChange": null,
         "years": {
-          "2027": 23.26,
-          "2028": 26.05,
-          "2029": 29.19
+          "2027": 24.25,
+          "2028": 27.66,
+          "2029": 31.55
         },
         "supportingSources": [
+          {
+            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000185/cost-20261122.htm",
+            "sourceName": "SEC Form 10-Q",
+            "reportDate": "2026-12-16"
+          },
           {
             "sourceUrl": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
             "sourceName": "SEC Form 10-K",
             "reportDate": "2026-10-07"
+          },
+          {
+            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000169/cost-20251123.htm",
+            "sourceName": "SEC Form 10-Q",
+            "reportDate": "2025-12-17"
           }
         ],
         "history": [
@@ -6781,14 +7513,20 @@
         "accounting": "GAAP",
         "periodEnd": "2026-11-22",
         "baseFiscalYear": 2026,
-        "basePeriodEnd": "2026-08-30",
-        "basePeriodType": "annual",
+        "basePeriodEnd": "2026-11-22",
+        "basePeriodType": "ttm",
         "reportDate": "2026-10-07",
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
         "sourceName": "SEC Form 10-K",
-        "supportingSources": [],
-        "baseValue": 303154000000,
-        "growthRate": 0.09155509509527016,
+        "supportingSources": [
+          {
+            "reportDate": "2026-12-16",
+            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000185/cost-20261122.htm",
+            "sourceName": "SEC Form 10-Q"
+          }
+        ],
+        "baseValue": 311614000000,
+        "growthRate": 0.10143695387577889,
         "method": "annual_revenue_growth",
         "history": [
           {
@@ -6808,9 +7546,9 @@
           }
         ],
         "years": {
-          "2027": 330909293299,
-          "2028": 361205725114,
-          "2029": 394275949626
+          "2027": 335680837370,
+          "2028": 369731278988,
+          "2029": 407235693681
         }
       },
       "fcf": {
@@ -6821,11 +7559,23 @@
         "sourceName": "SEC Form 10-K",
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
         "reportDate": "2026-10-07",
-        "basePeriodEnd": "2026-08-30",
-        "basePeriodType": "annual",
-        "baseValue": 9382000000,
+        "basePeriodEnd": "2026-11-22",
+        "basePeriodType": "ttm",
+        "baseValue": 9466000000,
+        "supportingSources": [
+          {
+            "reportDate": "2026-12-16",
+            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000185/cost-20261122.htm",
+            "sourceName": "SEC Form 10-Q"
+          },
+          {
+            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000185/cost-20261122.htm",
+            "sourceName": "SEC Form 10-Q",
+            "reportDate": "2026-12-16"
+          }
+        ],
         "capexBasis": "ppe",
-        "margin": 0.028473849619416135,
+        "margin": 0.02942558770675377,
         "method": "annual_fcf_margin",
         "history": [
           {
@@ -6854,9 +7604,9 @@
           }
         ],
         "years": {
-          "2027": 9422261455,
-          "2028": 10284917499,
-          "2029": 11226554098
+          "2027": 9877605922,
+          "2028": 10879560178,
+          "2029": 11983149622
         }
       }
     },
@@ -15365,18 +16115,6 @@
           }
         ]
       }
-    }
-  ],
-  "balanceSheets": [
-    {
-      "symbol": "ORCL",
-      "reportDate": "2026-12-15",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm",
-      "sourceName": "SEC Form 10-Q",
-      "periodEnd": "2026-11-30",
-      "currency": "USD",
-      "cashAndEquivalents": 33884000000,
-      "borrowingsExcludingLeases": 134851000000
     }
   ]
 }
