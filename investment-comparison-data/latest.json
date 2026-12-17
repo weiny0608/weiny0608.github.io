@@ -1,6 +1,6 @@
 {
   "schema": "company-comparison-feed.v1",
-  "checkedAt": "2026-12-17T00:16:19.170Z",
+  "checkedAt": "2026-12-17T01:32:53.268Z",
   "companies": [
     {
       "ticker": "MSFT",
@@ -44,7 +44,53 @@
           "label": "CNBC 報價",
           "url": "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=MSFT&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json"
         }
-      ]
+      ],
+      "officialFinancials": {
+        "quarterly": {
+          "symbol": "MSFT",
+          "reportDate": "2026-10-28",
+          "periodEnd": "2026-09-30",
+          "quarter": "Q1 FY2027",
+          "revenue": 92279000000,
+          "eps": 4.92,
+          "currency": "USD",
+          "accounting": "GAAP",
+          "epsBasis": "share",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+          "sourceName": "SEC Form 10-Q"
+        },
+        "balanceSheet": null,
+        "cashFlow": {
+          "symbol": "MSFT",
+          "reportDate": "2026-10-28",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+          "sourceName": "SEC Form 10-Q",
+          "currency": "USD",
+          "accounting": "GAAP",
+          "capexBasis": "ppe",
+          "reportedPeriod": {
+            "periodStart": "2026-07-01",
+            "periodEnd": "2026-09-30",
+            "periodType": "quarter",
+            "operatingCashFlow": 58000000000,
+            "capitalExpenditure": 39367000000,
+            "value": 18633000000
+          },
+          "supportingSources": [
+            {
+              "reportDate": "2026-07-29",
+              "sourceUrl": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+              "sourceName": "SEC Form 10-K"
+            }
+          ],
+          "periodStart": "2025-10-01",
+          "periodEnd": "2026-09-30",
+          "periodType": "ttm",
+          "operatingCashFlow": 195878000000,
+          "capitalExpenditure": 135921000000,
+          "value": 59957000000
+        }
+      }
     },
     {
       "ticker": "AAPL",
@@ -88,7 +134,38 @@
           "label": "CNBC 報價",
           "url": "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=AAPL&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json"
         }
-      ]
+      ],
+      "officialFinancials": {
+        "quarterly": {
+          "symbol": "AAPL",
+          "reportDate": "2026-11-02",
+          "periodEnd": "2026-09-26",
+          "quarter": "Q4 FY2026",
+          "revenue": 114477000000,
+          "eps": 2.1,
+          "currency": "USD",
+          "accounting": "GAAP",
+          "epsBasis": "share",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/a8-kex991q4202609262026.htm",
+          "sourceName": "SEC Form 8-K"
+        },
+        "balanceSheet": null,
+        "cashFlow": {
+          "symbol": "AAPL",
+          "reportDate": "2026-11-03",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "sourceName": "SEC Form 10-K",
+          "currency": "USD",
+          "accounting": "GAAP",
+          "capexBasis": "ppe",
+          "periodStart": "2025-09-28",
+          "periodEnd": "2026-09-26",
+          "periodType": "annual",
+          "operatingCashFlow": 145097000000,
+          "capitalExpenditure": 9041000000,
+          "value": 136056000000
+        }
+      }
     },
     {
       "ticker": "NVDA",
@@ -132,7 +209,53 @@
           "label": "CNBC 報價",
           "url": "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=NVDA&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json"
         }
-      ]
+      ],
+      "officialFinancials": {
+        "quarterly": {
+          "symbol": "NVDA",
+          "reportDate": "2026-11-17",
+          "periodEnd": "2026-10-25",
+          "quarter": "Q3 FY2027",
+          "revenue": 115800000000,
+          "eps": 2.7,
+          "currency": "USD",
+          "accounting": "GAAP",
+          "epsBasis": "share",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm",
+          "sourceName": "SEC Form 8-K"
+        },
+        "balanceSheet": null,
+        "cashFlow": {
+          "symbol": "NVDA",
+          "reportDate": "2026-12-09",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+          "sourceName": "SEC Form 10-Q",
+          "currency": "USD",
+          "accounting": "GAAP",
+          "capexBasis": "productive_assets",
+          "reportedPeriod": {
+            "periodStart": "2026-01-26",
+            "periodEnd": "2026-10-25",
+            "periodType": "ytd",
+            "operatingCashFlow": 122675000000,
+            "capitalExpenditure": 8856000000,
+            "value": 113819000000
+          },
+          "supportingSources": [
+            {
+              "reportDate": "2026-02-25",
+              "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+              "sourceName": "SEC Form 10-K"
+            }
+          ],
+          "periodStart": "2025-10-27",
+          "periodEnd": "2026-10-25",
+          "periodType": "ttm",
+          "operatingCashFlow": 158863000000,
+          "capitalExpenditure": 10140000000,
+          "value": 148723000000
+        }
+      }
     },
     {
       "ticker": "GOOGL",
@@ -176,7 +299,53 @@
           "label": "CNBC 報價",
           "url": "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=GOOGL&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json"
         }
-      ]
+      ],
+      "officialFinancials": {
+        "quarterly": {
+          "symbol": "GOOGL",
+          "reportDate": "2026-10-29",
+          "periodEnd": "2026-09-30",
+          "quarter": "Q3 FY2026",
+          "revenue": 127577000000,
+          "eps": 2.12,
+          "currency": "USD",
+          "accounting": "GAAP",
+          "epsBasis": "share",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
+          "sourceName": "SEC Form 10-Q"
+        },
+        "balanceSheet": null,
+        "cashFlow": {
+          "symbol": "GOOGL",
+          "reportDate": "2026-10-29",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
+          "sourceName": "SEC Form 10-Q",
+          "currency": "USD",
+          "accounting": "GAAP",
+          "capexBasis": "ppe",
+          "reportedPeriod": {
+            "periodStart": "2026-01-01",
+            "periodEnd": "2026-09-30",
+            "periodType": "ytd",
+            "operatingCashFlow": 127149000000,
+            "capitalExpenditure": 131953000000,
+            "value": -4804000000
+          },
+          "supportingSources": [
+            {
+              "reportDate": "2026-02-05",
+              "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+              "sourceName": "SEC Form 10-K"
+            }
+          ],
+          "periodStart": "2025-10-01",
+          "periodEnd": "2026-09-30",
+          "periodType": "ttm",
+          "operatingCashFlow": 179551000000,
+          "capitalExpenditure": 159804000000,
+          "value": 19747000000
+        }
+      }
     },
     {
       "ticker": "AMZN",
@@ -220,7 +389,53 @@
           "label": "CNBC 報價",
           "url": "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=AMZN&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json"
         }
-      ]
+      ],
+      "officialFinancials": {
+        "quarterly": {
+          "symbol": "AMZN",
+          "reportDate": "2026-10-30",
+          "periodEnd": "2026-09-30",
+          "quarter": "Q3 FY2026",
+          "revenue": 201944000000,
+          "eps": 1.89,
+          "currency": "USD",
+          "accounting": "GAAP",
+          "epsBasis": "share",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
+          "sourceName": "SEC Form 10-Q"
+        },
+        "balanceSheet": null,
+        "cashFlow": {
+          "symbol": "AMZN",
+          "reportDate": "2026-10-30",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
+          "sourceName": "SEC Form 10-Q",
+          "currency": "USD",
+          "accounting": "GAAP",
+          "capexBasis": "productive_assets",
+          "reportedPeriod": {
+            "periodStart": "2026-01-01",
+            "periodEnd": "2026-09-30",
+            "periodType": "ytd",
+            "operatingCashFlow": 113841000000,
+            "capitalExpenditure": 175670000000,
+            "value": -61829000000
+          },
+          "supportingSources": [
+            {
+              "reportDate": "2026-02-06",
+              "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+              "sourceName": "SEC Form 10-K"
+            }
+          ],
+          "periodStart": "2025-10-01",
+          "periodEnd": "2026-09-30",
+          "periodType": "ttm",
+          "operatingCashFlow": 168300000000,
+          "capitalExpenditure": 215192000000,
+          "value": -46892000000
+        }
+      }
     },
     {
       "ticker": "TSM",
@@ -264,7 +479,38 @@
           "label": "CNBC 報價",
           "url": "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=TSM&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json"
         }
-      ]
+      ],
+      "officialFinancials": {
+        "quarterly": {
+          "symbol": "TSM",
+          "reportDate": "2026-10-15",
+          "periodEnd": "2026-09-30",
+          "quarter": "Q3 FY2026",
+          "revenue": 1494243000000,
+          "eps": 29.43,
+          "currency": "TWD",
+          "accounting": "IFRS",
+          "epsBasis": "share",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/a3q26e_withguidancexfinal.htm",
+          "sourceName": "SEC Form 6-K"
+        },
+        "balanceSheet": null,
+        "cashFlow": {
+          "symbol": "TSM",
+          "currency": "TWD",
+          "accounting": "IFRS",
+          "capexBasis": "issuer_capex",
+          "periodType": "quarter",
+          "periodStart": "2026-07-01",
+          "periodEnd": "2026-09-30",
+          "reportDate": "2026-10-15",
+          "value": 476560000000,
+          "operatingCashFlow": 919770000000,
+          "capitalExpenditure": 443210000000,
+          "sourceName": "台積電財報簡報（SEC 6-K）",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/a3q26presentatione.htm"
+        }
+      }
     },
     {
       "ticker": "ORCL",
@@ -308,7 +554,62 @@
           "label": "CNBC 報價",
           "url": "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=ORCL&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json"
         }
-      ]
+      ],
+      "officialFinancials": {
+        "quarterly": {
+          "symbol": "ORCL",
+          "reportDate": "2026-12-15",
+          "periodEnd": "2026-11-30",
+          "quarter": "Q2 FY2027",
+          "revenue": 22089000000,
+          "eps": 1.58,
+          "currency": "USD",
+          "accounting": "GAAP",
+          "epsBasis": "share",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm",
+          "sourceName": "SEC Form 10-Q"
+        },
+        "balanceSheet": {
+          "symbol": "ORCL",
+          "reportDate": "2026-12-15",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm",
+          "sourceName": "SEC Form 10-Q",
+          "periodEnd": "2026-11-30",
+          "currency": "USD",
+          "cashAndEquivalents": 33884000000,
+          "borrowingsExcludingLeases": 134851000000
+        },
+        "cashFlow": {
+          "symbol": "ORCL",
+          "reportDate": "2026-12-15",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm",
+          "sourceName": "SEC Form 10-Q",
+          "currency": "USD",
+          "accounting": "GAAP",
+          "capexBasis": "ppe",
+          "reportedPeriod": {
+            "periodStart": "2026-06-01",
+            "periodEnd": "2026-11-30",
+            "periodType": "ytd",
+            "operatingCashFlow": 29510000000,
+            "capitalExpenditure": 59324000000,
+            "value": -29814000000
+          },
+          "supportingSources": [
+            {
+              "reportDate": "2026-06-22",
+              "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm",
+              "sourceName": "SEC Form 10-K"
+            }
+          ],
+          "periodStart": "2025-12-01",
+          "periodEnd": "2026-11-30",
+          "periodType": "ttm",
+          "operatingCashFlow": 51281000000,
+          "capitalExpenditure": 94452000000,
+          "value": -43171000000
+        }
+      }
     },
     {
       "ticker": "QCOM",
@@ -352,7 +653,26 @@
           "label": "CNBC 報價",
           "url": "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=QCOM&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json"
         }
-      ]
+      ],
+      "officialFinancials": {
+        "quarterly": null,
+        "balanceSheet": null,
+        "cashFlow": {
+          "symbol": "QCOM",
+          "reportDate": "2026-11-04",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/804328/000080432826000128/qcom-20260927.htm",
+          "sourceName": "SEC Form 10-K",
+          "currency": "USD",
+          "accounting": "GAAP",
+          "capexBasis": "productive_assets",
+          "periodStart": "2025-09-29",
+          "periodEnd": "2026-09-27",
+          "periodType": "annual",
+          "operatingCashFlow": 11145000000,
+          "capitalExpenditure": 2494000000,
+          "value": 8651000000
+        }
+      }
     },
     {
       "ticker": "TXN",
@@ -396,7 +716,53 @@
           "label": "CNBC 報價",
           "url": "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=TXN&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json"
         }
-      ]
+      ],
+      "officialFinancials": {
+        "quarterly": {
+          "symbol": "TXN",
+          "reportDate": "2026-10-23",
+          "periodEnd": "2026-09-30",
+          "quarter": "Q3 FY2026",
+          "revenue": 6055000000,
+          "eps": 2.62,
+          "currency": "USD",
+          "accounting": "GAAP",
+          "epsBasis": "share",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000169/txn-20260930.htm",
+          "sourceName": "SEC Form 10-Q"
+        },
+        "balanceSheet": null,
+        "cashFlow": {
+          "symbol": "TXN",
+          "reportDate": "2026-10-23",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000169/txn-20260930.htm",
+          "sourceName": "SEC Form 10-Q",
+          "currency": "USD",
+          "accounting": "GAAP",
+          "capexBasis": "ppe",
+          "reportedPeriod": {
+            "periodStart": "2026-01-01",
+            "periodEnd": "2026-09-30",
+            "periodType": "ytd",
+            "operatingCashFlow": 7642000000,
+            "capitalExpenditure": 1653000000,
+            "value": 5989000000
+          },
+          "supportingSources": [
+            {
+              "reportDate": "2026-02-06",
+              "sourceUrl": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000059/txn-20251231.htm",
+              "sourceName": "SEC Form 10-K"
+            }
+          ],
+          "periodStart": "2025-10-01",
+          "periodEnd": "2026-09-30",
+          "periodType": "ttm",
+          "operatingCashFlow": 9896000000,
+          "capitalExpenditure": 2578000000,
+          "value": 7318000000
+        }
+      }
     },
     {
       "ticker": "INTC",
@@ -440,7 +806,53 @@
           "label": "CNBC 報價",
           "url": "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=INTC&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json"
         }
-      ]
+      ],
+      "officialFinancials": {
+        "quarterly": {
+          "symbol": "INTC",
+          "reportDate": "2026-10-30",
+          "periodEnd": "2026-09-26",
+          "quarter": "Q3 FY2026",
+          "revenue": 16513000000,
+          "eps": 0.6,
+          "currency": "USD",
+          "accounting": "GAAP",
+          "epsBasis": "share",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000191/intc-20260926.htm",
+          "sourceName": "SEC Form 10-Q"
+        },
+        "balanceSheet": null,
+        "cashFlow": {
+          "symbol": "INTC",
+          "reportDate": "2026-10-30",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000191/intc-20260926.htm",
+          "sourceName": "SEC Form 10-Q",
+          "currency": "USD",
+          "accounting": "GAAP",
+          "capexBasis": "ppe",
+          "reportedPeriod": {
+            "periodStart": "2025-12-28",
+            "periodEnd": "2026-09-26",
+            "periodType": "ytd",
+            "operatingCashFlow": 13184000000,
+            "capitalExpenditure": 10216000000,
+            "value": 2968000000
+          },
+          "supportingSources": [
+            {
+              "reportDate": "2026-01-23",
+              "sourceUrl": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000011/intc-20251227.htm",
+              "sourceName": "SEC Form 10-K"
+            }
+          ],
+          "periodStart": "2025-09-28",
+          "periodEnd": "2026-09-26",
+          "periodType": "ttm",
+          "operatingCashFlow": 17472000000,
+          "capitalExpenditure": 13704000000,
+          "value": 3768000000
+        }
+      }
     },
     {
       "ticker": "IBM",
@@ -484,7 +896,53 @@
           "label": "CNBC 報價",
           "url": "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=IBM&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json"
         }
-      ]
+      ],
+      "officialFinancials": {
+        "quarterly": {
+          "symbol": "IBM",
+          "reportDate": "2026-10-22",
+          "periodEnd": "2026-09-30",
+          "quarter": "Q3 FY2026",
+          "revenue": 17103000000,
+          "eps": 2.3,
+          "currency": "USD",
+          "accounting": "GAAP",
+          "epsBasis": "share",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/51143/000005114326000095/ibm-20260930.htm",
+          "sourceName": "SEC Form 10-Q"
+        },
+        "balanceSheet": null,
+        "cashFlow": {
+          "symbol": "IBM",
+          "reportDate": "2026-10-22",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/51143/000005114326000095/ibm-20260930.htm",
+          "sourceName": "SEC Form 10-Q",
+          "currency": "USD",
+          "accounting": "GAAP",
+          "capexBasis": "ppe",
+          "reportedPeriod": {
+            "periodStart": "2026-01-01",
+            "periodEnd": "2026-09-30",
+            "periodType": "ytd",
+            "operatingCashFlow": 11791000000,
+            "capitalExpenditure": 793000000,
+            "value": 10998000000
+          },
+          "supportingSources": [
+            {
+              "reportDate": "2026-02-24",
+              "sourceUrl": "https://www.sec.gov/Archives/edgar/data/51143/000005114326000010/ibm-20251231.htm",
+              "sourceName": "SEC Form 10-K"
+            }
+          ],
+          "periodStart": "2025-10-01",
+          "periodEnd": "2026-09-30",
+          "periodType": "ttm",
+          "operatingCashFlow": 15831000000,
+          "capitalExpenditure": 1175000000,
+          "value": 14656000000
+        }
+      }
     },
     {
       "ticker": "VZ",
@@ -528,7 +986,53 @@
           "label": "CNBC 報價",
           "url": "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=VZ&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json"
         }
-      ]
+      ],
+      "officialFinancials": {
+        "quarterly": {
+          "symbol": "VZ",
+          "reportDate": "2026-10-29",
+          "periodEnd": "2026-09-30",
+          "quarter": "Q3 FY2026",
+          "revenue": 34313000000,
+          "eps": 1.25,
+          "currency": "USD",
+          "accounting": "GAAP",
+          "epsBasis": "share",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000052/vz-20260930.htm",
+          "sourceName": "SEC Form 10-Q"
+        },
+        "balanceSheet": null,
+        "cashFlow": {
+          "symbol": "VZ",
+          "reportDate": "2026-10-29",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000052/vz-20260930.htm",
+          "sourceName": "SEC Form 10-Q",
+          "currency": "USD",
+          "accounting": "GAAP",
+          "capexBasis": "productive_assets",
+          "reportedPeriod": {
+            "periodStart": "2026-01-01",
+            "periodEnd": "2026-09-30",
+            "periodType": "ytd",
+            "operatingCashFlow": 29936000000,
+            "capitalExpenditure": 11926000000,
+            "value": 18010000000
+          },
+          "supportingSources": [
+            {
+              "reportDate": "2026-02-17",
+              "sourceUrl": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm",
+              "sourceName": "SEC Form 10-K"
+            }
+          ],
+          "periodStart": "2025-10-01",
+          "periodEnd": "2026-09-30",
+          "periodType": "ttm",
+          "operatingCashFlow": 39050000000,
+          "capitalExpenditure": 16674000000,
+          "value": 22376000000
+        }
+      }
     },
     {
       "ticker": "JNJ",
@@ -572,7 +1076,53 @@
           "label": "CNBC 報價",
           "url": "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=JNJ&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json"
         }
-      ]
+      ],
+      "officialFinancials": {
+        "quarterly": {
+          "symbol": "JNJ",
+          "reportDate": "2026-10-21",
+          "periodEnd": "2026-09-27",
+          "quarter": "Q3 FY2026",
+          "revenue": 25399000000,
+          "eps": 0.09,
+          "currency": "USD",
+          "accounting": "GAAP",
+          "epsBasis": "share",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000197/jnj-20260927.htm",
+          "sourceName": "SEC Form 10-Q"
+        },
+        "balanceSheet": null,
+        "cashFlow": {
+          "symbol": "JNJ",
+          "reportDate": "2026-10-21",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000197/jnj-20260927.htm",
+          "sourceName": "SEC Form 10-Q",
+          "currency": "USD",
+          "accounting": "GAAP",
+          "capexBasis": "ppe",
+          "reportedPeriod": {
+            "periodStart": "2025-12-29",
+            "periodEnd": "2026-09-27",
+            "periodType": "ytd",
+            "operatingCashFlow": 18850000000,
+            "capitalExpenditure": 3732000000,
+            "value": 15118000000
+          },
+          "supportingSources": [
+            {
+              "reportDate": "2026-02-11",
+              "sourceUrl": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/jnj-20251228.htm",
+              "sourceName": "SEC Form 10-K"
+            }
+          ],
+          "periodStart": "2025-09-29",
+          "periodEnd": "2026-09-27",
+          "periodType": "ttm",
+          "operatingCashFlow": 26159000000,
+          "capitalExpenditure": 5569000000,
+          "value": 20590000000
+        }
+      }
     },
     {
       "ticker": "WMT",
@@ -616,7 +1166,53 @@
           "label": "CNBC 報價",
           "url": "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=WMT&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json"
         }
-      ]
+      ],
+      "officialFinancials": {
+        "quarterly": {
+          "symbol": "WMT",
+          "reportDate": "2026-11-30",
+          "periodEnd": "2026-10-31",
+          "quarter": "Q3 FY2027",
+          "revenue": 188835000000,
+          "eps": 0.62,
+          "currency": "USD",
+          "accounting": "GAAP",
+          "epsBasis": "share",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/wmt-20261031.htm",
+          "sourceName": "SEC Form 10-Q"
+        },
+        "balanceSheet": null,
+        "cashFlow": {
+          "symbol": "WMT",
+          "reportDate": "2026-11-30",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/wmt-20261031.htm",
+          "sourceName": "SEC Form 10-Q",
+          "currency": "USD",
+          "accounting": "GAAP",
+          "capexBasis": "ppe",
+          "reportedPeriod": {
+            "periodStart": "2026-02-01",
+            "periodEnd": "2026-10-31",
+            "periodType": "ytd",
+            "operatingCashFlow": 29436000000,
+            "capitalExpenditure": 22621000000,
+            "value": 6815000000
+          },
+          "supportingSources": [
+            {
+              "reportDate": "2026-03-13",
+              "sourceUrl": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm",
+              "sourceName": "SEC Form 10-K"
+            }
+          ],
+          "periodStart": "2025-11-01",
+          "periodEnd": "2026-10-31",
+          "periodType": "ttm",
+          "operatingCashFlow": 43549000000,
+          "capitalExpenditure": 30636000000,
+          "value": 12913000000
+        }
+      }
     },
     {
       "ticker": "MRK",
@@ -660,7 +1256,53 @@
           "label": "CNBC 報價",
           "url": "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=MRK&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json"
         }
-      ]
+      ],
+      "officialFinancials": {
+        "quarterly": {
+          "symbol": "MRK",
+          "reportDate": "2026-11-04",
+          "periodEnd": "2026-09-30",
+          "quarter": "Q3 FY2026",
+          "revenue": 18085000000,
+          "eps": 2.04,
+          "currency": "USD",
+          "accounting": "GAAP",
+          "epsBasis": "share",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000248/mrk-20260930.htm",
+          "sourceName": "SEC Form 10-Q"
+        },
+        "balanceSheet": null,
+        "cashFlow": {
+          "symbol": "MRK",
+          "reportDate": "2026-11-04",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000248/mrk-20260930.htm",
+          "sourceName": "SEC Form 10-Q",
+          "currency": "USD",
+          "accounting": "GAAP",
+          "capexBasis": "ppe",
+          "reportedPeriod": {
+            "periodStart": "2026-01-01",
+            "periodEnd": "2026-09-30",
+            "periodType": "ytd",
+            "operatingCashFlow": 15846000000,
+            "capitalExpenditure": 2924000000,
+            "value": 12922000000
+          },
+          "supportingSources": [
+            {
+              "reportDate": "2026-02-24",
+              "sourceUrl": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm",
+              "sourceName": "SEC Form 10-K"
+            }
+          ],
+          "periodStart": "2025-10-01",
+          "periodEnd": "2026-09-30",
+          "periodType": "ttm",
+          "operatingCashFlow": 18703000000,
+          "capitalExpenditure": 3957000000,
+          "value": 14746000000
+        }
+      }
     },
     {
       "ticker": "ABBV",
@@ -704,7 +1346,53 @@
           "label": "CNBC 報價",
           "url": "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=ABBV&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json"
         }
-      ]
+      ],
+      "officialFinancials": {
+        "quarterly": {
+          "symbol": "ABBV",
+          "reportDate": "2026-11-03",
+          "periodEnd": "2026-09-30",
+          "quarter": "Q3 FY2026",
+          "revenue": 17404000000,
+          "eps": 2.37,
+          "currency": "USD",
+          "accounting": "GAAP",
+          "epsBasis": "share",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/abbv-20260930.htm",
+          "sourceName": "SEC Form 10-Q"
+        },
+        "balanceSheet": null,
+        "cashFlow": {
+          "symbol": "ABBV",
+          "reportDate": "2026-11-03",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/abbv-20260930.htm",
+          "sourceName": "SEC Form 10-Q",
+          "currency": "USD",
+          "accounting": "GAAP",
+          "capexBasis": "ppe",
+          "reportedPeriod": {
+            "periodStart": "2026-01-01",
+            "periodEnd": "2026-09-30",
+            "periodType": "ytd",
+            "operatingCashFlow": 14871000000,
+            "capitalExpenditure": 888000000,
+            "value": 13983000000
+          },
+          "supportingSources": [
+            {
+              "reportDate": "2026-02-20",
+              "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/abbv-20251231.htm",
+              "sourceName": "SEC Form 10-K"
+            }
+          ],
+          "periodStart": "2025-10-01",
+          "periodEnd": "2026-09-30",
+          "periodType": "ttm",
+          "operatingCashFlow": 20089000000,
+          "capitalExpenditure": 1217000000,
+          "value": 18872000000
+        }
+      }
     },
     {
       "ticker": "MCD",
@@ -748,7 +1436,53 @@
           "label": "CNBC 報價",
           "url": "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=MCD&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json"
         }
-      ]
+      ],
+      "officialFinancials": {
+        "quarterly": {
+          "symbol": "MCD",
+          "reportDate": "2026-11-06",
+          "periodEnd": "2026-09-30",
+          "quarter": "Q3 FY2026",
+          "revenue": 7157000000,
+          "eps": 3.51,
+          "currency": "USD",
+          "accounting": "GAAP",
+          "epsBasis": "share",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm",
+          "sourceName": "SEC Form 10-Q"
+        },
+        "balanceSheet": null,
+        "cashFlow": {
+          "symbol": "MCD",
+          "reportDate": "2026-11-06",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm",
+          "sourceName": "SEC Form 10-Q",
+          "currency": "USD",
+          "accounting": "GAAP",
+          "capexBasis": "ppe",
+          "reportedPeriod": {
+            "periodStart": "2026-01-01",
+            "periodEnd": "2026-09-30",
+            "periodType": "ytd",
+            "operatingCashFlow": 8254000000,
+            "capitalExpenditure": 2401000000,
+            "value": 5853000000
+          },
+          "supportingSources": [
+            {
+              "reportDate": "2026-02-24",
+              "sourceUrl": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm",
+              "sourceName": "SEC Form 10-K"
+            }
+          ],
+          "periodStart": "2025-10-01",
+          "periodEnd": "2026-09-30",
+          "periodType": "ttm",
+          "operatingCashFlow": 10951000000,
+          "capitalExpenditure": 3460000000,
+          "value": 7491000000
+        }
+      }
     },
     {
       "ticker": "PEP",
@@ -792,7 +1526,53 @@
           "label": "CNBC 報價",
           "url": "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=PEP&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json"
         }
-      ]
+      ],
+      "officialFinancials": {
+        "quarterly": {
+          "symbol": "PEP",
+          "reportDate": "2026-10-08",
+          "periodEnd": "2026-09-05",
+          "quarter": "Q3 FY2026",
+          "revenue": 25274000000,
+          "eps": 2.23,
+          "currency": "USD",
+          "accounting": "GAAP",
+          "epsBasis": "share",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000048/pep-20260905.htm",
+          "sourceName": "SEC Form 10-Q"
+        },
+        "balanceSheet": null,
+        "cashFlow": {
+          "symbol": "PEP",
+          "reportDate": "2026-10-08",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000048/pep-20260905.htm",
+          "sourceName": "SEC Form 10-Q",
+          "currency": "USD",
+          "accounting": "GAAP",
+          "capexBasis": "productive_assets",
+          "reportedPeriod": {
+            "periodStart": "2025-12-28",
+            "periodEnd": "2026-09-05",
+            "periodType": "ytd",
+            "operatingCashFlow": 7950000000,
+            "capitalExpenditure": 2182000000,
+            "value": 5768000000
+          },
+          "supportingSources": [
+            {
+              "reportDate": "2026-02-03",
+              "sourceUrl": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+              "sourceName": "SEC Form 10-K"
+            }
+          ],
+          "periodStart": "2025-09-07",
+          "periodEnd": "2026-09-05",
+          "periodType": "ttm",
+          "operatingCashFlow": 14569000000,
+          "capitalExpenditure": 4098000000,
+          "value": 10471000000
+        }
+      }
     },
     {
       "ticker": "DIS",
@@ -836,7 +1616,38 @@
           "label": "CNBC 報價",
           "url": "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=DIS&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json"
         }
-      ]
+      ],
+      "officialFinancials": {
+        "quarterly": {
+          "symbol": "DIS",
+          "reportDate": "2026-08-05",
+          "periodEnd": "2026-06-27",
+          "quarter": "Q3 FY2026",
+          "revenue": 25248000000,
+          "eps": 1.51,
+          "currency": "USD",
+          "accounting": "GAAP",
+          "epsBasis": "share",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000057/dis-20260627.htm",
+          "sourceName": "SEC Form 10-Q"
+        },
+        "balanceSheet": null,
+        "cashFlow": {
+          "symbol": "DIS",
+          "reportDate": "2026-11-17",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000066/dis-20261003.htm",
+          "sourceName": "SEC Form 10-K",
+          "currency": "USD",
+          "accounting": "GAAP",
+          "capexBasis": "ppe",
+          "periodStart": "2025-09-28",
+          "periodEnd": "2026-10-03",
+          "periodType": "annual",
+          "operatingCashFlow": 19270000000,
+          "capitalExpenditure": 8698000000,
+          "value": 10572000000
+        }
+      }
     },
     {
       "ticker": "XOM",
@@ -880,7 +1691,38 @@
           "label": "CNBC 報價",
           "url": "https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=XOM&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json"
         }
-      ]
+      ],
+      "officialFinancials": {
+        "quarterly": {
+          "symbol": "XOM",
+          "reportDate": "2026-11-02",
+          "periodEnd": "2026-09-30",
+          "quarter": "Q3 FY2026",
+          "revenue": 113164000000,
+          "eps": 3.72,
+          "currency": "USD",
+          "accounting": "GAAP",
+          "epsBasis": "share",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000020/xom-20260930.htm",
+          "sourceName": "SEC Form 10-Q"
+        },
+        "balanceSheet": null,
+        "cashFlow": {
+          "symbol": "XOM",
+          "reportDate": "2026-11-02",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000020/xom-20260930.htm",
+          "sourceName": "SEC Form 10-Q",
+          "currency": "USD",
+          "accounting": "GAAP",
+          "capexBasis": "ppe",
+          "periodStart": "2026-01-01",
+          "periodEnd": "2026-09-30",
+          "periodType": "ytd",
+          "operatingCashFlow": 57910000000,
+          "capitalExpenditure": 20175000000,
+          "value": 37735000000
+        }
+      }
     }
   ],
   "bondReferences": [
@@ -1406,7 +2248,7 @@
     }
   ],
   "macro": {
-    "updatedAt": "2026-12-16T00:02:24+08:00",
+    "updatedAt": "2026-12-17T09:28:18+08:00",
     "indicators": [
       {
         "id": "core_pce",
@@ -1433,10 +2275,11 @@
           "2027-05-28",
           "2027-06-25"
         ],
-        "badgeText": "Fed核心指標",
+        "badgeText": "年增率走高",
         "badgeClass": "status-sticky",
         "sourceName": "BEA Personal Income & Outlays",
-        "sourceUrl": "https://www.bea.gov/news/2026/personal-income-and-outlays-september-2026"
+        "sourceUrl": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
+        "releaseDateISO": "2026-11-25"
       },
       {
         "id": "headline_pce",
@@ -1463,10 +2306,11 @@
           "2027-05-28",
           "2027-06-25"
         ],
-        "badgeText": "通膨微溫",
+        "badgeText": "年增率走高",
         "badgeClass": "status-sticky",
         "sourceName": "BEA Personal Income & Outlays",
-        "sourceUrl": "https://www.bea.gov/news/2026/personal-income-and-outlays-september-2026"
+        "sourceUrl": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
+        "releaseDateISO": "2026-11-25"
       },
       {
         "id": "nfp",
@@ -1568,7 +2412,7 @@
         "coreNumericValue": 4.9,
         "prevValue": "6.3%",
         "consensus": "4.4%",
-        "metaLeft": "核心預期: 4.4% ｜ 整體前期: 6.3%",
+        "metaLeft": "整體前期: 6.3% ｜ 核心不含食品及能源",
         "releaseDate": "12/15",
         "referencePeriod": "2026-11",
         "nextReleaseDate": "2027-01-14",
@@ -1583,10 +2427,11 @@
           "2027-05-13",
           "2027-06-11"
         ],
-        "badgeText": "通膨升溫",
-        "badgeClass": "status-sticky",
+        "badgeText": "年增率趨緩",
+        "badgeClass": "status-easing",
         "sourceName": "BLS Producer Price Index",
-        "sourceUrl": "https://www.bls.gov/news.release/ppi.nr0.htm"
+        "sourceUrl": "https://www.bls.gov/news.release/archives/ppi_12152026.htm",
+        "releaseDateISO": "2026-12-15"
       }
     ]
   },
@@ -1594,15 +2439,15 @@
     "updatedAt": "2026-12-16T17:51:34+08:00"
   },
   "treasury": {
-    "yieldPct": 4.905,
-    "observedAt": "2026-12-16T19:16:18.000-0500"
+    "yieldPct": 4.911,
+    "observedAt": "2026-12-16T20:32:37.000-0500"
   },
   "sourceStatus": {
     "valuation": "來源模型，資料期間未提供",
-    "financials": "原工具財務模型，資料期間未提供",
+    "financials": "officialFinancials 為 SEC 申報（各欄獨立期間）；原模型財務欄位仍未提供期間",
     "quotes": "20/20 檔取得帶時間報價",
     "earnings": "2026-12-16T17:51:34+08:00",
-    "macro": "2026-12-16T00:02:24+08:00"
+    "macro": "2026-12-17T09:28:18+08:00"
   },
   "syncWarnings": []
 }
