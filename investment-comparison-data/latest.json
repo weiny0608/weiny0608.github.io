@@ -1,6 +1,6 @@
 {
   "schema": "company-comparison-feed.v1",
-  "checkedAt": "2026-12-17T01:32:53.268Z",
+  "checkedAt": "2026-12-17T06:10:36.977Z",
   "companies": [
     {
       "ticker": "MSFT",
@@ -20,7 +20,7 @@
       "interestB": 2.1,
       "rating": "Aaa / AAA",
       "asOf": null,
-      "modelAsOf": "2026-12-16T17:51:34+08:00",
+      "modelAsOf": "2026-12-17T10:29:27+08:00",
       "earningsDate": "2027-01-27",
       "sourceNotes": [
         "股價依 CNBC 回傳報價時間顯示，可能含供應商延遲。",
@@ -59,7 +59,16 @@
           "sourceUrl": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
           "sourceName": "SEC Form 10-Q"
         },
-        "balanceSheet": null,
+        "balanceSheet": {
+          "symbol": "MSFT",
+          "reportDate": "2026-10-28",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+          "sourceName": "SEC Form 10-Q",
+          "periodEnd": "2026-09-30",
+          "currency": "USD",
+          "cashAndEquivalents": 20281000000,
+          "borrowingsExcludingLeases": null
+        },
         "cashFlow": {
           "symbol": "MSFT",
           "reportDate": "2026-10-28",
@@ -149,7 +158,16 @@
           "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/a8-kex991q4202609262026.htm",
           "sourceName": "SEC Form 8-K"
         },
-        "balanceSheet": null,
+        "balanceSheet": {
+          "symbol": "AAPL",
+          "reportDate": "2026-11-03",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "sourceName": "SEC Form 10-K",
+          "periodEnd": "2026-09-26",
+          "currency": "USD",
+          "cashAndEquivalents": 36305000000,
+          "borrowingsExcludingLeases": null
+        },
         "cashFlow": {
           "symbol": "AAPL",
           "reportDate": "2026-11-03",
@@ -224,7 +242,16 @@
           "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm",
           "sourceName": "SEC Form 8-K"
         },
-        "balanceSheet": null,
+        "balanceSheet": {
+          "symbol": "NVDA",
+          "reportDate": "2026-12-09",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+          "sourceName": "SEC Form 10-Q",
+          "periodEnd": "2026-10-25",
+          "currency": "USD",
+          "cashAndEquivalents": 29089000000,
+          "borrowingsExcludingLeases": null
+        },
         "cashFlow": {
           "symbol": "NVDA",
           "reportDate": "2026-12-09",
@@ -275,7 +302,7 @@
       "interestB": 0.4,
       "rating": "Aa2 / AA+",
       "asOf": null,
-      "modelAsOf": "2026-12-16T17:51:34+08:00",
+      "modelAsOf": "2026-12-17T10:29:27+08:00",
       "earningsDate": "2027-01-26",
       "sourceNotes": [
         "股價依 CNBC 回傳報價時間顯示，可能含供應商延遲。",
@@ -314,7 +341,16 @@
           "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
           "sourceName": "SEC Form 10-Q"
         },
-        "balanceSheet": null,
+        "balanceSheet": {
+          "symbol": "GOOGL",
+          "reportDate": "2026-10-29",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
+          "sourceName": "SEC Form 10-Q",
+          "periodEnd": "2026-09-30",
+          "currency": "USD",
+          "cashAndEquivalents": 56334000000,
+          "borrowingsExcludingLeases": null
+        },
         "cashFlow": {
           "symbol": "GOOGL",
           "reportDate": "2026-10-29",
@@ -404,7 +440,16 @@
           "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
           "sourceName": "SEC Form 10-Q"
         },
-        "balanceSheet": null,
+        "balanceSheet": {
+          "symbol": "AMZN",
+          "reportDate": "2026-10-30",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
+          "sourceName": "SEC Form 10-Q",
+          "periodEnd": "2026-09-30",
+          "currency": "USD",
+          "cashAndEquivalents": 55783000000,
+          "borrowingsExcludingLeases": null
+        },
         "cashFlow": {
           "symbol": "AMZN",
           "reportDate": "2026-10-30",
@@ -455,7 +500,7 @@
       "interestB": 0.8,
       "rating": "Aa3 / AA-",
       "asOf": null,
-      "modelAsOf": "2026-12-16T17:51:34+08:00",
+      "modelAsOf": "2026-12-17T10:29:27+08:00",
       "earningsDate": "2027-01-14",
       "sourceNotes": [
         "股價依 CNBC 回傳報價時間顯示，可能含供應商延遲。",
@@ -656,7 +701,16 @@
       ],
       "officialFinancials": {
         "quarterly": null,
-        "balanceSheet": null,
+        "balanceSheet": {
+          "symbol": "QCOM",
+          "reportDate": "2026-11-04",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/804328/000080432826000128/qcom-20260927.htm",
+          "sourceName": "SEC Form 10-K",
+          "periodEnd": "2026-09-27",
+          "currency": "USD",
+          "cashAndEquivalents": 4636000000,
+          "borrowingsExcludingLeases": null
+        },
         "cashFlow": {
           "symbol": "QCOM",
           "reportDate": "2026-11-04",
@@ -692,7 +746,7 @@
       "interestB": 0.4,
       "rating": "Aa3 / A+",
       "asOf": null,
-      "modelAsOf": "2026-12-16T17:51:34+08:00",
+      "modelAsOf": "2026-12-17T10:29:27+08:00",
       "earningsDate": "2027-01-21",
       "sourceNotes": [
         "股價依 CNBC 回傳報價時間顯示，可能含供應商延遲。",
@@ -731,7 +785,16 @@
           "sourceUrl": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000169/txn-20260930.htm",
           "sourceName": "SEC Form 10-Q"
         },
-        "balanceSheet": null,
+        "balanceSheet": {
+          "symbol": "TXN",
+          "reportDate": "2026-10-23",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000169/txn-20260930.htm",
+          "sourceName": "SEC Form 10-Q",
+          "periodEnd": "2026-09-30",
+          "currency": "USD",
+          "cashAndEquivalents": 4211000000,
+          "borrowingsExcludingLeases": null
+        },
         "cashFlow": {
           "symbol": "TXN",
           "reportDate": "2026-10-23",
@@ -821,7 +884,16 @@
           "sourceUrl": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000191/intc-20260926.htm",
           "sourceName": "SEC Form 10-Q"
         },
-        "balanceSheet": null,
+        "balanceSheet": {
+          "symbol": "INTC",
+          "reportDate": "2026-10-30",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000191/intc-20260926.htm",
+          "sourceName": "SEC Form 10-Q",
+          "periodEnd": "2026-09-26",
+          "currency": "USD",
+          "cashAndEquivalents": 21846000000,
+          "borrowingsExcludingLeases": null
+        },
         "cashFlow": {
           "symbol": "INTC",
           "reportDate": "2026-10-30",
@@ -911,7 +983,16 @@
           "sourceUrl": "https://www.sec.gov/Archives/edgar/data/51143/000005114326000095/ibm-20260930.htm",
           "sourceName": "SEC Form 10-Q"
         },
-        "balanceSheet": null,
+        "balanceSheet": {
+          "symbol": "IBM",
+          "reportDate": "2026-10-22",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/51143/000005114326000095/ibm-20260930.htm",
+          "sourceName": "SEC Form 10-Q",
+          "periodEnd": "2026-09-30",
+          "currency": "USD",
+          "cashAndEquivalents": 9233000000,
+          "borrowingsExcludingLeases": null
+        },
         "cashFlow": {
           "symbol": "IBM",
           "reportDate": "2026-10-22",
@@ -1001,7 +1082,16 @@
           "sourceUrl": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000052/vz-20260930.htm",
           "sourceName": "SEC Form 10-Q"
         },
-        "balanceSheet": null,
+        "balanceSheet": {
+          "symbol": "VZ",
+          "reportDate": "2026-10-29",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/732712/000073271226000052/vz-20260930.htm",
+          "sourceName": "SEC Form 10-Q",
+          "periodEnd": "2026-09-30",
+          "currency": "USD",
+          "cashAndEquivalents": 4495000000,
+          "borrowingsExcludingLeases": null
+        },
         "cashFlow": {
           "symbol": "VZ",
           "reportDate": "2026-10-29",
@@ -1091,7 +1181,16 @@
           "sourceUrl": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000197/jnj-20260927.htm",
           "sourceName": "SEC Form 10-Q"
         },
-        "balanceSheet": null,
+        "balanceSheet": {
+          "symbol": "JNJ",
+          "reportDate": "2026-10-21",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000197/jnj-20260927.htm",
+          "sourceName": "SEC Form 10-Q",
+          "periodEnd": "2026-09-27",
+          "currency": "USD",
+          "cashAndEquivalents": 16910000000,
+          "borrowingsExcludingLeases": null
+        },
         "cashFlow": {
           "symbol": "JNJ",
           "reportDate": "2026-10-21",
@@ -1181,7 +1280,16 @@
           "sourceUrl": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/wmt-20261031.htm",
           "sourceName": "SEC Form 10-Q"
         },
-        "balanceSheet": null,
+        "balanceSheet": {
+          "symbol": "WMT",
+          "reportDate": "2026-11-30",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/wmt-20261031.htm",
+          "sourceName": "SEC Form 10-Q",
+          "periodEnd": "2026-10-31",
+          "currency": "USD",
+          "cashAndEquivalents": 13432000000,
+          "borrowingsExcludingLeases": null
+        },
         "cashFlow": {
           "symbol": "WMT",
           "reportDate": "2026-11-30",
@@ -1271,7 +1379,16 @@
           "sourceUrl": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000248/mrk-20260930.htm",
           "sourceName": "SEC Form 10-Q"
         },
-        "balanceSheet": null,
+        "balanceSheet": {
+          "symbol": "MRK",
+          "reportDate": "2026-11-04",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000248/mrk-20260930.htm",
+          "sourceName": "SEC Form 10-Q",
+          "periodEnd": "2026-09-30",
+          "currency": "USD",
+          "cashAndEquivalents": 9550000000,
+          "borrowingsExcludingLeases": null
+        },
         "cashFlow": {
           "symbol": "MRK",
           "reportDate": "2026-11-04",
@@ -1361,7 +1478,16 @@
           "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/abbv-20260930.htm",
           "sourceName": "SEC Form 10-Q"
         },
-        "balanceSheet": null,
+        "balanceSheet": {
+          "symbol": "ABBV",
+          "reportDate": "2026-11-03",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000037/abbv-20260930.htm",
+          "sourceName": "SEC Form 10-Q",
+          "periodEnd": "2026-09-30",
+          "currency": "USD",
+          "cashAndEquivalents": 10774000000,
+          "borrowingsExcludingLeases": null
+        },
         "cashFlow": {
           "symbol": "ABBV",
           "reportDate": "2026-11-03",
@@ -1451,7 +1577,16 @@
           "sourceUrl": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm",
           "sourceName": "SEC Form 10-Q"
         },
-        "balanceSheet": null,
+        "balanceSheet": {
+          "symbol": "MCD",
+          "reportDate": "2026-11-06",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000083/mcd-20260930.htm",
+          "sourceName": "SEC Form 10-Q",
+          "periodEnd": "2026-09-30",
+          "currency": "USD",
+          "cashAndEquivalents": 1193000000,
+          "borrowingsExcludingLeases": null
+        },
         "cashFlow": {
           "symbol": "MCD",
           "reportDate": "2026-11-06",
@@ -1541,7 +1676,16 @@
           "sourceUrl": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000048/pep-20260905.htm",
           "sourceName": "SEC Form 10-Q"
         },
-        "balanceSheet": null,
+        "balanceSheet": {
+          "symbol": "PEP",
+          "reportDate": "2026-10-08",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000048/pep-20260905.htm",
+          "sourceName": "SEC Form 10-Q",
+          "periodEnd": "2026-09-05",
+          "currency": "USD",
+          "cashAndEquivalents": 10675000000,
+          "borrowingsExcludingLeases": null
+        },
         "cashFlow": {
           "symbol": "PEP",
           "reportDate": "2026-10-08",
@@ -1631,7 +1775,16 @@
           "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000057/dis-20260627.htm",
           "sourceName": "SEC Form 10-Q"
         },
-        "balanceSheet": null,
+        "balanceSheet": {
+          "symbol": "DIS",
+          "reportDate": "2026-11-17",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000066/dis-20261003.htm",
+          "sourceName": "SEC Form 10-K",
+          "periodEnd": "2026-10-03",
+          "currency": "USD",
+          "cashAndEquivalents": 6679000000,
+          "borrowingsExcludingLeases": null
+        },
         "cashFlow": {
           "symbol": "DIS",
           "reportDate": "2026-11-17",
@@ -1706,7 +1859,16 @@
           "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000020/xom-20260930.htm",
           "sourceName": "SEC Form 10-Q"
         },
-        "balanceSheet": null,
+        "balanceSheet": {
+          "symbol": "XOM",
+          "reportDate": "2026-11-02",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000020/xom-20260930.htm",
+          "sourceName": "SEC Form 10-Q",
+          "periodEnd": "2026-09-30",
+          "currency": "USD",
+          "cashAndEquivalents": 12153000000,
+          "borrowingsExcludingLeases": null
+        },
         "cashFlow": {
           "symbol": "XOM",
           "reportDate": "2026-11-02",
@@ -2436,18 +2598,39 @@
     ]
   },
   "earnings": {
-    "updatedAt": "2026-12-16T17:51:34+08:00"
+    "updatedAt": "2026-12-17T10:29:27+08:00"
   },
   "treasury": {
-    "yieldPct": 4.911,
-    "observedAt": "2026-12-16T20:32:37.000-0500"
+    "yieldPct": 4.935,
+    "observedAt": "2026-12-17T01:10:06.000-0500"
   },
   "sourceStatus": {
     "valuation": "來源模型，資料期間未提供",
     "financials": "officialFinancials 為 SEC 申報（各欄獨立期間）；原模型財務欄位仍未提供期間",
     "quotes": "20/20 檔取得帶時間報價",
-    "earnings": "2026-12-16T17:51:34+08:00",
+    "earnings": "2026-12-17T10:29:27+08:00",
     "macro": "2026-12-17T09:28:18+08:00"
   },
-  "syncWarnings": []
+  "syncWarnings": [
+    "MSFT 沿用上一筆帶時間報價",
+    "AAPL 沿用上一筆帶時間報價",
+    "NVDA 沿用上一筆帶時間報價",
+    "GOOGL 沿用上一筆帶時間報價",
+    "AMZN 沿用上一筆帶時間報價",
+    "TSM 沿用上一筆帶時間報價",
+    "ORCL 沿用上一筆帶時間報價",
+    "QCOM 沿用上一筆帶時間報價",
+    "TXN 沿用上一筆帶時間報價",
+    "INTC 沿用上一筆帶時間報價",
+    "IBM 沿用上一筆帶時間報價",
+    "VZ 沿用上一筆帶時間報價",
+    "JNJ 沿用上一筆帶時間報價",
+    "WMT 沿用上一筆帶時間報價",
+    "MRK 沿用上一筆帶時間報價",
+    "ABBV 沿用上一筆帶時間報價",
+    "MCD 沿用上一筆帶時間報價",
+    "PEP 沿用上一筆帶時間報價",
+    "DIS 沿用上一筆帶時間報價",
+    "XOM 沿用上一筆帶時間報價"
+  ]
 }
