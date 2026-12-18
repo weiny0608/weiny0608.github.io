@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T21:27:42+00:00",
+  "updatedAt": "2026-12-18T00:56:58+00:00",
   "results": [
     {
       "symbol": "MU",
@@ -1612,12 +1612,12 @@
     },
     {
       "symbol": "SNPS",
-      "reportDate": "2026-08-26",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/883241/000088324126000025/snps-20260731.htm",
-      "sourceName": "SEC Form 10-Q",
-      "periodEnd": "2026-07-31",
+      "reportDate": "2026-12-17",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/883241/000088324126000027/snps-20261031.htm",
+      "sourceName": "SEC Form 10-K",
+      "periodEnd": "2026-10-31",
       "currency": "USD",
-      "cashAndEquivalents": 3606286000,
+      "cashAndEquivalents": 3597909000,
       "borrowingsExcludingLeases": null
     },
     {
@@ -3439,33 +3439,18 @@
     },
     {
       "symbol": "SNPS",
-      "reportDate": "2026-08-26",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/883241/000088324126000025/snps-20260731.htm",
-      "sourceName": "SEC Form 10-Q",
+      "reportDate": "2026-12-17",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/883241/000088324126000027/snps-20261031.htm",
+      "sourceName": "SEC Form 10-K",
       "currency": "USD",
       "accounting": "GAAP",
       "capexBasis": "ppe",
-      "reportedPeriod": {
-        "periodStart": "2025-11-01",
-        "periodEnd": "2026-07-31",
-        "periodType": "ytd",
-        "operatingCashFlow": 2298603000,
-        "capitalExpenditure": 156089000,
-        "value": 2142514000
-      },
-      "supportingSources": [
-        {
-          "reportDate": "2025-12-22",
-          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/883241/000088324125000028/snps-20251031.htm",
-          "sourceName": "SEC Form 10-K"
-        }
-      ],
-      "periodStart": "2025-08-01",
-      "periodEnd": "2026-07-31",
-      "periodType": "ttm",
-      "operatingCashFlow": 2938341000,
-      "capitalExpenditure": 190635000,
-      "value": 2747706000
+      "periodStart": "2025-11-01",
+      "periodEnd": "2026-10-31",
+      "periodType": "annual",
+      "operatingCashFlow": 3293604000,
+      "capitalExpenditure": 257705000,
+      "value": 3035899000
     },
     {
       "symbol": "T",
@@ -13814,166 +13799,6 @@
           "2027": 2898396048,
           "2028": 2958099355,
           "2029": 3019032475
-        }
-      }
-    },
-    {
-      "symbol": "SNPS",
-      "periodEnd": "2026-07-31",
-      "eps": {
-        "symbol": "SNPS",
-        "currency": "USD",
-        "epsBasis": "share",
-        "accounting": "GAAP",
-        "method": "historical_diluted_eps_growth",
-        "periodEnd": "2026-07-31",
-        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/883241/000088324125000028/snps-20251031.htm",
-        "sourceName": "SEC Form 10-K",
-        "reportDate": "2025-12-22",
-        "baseEps": 8.04,
-        "baseFiscalYear": 2025,
-        "basePeriodEnd": "2025-10-31",
-        "basePeriodType": "annual",
-        "growthRate": 0.025,
-        "annualChange": null,
-        "years": {
-          "2027": 8.45,
-          "2028": 8.66,
-          "2029": 8.87
-        },
-        "supportingSources": [
-          {
-            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/883241/000088324125000028/snps-20251031.htm",
-            "sourceName": "SEC Form 10-K",
-            "reportDate": "2025-12-22"
-          }
-        ],
-        "history": [
-          {
-            "periodStart": "2024-11-01",
-            "periodEnd": "2025-10-31",
-            "eps": 8.04,
-            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/883241/000088324125000028/snps-20251031.htm",
-            "sourceName": "SEC Form 10-K",
-            "reportDate": "2025-12-22"
-          },
-          {
-            "periodStart": "2023-11-01",
-            "periodEnd": "2024-10-31",
-            "eps": 14.51,
-            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/883241/000088324125000028/snps-20251031.htm",
-            "sourceName": "SEC Form 10-K",
-            "reportDate": "2025-12-22"
-          },
-          {
-            "periodStart": "2022-11-01",
-            "periodEnd": "2023-10-31",
-            "eps": 7.92,
-            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/883241/000088324125000028/snps-20251031.htm",
-            "sourceName": "SEC Form 10-K",
-            "reportDate": "2025-12-22"
-          }
-        ]
-      },
-      "revenue": {
-        "currency": "USD",
-        "accounting": "GAAP",
-        "periodEnd": "2026-07-31",
-        "baseFiscalYear": 2025,
-        "basePeriodEnd": "2026-07-31",
-        "basePeriodType": "ttm",
-        "reportDate": "2025-12-22",
-        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/883241/000088324125000028/snps-20251031.htm",
-        "sourceName": "SEC Form 10-K",
-        "supportingSources": [
-          {
-            "reportDate": "2026-08-26",
-            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/883241/000088324126000025/snps-20260731.htm",
-            "sourceName": "SEC Form 10-Q"
-          }
-        ],
-        "baseValue": 9416465000,
-        "growthRate": 0.15220381142283568,
-        "method": "annual_revenue_growth",
-        "history": [
-          {
-            "periodStart": "2024-11-01",
-            "periodEnd": "2025-10-31",
-            "value": 7054178000
-          },
-          {
-            "periodStart": "2023-11-01",
-            "periodEnd": "2024-10-31",
-            "value": 6127436000
-          },
-          {
-            "periodStart": "2022-11-01",
-            "periodEnd": "2023-10-31",
-            "value": 5318014000
-          }
-        ],
-        "years": {
-          "2027": 11244923778,
-          "2028": 12956444036,
-          "2029": 14928464201
-        }
-      },
-      "fcf": {
-        "currency": "USD",
-        "accounting": "GAAP",
-        "periodEnd": "2026-07-31",
-        "baseFiscalYear": 2025,
-        "sourceName": "SEC Form 10-K",
-        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/883241/000088324125000028/snps-20251031.htm",
-        "reportDate": "2025-12-22",
-        "basePeriodEnd": "2026-07-31",
-        "basePeriodType": "ttm",
-        "baseValue": 2747706000,
-        "supportingSources": [
-          {
-            "reportDate": "2026-08-26",
-            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/883241/000088324126000025/snps-20260731.htm",
-            "sourceName": "SEC Form 10-Q"
-          },
-          {
-            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/883241/000088324126000025/snps-20260731.htm",
-            "sourceName": "SEC Form 10-Q",
-            "reportDate": "2026-08-26"
-          }
-        ],
-        "capexBasis": "ppe",
-        "margin": 0.2457446485269731,
-        "method": "annual_fcf_margin",
-        "history": [
-          {
-            "periodStart": "2024-11-01",
-            "periodEnd": "2025-10-31",
-            "revenue": 7054178000,
-            "operatingCashFlow": 1518608000,
-            "capitalExpenditure": 169454000,
-            "value": 1349154000
-          },
-          {
-            "periodStart": "2023-11-01",
-            "periodEnd": "2024-10-31",
-            "revenue": 6127436000,
-            "operatingCashFlow": 1407029000,
-            "capitalExpenditure": 139500000,
-            "value": 1267529000
-          },
-          {
-            "periodStart": "2022-11-01",
-            "periodEnd": "2023-10-31",
-            "revenue": 5318014000,
-            "operatingCashFlow": 1703274000,
-            "capitalExpenditure": 189618000,
-            "value": 1513656000
-          }
-        ],
-        "years": {
-          "2027": 2763379842,
-          "2028": 3183976786,
-          "2029": 3668590188
         }
       }
     },
