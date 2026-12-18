@@ -1045,6 +1045,8 @@ def update_feed(client, symbols, selected, previous, now):
     cash_flows = {item['symbol']: item for item in previous.get('cashFlows', []) if item['symbol'] in symbols}
     trailing_eps = {item['symbol']: item for item in previous.get('trailingEps', []) if item['symbol'] in symbols}
     balances = {item['symbol']: item for item in previous.get('balanceSheets', []) if item['symbol'] in symbols}
+    from credit_history import history
+    quarters = dict(previous.get('creditQuarters', {}))
     completed = 0
     for symbol in selected:
         cik = cik_by_ticker.get(ticker_key(symbol))
@@ -1076,6 +1078,18 @@ def update_feed(client, symbols, selected, previous, now):
         except (OSError, ValueError) as exc:
             print(f'{symbol}: balance sheet facts unavailable ({exc})', file=sys.stderr)
             balance = None
+        try:
+            fresh = history(client, symbol, cik, now.date())
+            if fresh:
+                by_end = {q['periodEnd']: q for q in quarters.get(symbol, [])}
+                for q in fresh:
+                    old = by_end.get(q['periodEnd'], {})
+                    if old.get('sourceUrl') == q['sourceUrl'] and 'debt' in old:
+                        q.setdefault('debt', old['debt'])
+                    by_end[q['periodEnd']] = q
+                quarters[symbol] = [by_end[k] for k in sorted(by_end)[-6:]]
+        except (OSError, ValueError, KeyError, TypeError, IndexError) as exc:
+            print(f'{symbol}: retaining previous credit history ({exc})', file=sys.stderr)
         old_balance = balances.get(symbol, {})
         if balance and (balance['periodEnd'], balance['reportDate']) >= (old_balance.get('periodEnd', ''), old_balance.get('reportDate', '')):
             if (balance['periodEnd'], balance['reportDate']) == (old_balance.get('periodEnd'), old_balance.get('reportDate')):
@@ -1094,6 +1108,8 @@ def update_feed(client, symbols, selected, previous, now):
     if not completed:
         raise RuntimeError('No SEC company filings could be checked. Existing feed retained.')
     feed = result_feed(previous, results, symbols, now, cash_flows, trailing_eps)
+    if quarters:
+        feed = {**feed, 'creditQuarters': quarters}
     if balances:
         sorted_balances = [balances[symbol] for symbol in sorted(balances)]
         feed = {**feed, 'balanceSheets': sorted_balances}
@@ -1208,6 +1224,10 @@ def refresh_feed(client, symbols, selected, previous, now):
         except (OSError, ValueError) as exc:
             print(f'AMD: issuer trailing EPS unavailable ({exc})', file=sys.stderr)
     feed = result_feed(previous, results, symbols, now, cash_flows, trailing_eps)
+    if 'creditQuarters' in sec_feed:
+        feed = {**feed, 'creditQuarters': sec_feed['creditQuarters']}
+        if sec_feed['creditQuarters'] != previous.get('creditQuarters'):
+            feed['updatedAt'] = now.isoformat(timespec='seconds')
     if 'balanceSheets' in sec_feed:
         feed = {**feed, 'balanceSheets': sec_feed['balanceSheets']}
         if sec_feed['balanceSheets'] != previous.get('balanceSheets'):
