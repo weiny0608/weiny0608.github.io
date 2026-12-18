@@ -2,23 +2,17 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>公司官方財報｜投資儀表板</title>
-<style>
-body{font:16px/1.55 system-ui,sans-serif;color:#18314c;background:#f6f8fb;margin:0}
-main{max-width:1050px;margin:auto;padding:24px}a{color:#155e93}h1{margin:.5em 0}
-section{background:white;padding:18px;border:1px solid #d8e3ee;border-radius:12px}.scroll{overflow:auto}
-input{font:inherit;padding:6px 10px;width:145px}table{border-collapse:collapse;width:100%;margin-top:12px}
-td,th{text-align:left;min-width:88px;padding:9px;border-bottom:1px solid #d8e3ee}th{background:#f0f5fa}
-</style></head>
-<body><main>
-<nav><a href="../">儀表板首頁</a> · <a href="../nasdaq/">Nasdaq 估值</a> · <a href="../large-company-financial-dashboard/">債券與試算</a></nav>
-<h1>公司官方財報</h1>
-<p>資料由 SEC 公開申報自動更新。現金、借款及自由現金流各自依財報期間呈現，和債券參考價、信評及原試算模型分開。</p>
-<section>
-<label>公司代碼 <input id="official-financial-search" placeholder="例如 ORCL"></label>
-<p>預設顯示 10 家，可輸入代碼搜尋。金額以十億計；「—」表示未核對，不等於零。申報日可能晚於公司公告日。</p>
-<div class="scroll"><table>
-<thead><tr><th>公司</th><th>財報期末 / SEC 申報日</th><th>現金及約當現金</th><th>借款（不含租賃）</th><th>自由現金流（營業現金流－資本支出）</th></tr></thead>
-<tbody id="official-financial-rows"><tr><td colspan="5">讀取中</td></tr></tbody>
-</table></div></section>
-</main><script src="./official-financials.js" defer></script></body></html>
+<title>公司官方財報｜債券持有人季報</title>
+<link rel="stylesheet" href="credit.css?v=3">
+</head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="../"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#047857"/><path d="M7 22h18M9 18v-4m7 4V8m7 10v-7" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round"/></svg>投資儀表板</a>
+<nav><a href="../">市場總覽</a><a href="../nasdaq/">美股估值</a><a href="../large-company-financial-dashboard/">債券與試算</a><b>公司財報</b></nav>
+<button id="print" type="button" onclick="window.print()">列印 / PDF</button></div></header>
+<main class="wrap">
+<div class="bar top"><div><small>公司官方財報　 /　債券持有人視角</small><h1 id="company">財報季對季比較</h1></div>
+<div class="pick"><label>搜尋公司<input type="search" id="search" placeholder="代碼或中文名稱" autocomplete="off"></label><label>選擇公司<select id="choices"></select></label></div></div>
+<p role="status" id="status">正在取得申報資料…</p>
+<article id="report"></article>
+<footer>本頁分析發行人財務狀況。個券報酬及風險還受年期、順位、利率、匯率與市場流動性影響。資料可能修訂，請以原始申報為準。</footer>
+</main><script src="official-financials.js?v=3"></script></body></html>

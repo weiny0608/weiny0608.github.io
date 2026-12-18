@@ -29,7 +29,9 @@
     const balances=officialRows(reported.balanceSheets), cashFlows=officialRows(reported.cashFlows), results=officialRows(reported.results);
     for (const c of companies) {
       const quarterly=results.get(c.ticker), balanceSheet=balances.get(c.ticker), cashFlow=cashFlows.get(c.ticker);
-      c.officialFinancials={quarterly:quarterly??null,balanceSheet:balanceSheet??null,cashFlow:cashFlow??null};
+      const history=reported.creditQuarters?.[c.ticker];
+      const quarters=Array.isArray(history)?history.filter(q=>q?.currency==='USD' && /^https:\/\/www\.sec\.gov\/Archives\//.test(q.sourceUrl) && /^\d{4}-\d\d-\d\d$/.test(q.periodEnd)).slice(-6):[];
+      c.officialFinancials={quarterly:quarterly??null,balanceSheet:balanceSheet??null,cashFlow:cashFlow??null,creditQuarters:quarters,reportUrl:'https://weiny0608.github.io/official-financials/?symbol='+encodeURIComponent(c.ticker)};
     }
     const bondReferences=bonds.filter(b=>TICKERS.includes(b.symbol)&&numeric(b.price)>0&&numeric(b.coupon)!==null).map(b=>({ticker:b.symbol,name:b.bond,price:b.price,couponPct:b.coupon,maturity:b.mat,rating:b.rating,seniority:b.sen,ytm:b.ytm,spreadBps:b.spread,asOf:null,source:'原債券工具參考值，報價時間未提供'}));
     return {schema:'company-comparison-feed.v1',checkedAt,companies,bondReferences,macro:{updatedAt:date(macro.updatedAt),indicators:Array.isArray(macro.indicators)?macro.indicators:[]},earnings:{updatedAt:date(earnings.updatedAt)},treasury:quotes.US10Y?{yieldPct:quotes.US10Y.price,observedAt:quotes.US10Y.observedAt}:null,sourceStatus:{valuation:'來源模型，資料期間未提供',financials:'officialFinancials 為 SEC 申報（各欄獨立期間）；原模型財務欄位仍未提供期間',quotes:Object.keys(quotes).filter(x=>x!=='US10Y').length+'/20 檔取得帶時間報價',earnings:date(earnings.updatedAt),macro:date(macro.updatedAt)}};

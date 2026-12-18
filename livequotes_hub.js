@@ -30,6 +30,11 @@
     fcf: ['annual_fcf_margin']
   };
   let reportedEarnings = new Map();
+  let quarterHistory = {};
+  window.getCreditQuarter = symbol => {
+    const rows = quarterHistory[symbol];
+    return Array.isArray(rows) ? rows.at(-1) : null;
+  };
   let reportedCashFlows = new Map();
   let reportedTrailingEps = new Map();
   let valuationForecasts = new Map();
@@ -1388,6 +1393,7 @@
       if (data.results.length && !results.size) throw new Error('No valid official results');
       if (!reportedEarningsUpdatedAt || updatedAt >= reportedEarningsUpdatedAt) {
         reportedEarnings = results;
+        quarterHistory = data.creditQuarters || {};
         if (Array.isArray(data.cashFlows)) {
           const cashFlows = new Map();
           for (const row of data.cashFlows) {

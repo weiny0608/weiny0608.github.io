@@ -1654,6 +1654,14 @@
       return String(value ?? '').replace(/[&<>"']/g, char => entity[char]);
     }
 
+    function creditLink(symbol) {
+      const q = window.getCreditQuarter?.(symbol);
+      const fin = ['C','JPM','GS','MS','BAC','WFC','TRV','BRK.B','AXP','UNH'].includes(symbol);
+      const fcf = q?.currency === 'USD' && !fin && Number.isFinite(q.fcf) && /^\d{4}-\d{2}-\d{2}$/.test(q.periodEnd)
+        ? '<div style="font-size:11px;color:var(--text-muted)">單季 FCF '+(q.fcf/1e8).toFixed(2)+' 億美元<br>'+escapeValuationText(q.periodEnd)+'</div>' : '';
+      return fcf+'<a style="display:inline-block;color:#036749;font-size:12px;font-weight:700" href="../official-financials/?symbol='+encodeURIComponent(symbol)+'">財報比較 ↗</a>';
+    }
+
     function officialEpsMarkup(symbol) {
       const report = window.getReportedEarningsForValuation?.(symbol);
       if (!report || !Number.isFinite(report.eps)) return '待確認';
@@ -1902,7 +1910,7 @@
           <td style="white-space:nowrap;">${spxBadge}${ndxBadge}${dowBadge}</td>
           <td><span class="sector-tag">${item.s}</span></td>
           <td class="mono">${valuationNumber(item.p, 2, '$')}</td>
-          <td class="mono">${officialEpsMarkup(item.t)}</td>
+          <td class="mono">${officialEpsMarkup(item.t)}<div>${creditLink(item.t)}</div></td>
           <td class="mono">${trailingPEMarkup(item.trailingPE)}</td>
           <td class="mono" style="font-weight:700; color:var(--accent);">${forwardPEMarkup(item)}</td>
           <td class="mono">${cashFlowMarkup(item.cashFlow)}</td>
@@ -2523,7 +2531,7 @@ window.refreshValuationQuotes = function () {
 
 
 
-<script src="../livequotes_hub.js?v=macro-20261208"></script>
+<script src="../livequotes_hub.js?v=credit-20261218"></script>
 <script src="../fedwatch-data/fedwatch.js"></script>
 </body>
 </html>

@@ -298,7 +298,7 @@
        ======================================================== */
     .portals-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
       margin-bottom: 36px;
     }
@@ -631,8 +631,14 @@
       </a>
 
       <!-- 2. 債券觀測儀表板 -->
-      <a href="./official-financials/" class="portal-card card-bond">
-        <div class="card-content"><strong>公司官方財報</strong><br>現金、借款、自由現金流與申報來源</div>
+      <a href="./official-financials/" class="portal-card card-stock">
+        <div><div class="portal-top">
+          <div class="portal-icon icon-stock"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 20h18M5 16V9m7 7V4m7 12v-5"/></svg></div>
+          <span class="portal-badge badge-stock">官方申報</span></div>
+          <h3 class="portal-title">２．公司官方財報</h3>
+          <p class="portal-desc">逐季對照營業利益、付息能力與現金缺口，從債券持有人角度看本季改善與下季觀察重點。</p>
+        </div>
+        <div class="portal-footer"><span>季對季 · 去年同期</span><span class="portal-link-text">查看財報 →</span></div>
       </a>
       <a href="./large-company-financial-dashboard/" class="portal-card card-bond" target="_blank">
         <div>
@@ -645,7 +651,7 @@
             </div>
             <span class="portal-badge badge-bond">固收信用</span>
           </div>
-          <h3 class="portal-title">２．債券觀測儀表板</h3>
+          <h3 class="portal-title">３．債券觀測儀表板</h3>
           <p class="portal-desc">全球 75+ 檔精選投資級與次順位公司債行情、發行人自由現金流、Debt Wall 債務階梯與償債壓力測試。</p>
         </div>
         <div class="portal-footer">
@@ -667,7 +673,7 @@
             </div>
             <span class="portal-badge badge-fcn-lab">結構進階</span>
           </div>
-          <h3 class="portal-title">３．ＦＣＮ ＬＡＢ</h3>
+          <h3 class="portal-title">４．ＦＣＮ ＬＡＢ</h3>
           <p class="portal-desc">四標的 Worst-Of 結構型商品專業實驗室，支援 Twelve Data 雲端代理、自訂條款與到期情境壓力測試。</p>
         </div>
         <div class="portal-footer">
@@ -687,7 +693,7 @@
             </div>
             <span class="portal-badge badge-fcn-master">客戶模擬</span>
           </div>
-          <h3 class="portal-title">４．ＦＣＮ ＭＡＳＴＥＲ</h3>
+          <h3 class="portal-title">５．ＦＣＮ ＭＡＳＴＥＲ</h3>
           <p class="portal-desc">Worst-Of FCN 客戶專用即時模擬器，支援全美股多交易所線上即時報價、單一標的部位追蹤與 4 檔一籃子到期結算分析。</p>
         </div>
         <div class="portal-footer">
@@ -699,7 +705,7 @@
 
     <!-- 5. Independent stock / bond / FCN comparison; original four tools preserved -->
     <div class="portals-grid">
-      <a href="https://company-stock-bond-fcn-comparison.weiny0608.chatgpt.site/" class="portal-card card-stock" target="_blank" rel="noopener" style="grid-column: 1 / -1;" id="investment-comparison-portal">
+      <a href="https://company-stock-bond-fcn-comparison.weiny0608.chatgpt.site/" class="portal-card card-stock" target="_blank" rel="noopener" id="investment-comparison-portal">
         <div>
           <div class="portal-top">
             <div class="portal-icon icon-stock">
@@ -709,7 +715,7 @@
             </div>
             <span class="portal-badge badge-stock">跨工具比較・公開使用</span>
           </div>
-          <h3 class="portal-title">５．股票・債券・ＦＣＮ 投資比較</h3>
+          <h3 class="portal-title">６．股票・債券・ＦＣＮ 投資比較</h3>
           <p class="portal-desc">同一家公司、相同本金與期間，並排比較股票、公司債與 FCN。連接既有估值、償債、財報排程與公開報價來源，檢視條款、損益曲線及接股情境。</p>
         </div>
         <div class="portal-footer">
