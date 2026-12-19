@@ -1,6 +1,6 @@
 {
   "schema": "company-comparison-feed.v1",
-  "checkedAt": "2026-12-18T21:12:19.753Z",
+  "checkedAt": "2026-12-19T00:38:09.171Z",
   "companies": [
     {
       "ticker": "MSFT",
@@ -238,8 +238,8 @@
       "ticker": "AAPL",
       "name": "蘋果",
       "sector": "消費電子",
-      "price": 337.93,
-      "priceAsOf": "2026-12-18T16:00:00.000-0500",
+      "price": 337.76,
+      "priceAsOf": "2026-12-18T16:15:00.000-0500",
       "priceSource": "CNBC",
       "dividendYieldPct": 0.32,
       "epsForward": 8,
@@ -5182,8 +5182,8 @@
     "updatedAt": "2026-12-18T09:29:57+08:00"
   },
   "treasury": {
-    "yieldPct": 4.983,
-    "observedAt": "2026-12-18T16:12:02.000-0500"
+    "yieldPct": 4.985,
+    "observedAt": "2026-12-18T17:05:00.000-0500"
   },
   "sourceStatus": {
     "valuation": "來源模型，資料期間未提供",
