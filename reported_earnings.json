@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T16:53:29+00:00",
+  "updatedAt": "2026-12-20T05:07:26+00:00",
   "results": [
     {
       "symbol": "MU",
@@ -44,8 +44,8 @@
       "symbol": "AVGO",
       "reportDate": "2026-12-09",
       "periodEnd": "2026-11-01",
-      "quarter": "Q1 FY2027",
-      "revenue": 35442000000.0,
+      "quarter": "Q4 FY2026",
+      "revenue": 35442000000,
       "eps": 3.22,
       "currency": "USD",
       "accounting": "GAAP",
@@ -64,6 +64,19 @@
       "accounting": "GAAP",
       "epsBasis": "share",
       "sourceUrl": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm",
+      "sourceName": "SEC Form 8-K"
+    },
+    {
+      "symbol": "SNPS",
+      "reportDate": "2026-12-08",
+      "periodEnd": "2026-10-31",
+      "quarter": "Q4 FY2026",
+      "revenue": 2612353000,
+      "eps": 0.84,
+      "currency": "USD",
+      "accounting": "GAAP",
+      "epsBasis": "share",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/883241/000119312526491035/d165275dex991.htm",
       "sourceName": "SEC Form 8-K"
     },
     {
@@ -197,6 +210,19 @@
       "sourceName": "SEC Form 8-K"
     },
     {
+      "symbol": "DIS",
+      "reportDate": "2026-11-17",
+      "periodEnd": "2026-10-03",
+      "quarter": "Q4 FY2026",
+      "revenue": 25947000000,
+      "eps": 1.51,
+      "currency": "USD",
+      "accounting": "GAAP",
+      "epsBasis": "share",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000065/fy2026_q4xerxex991.htm",
+      "sourceName": "SEC Form 8-K"
+    },
+    {
       "symbol": "CSCO",
       "reportDate": "2026-11-12",
       "periodEnd": "2026-10-24",
@@ -207,6 +233,19 @@
       "accounting": "GAAP",
       "epsBasis": "share",
       "sourceUrl": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000170/exhibit991pressrelease-q1f.htm",
+      "sourceName": "SEC Form 8-K"
+    },
+    {
+      "symbol": "AMAT",
+      "reportDate": "2026-11-12",
+      "periodEnd": "2026-10-25",
+      "quarter": "Q4 FY2026",
+      "revenue": 10409000000,
+      "eps": 3.4,
+      "currency": "USD",
+      "accounting": "GAAP",
+      "epsBasis": "share",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/6951/000162828026073360/exhibit991q42026earningsre.htm",
       "sourceName": "SEC Form 8-K"
     },
     {
@@ -1013,45 +1052,6 @@
       "accounting": "GAAP",
       "epsBasis": "share",
       "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000193/nke-20260831.htm",
-      "sourceName": "SEC Form 10-Q"
-    },
-    {
-      "symbol": "SNPS",
-      "reportDate": "2026-08-26",
-      "periodEnd": "2026-07-31",
-      "quarter": "Q3 FY2026",
-      "revenue": 2476822000,
-      "eps": 2.84,
-      "currency": "USD",
-      "accounting": "GAAP",
-      "epsBasis": "share",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/883241/000088324126000025/snps-20260731.htm",
-      "sourceName": "SEC Form 10-Q"
-    },
-    {
-      "symbol": "AMAT",
-      "reportDate": "2026-08-20",
-      "periodEnd": "2026-07-26",
-      "quarter": "Q3 FY2026",
-      "revenue": 9115000000,
-      "eps": 3.17,
-      "currency": "USD",
-      "accounting": "GAAP",
-      "epsBasis": "share",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/6951/000162828026058235/amat-20260726.htm",
-      "sourceName": "SEC Form 10-Q"
-    },
-    {
-      "symbol": "DIS",
-      "reportDate": "2026-08-05",
-      "periodEnd": "2026-06-27",
-      "quarter": "Q3 FY2026",
-      "revenue": 25248000000,
-      "eps": 1.51,
-      "currency": "USD",
-      "accounting": "GAAP",
-      "epsBasis": "share",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000057/dis-20260627.htm",
       "sourceName": "SEC Form 10-Q"
     }
   ],
@@ -3894,33 +3894,6 @@
       "method": "reported_annual"
     },
     {
-      "symbol": "AMAT",
-      "currency": "USD",
-      "epsBasis": "share",
-      "accounting": "GAAP",
-      "periodEnd": "2026-07-26",
-      "reportDate": "2026-08-20",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/6951/000162828026058235/amat-20260726.htm",
-      "sourceName": "SEC Form 10-Q",
-      "periodStart": "2025-07-28",
-      "eps": 11.5982,
-      "method": "calculated_ttm",
-      "netIncome": 9267000000,
-      "weightedShares": 799000000,
-      "supportingSources": [
-        {
-          "reportDate": "2025-12-12",
-          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/6951/000162828025056742/amat-20251026.htm",
-          "sourceName": "SEC Form 10-K"
-        },
-        {
-          "reportDate": "2025-08-21",
-          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/6951/000000695125000037/amat-20250727.htm",
-          "sourceName": "SEC Form 10-Q"
-        }
-      ]
-    },
-    {
       "symbol": "AMD",
       "currency": "USD",
       "epsBasis": "share",
@@ -4186,33 +4159,6 @@
         {
           "reportDate": "2025-11-18",
           "sourceUrl": "https://www.sec.gov/Archives/edgar/data/858877/000085887725000171/csco-20251025.htm",
-          "sourceName": "SEC Form 10-Q"
-        }
-      ]
-    },
-    {
-      "symbol": "DIS",
-      "currency": "USD",
-      "epsBasis": "share",
-      "accounting": "GAAP",
-      "periodEnd": "2026-06-27",
-      "reportDate": "2026-08-05",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000057/dis-20260627.htm",
-      "sourceName": "SEC Form 10-Q",
-      "periodStart": "2025-06-29",
-      "eps": 4.8349,
-      "method": "calculated_ttm",
-      "netIncome": 8600000000,
-      "weightedShares": 1778750000,
-      "supportingSources": [
-        {
-          "reportDate": "2025-11-13",
-          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1744489/000174448925000155/dis-20250927.htm",
-          "sourceName": "SEC Form 10-K"
-        },
-        {
-          "reportDate": "2025-08-06",
-          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1744489/000174448925000136/dis-20250628.htm",
           "sourceName": "SEC Form 10-Q"
         }
       ]

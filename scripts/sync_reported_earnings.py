@@ -59,7 +59,7 @@ ISO_DATE = re.compile(r'\d{4}-\d{2}-\d{2}')
 MONTH_DATE = re.compile(r'\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+([0-9]{1,2})(?:,\s*|\s+)(20[0-9]{2})\b', re.I)
 ORDINALS = {'first': '1', 'second': '2', 'third': '3', 'fourth': '4'}
 REVENUE_LABEL = re.compile(r'(?:(?:total|net) )?(?:net )?(?:operating )?(?:revenues?|net sales|sales)(?:,? net)?')
-EPS_GROUP_LABEL = re.compile(r'(?:net )?(?:earnings|income|loss)(?:/(?:earnings|income|loss))? per (?:ordinary |common )?(share|ads)(?: \(eps\))?')
+EPS_GROUP_LABEL = re.compile(r'(?:net )?(?:earnings|income|loss)(?:/(?:earnings|income|loss))? per (?:ordinary |common )?(share|ads)(?: \(eps\))?(?: attributable to [a-z][a-z .&-]*)?')
 QUARTER_HEADER = re.compile(r'\b(?:three months?|1[1-6]\s+weeks?\s+ended|quarter(?:ly)?|Q[1-4])\b', re.I)
 LONGER_PERIOD_HEADER = re.compile(r'\b(?:(?:six|nine|twelve) months?|(?:26|39|52|53)\s+weeks?\s+ended|(?:full|fiscal) year)\b', re.I)
 SCALE = {'thousand': 1_000, 'million': 1_000_000, 'billion': 1_000_000_000, 'k': 1_000, 'm': 1_000_000, 'b': 1_000_000_000}
@@ -778,19 +778,22 @@ def quarter_dates(text):
 
 
 def press_quarter(text):
-    match = re.search(r'\bQ([1-4])\b\s*(?:FY(?:E)?\s*|Fiscal\s*)?[\'’]?\s*(20\d{2}|\d{2})\b', text, re.I)
-    if match:
-        return f'Q{match[1]} FY{int(match[2]) + (2000 if len(match[2]) == 2 else 0)}'
-    match = re.search(r'\b(first|second|third|fourth)\s+quarter\b(?:\s+of)?\s+(?:(?:fiscal(?:\s+year)?|FY)\s+)?(20\d{2})\b', text, re.I)
-    if match:
-        return f'Q{ORDINALS[match[1].lower()]} FY{match[2]}'
-    match = re.search(r'\bfiscal(?:\s+year)?\s+(20\d{2})\s+(first|second|third|fourth)\s+quarter\b', text, re.I)
-    if match:
-        return f'Q{ORDINALS[match[2].lower()]} FY{match[1]}'
-    match = re.search(r'\bfourth quarter and (?:(?:full[- ]year\s+)?fiscal(?:\s+year)?|full[- ]year)\s+(20\d{2})\b', text, re.I)
-    if match:
-        return f'Q4 FY{match[1]}'
-    return None
+    patterns = (
+        (r"\bQ([1-4])\b\s*(?:FY(?:E)?\s*|Fiscal\s*)?['’]?\s*(20\d{2}|\d{2})\b", 1, 2),
+        (r'\b(first|second|third|fourth)\s+quarter\b(?:\s+of)?\s+(?:(?:fiscal(?:\s+year)?|FY)\s+)?(20\d{2})\b', 1, 2),
+        (r'\bfiscal(?:\s+year)?\s+(20\d{2})\s+(first|second|third|fourth)\s+quarter\b', 2, 1),
+        (r'\b(fourth) quarter and (?:(?:full[- ]year\s+)?fiscal(?:\s+year)?|full[- ]year)\s+(20\d{2})\b', 1, 2),
+        (r'\b(fourth) quarter and full year results for fiscal(?: year)?\s+(20\d{2})\b', 1, 2),
+        (r'\bclosed fiscal(?: year)?\s+(20\d{2})\s+with\s+(?:a\s+)?(?:[a-z]+\s+)?(fourth) quarter\b', 2, 1),
+    )
+    matches = [(match.start(), index, match[q], match[y])
+               for index, (pattern, q, y) in enumerate(patterns)
+               if (match := re.search(pattern, text, re.I))]
+    if not matches:
+        return None
+    # The results headline comes before outlook, irrespective of how each spells its quarter.
+    _, _, quarter, year = min(matches)
+    return f'Q{ORDINALS.get(quarter.lower(), quarter)} FY{int(year) + (2000 if len(year) == 2 else 0)}'
 
 
 def statement_dates(headers, header):
@@ -858,7 +861,7 @@ def press_metrics(document, filed, currency_hint=None, accounting_hint='GAAP', *
         headings = re.findall(r'(?<![a-z])(non[- ]gaap|gaap|ifrs)\s+quarterly financial results\b', context, re.I)
         if not accounting_labels and headings:
             accounting_labels = headings[-1:]
-        statement = re.search(r'\bconsolidated (?:statements? of (?:operations|income|earnings|profit)|income statements?)\b', context + ' ' + header, re.I)
+        statement = re.search(r'\bconsolidated (?:condensed )?(?:statements? of (?:operations|income|earnings|profit)|income statements?)\b', context + ' ' + header, re.I)
         explicit_gaap = accounting_labels and accounting_labels[0].lower() in ('gaap', 'ifrs')
         if longer_period and longer_period.start() < quarter_start.start():
             continue
@@ -866,7 +869,7 @@ def press_metrics(document, filed, currency_hint=None, accounting_hint='GAAP', *
             continue
         if re.search(r'\b(?:non[- ]gaap|adjusted)\b', context, re.I) and not explicit_gaap:
             # A nearby adjusted heading cannot establish the basis for an unlabeled table.
-            if not re.search(r'\bconsolidated (?:statements? of|income statements?)\b', context, re.I):
+            if not re.search(r'\bconsolidated (?:condensed )?(?:statements? of|income statements?)\b', context, re.I):
                 continue
         best_rank = min(rank for rank, _ in revenue_rows)
         revenue = {value for rank, value in revenue_rows if rank == best_rank}

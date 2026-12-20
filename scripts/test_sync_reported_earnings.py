@@ -233,6 +233,34 @@ class ReportedEarningsTest(unittest.TestCase):
         year_first = report.replace('Q4 Fiscal 2026</td>', 'Fiscal Year 2026</td>', 1)
         self.assertIsNone(collector.press_metrics(year_first, date(2026, 11, 4), 'USD'))
 
+    def test_report_headline_wins_over_next_quarter_guidance(self):
+        for guidance in ('first quarter of fiscal 2027', 'Q1 FY2027'):
+            with self.subTest(guidance=guidance):
+                text = f'Announces Fourth Quarter and Fiscal Year 2026 Results. Outlook for {guidance}.'
+                self.assertEqual(collector.press_quarter(text), 'Q4 FY2026')
+
+    def test_consolidated_condensed_statement_and_attributed_gaap_eps(self):
+        for title, headline, period, values, expected in [
+            ('Unaudited Consolidated Condensed Statements of Operations',
+             'Fourth Quarter and Fiscal Year 2026 Results', 'October 25, 2026',
+             ('10,409', '3.40', 'Earnings per share'), (10_409_000_000, 3.40)),
+            ('Condensed Consolidated Statements of Operations',
+             'We closed fiscal 2026 with a strong fourth quarter.',
+             'October 3, 2026', ('25,947', '1.51', 'Earnings per share attributable to Disney'),
+             (25_947_000_000, 1.51)),
+        ]:
+            with self.subTest(title=title):
+                sales, eps, eps_heading = values
+                report = f'''<h1>{headline}</h1><h2>{title} (in millions)</h2>
+                  <table><tr><td>Quarter Ended</td><td>{period}</td></tr>
+                  <tr><td>Revenue</td><td>{sales}</td></tr>
+                  <tr><td>{eps_heading}</td></tr>
+                  <tr><td>Diluted</td><td>{eps}</td></tr>
+                  <tr><td>Weighted average shares</td></tr>
+                  <tr><td>Diluted</td><td>798</td></tr></table>'''
+                result = collector.press_metrics(report, date(2026, 11, 17), 'USD')
+                self.assertEqual(result[1:], ('Q4 FY2026', *expected, 'USD', 'GAAP', 'share'))
+
     def test_xbrl_accepts_sixteen_week_fourth_quarter_but_not_full_year(self):
         quarter = {'accn': 'costco', 'start': '2026-05-11', 'end': '2026-08-30', 'fy': 2026, 'fp': 'FY'}
         annual = {**quarter, 'start': '2025-09-01'}
