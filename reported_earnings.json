@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T05:08:33+00:00",
+  "updatedAt": "2026-12-20T05:10:45+00:00",
   "results": [
     {
       "symbol": "MU",
@@ -8047,7 +8047,6 @@
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1744489/000174448925000136/dis-20250628.htm",
         "sourceName": "SEC Form 10-Q",
         "revenue": 23650000000,
-        "profit": 4575000000,
         "interest": 438000000,
         "netIncome": 5262000000,
         "cfo": 3669000000,
@@ -8071,7 +8070,6 @@
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1744489/000174448925000155/dis-20250927.htm",
         "sourceName": "SEC Form 10-K",
         "revenue": 22464000000,
-        "profit": 3480000000,
         "netIncome": 1313000000,
         "cfo": 4474000000,
         "capex": 1916000000,
@@ -8083,7 +8081,6 @@
         "currentLiabilities": 34162000000,
         "derived": [
           "revenue",
-          "profit",
           "netIncome",
           "cfo",
           "capex"
@@ -8097,7 +8094,6 @@
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000019/dis-20251227.htm",
         "sourceName": "SEC Form 10-Q",
         "revenue": 25981000000,
-        "profit": 4600000000,
         "interest": 443000000,
         "netIncome": 2402000000,
         "cfo": 735000000,
@@ -8116,7 +8112,6 @@
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000037/dis-20260328.htm",
         "sourceName": "SEC Form 10-Q",
         "revenue": 25168000000,
-        "profit": 4603000000,
         "interest": 473000000,
         "netIncome": 2247000000,
         "cfo": 6914000000,
@@ -8140,7 +8135,6 @@
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000057/dis-20260627.htm",
         "sourceName": "SEC Form 10-Q",
         "revenue": 25248000000,
-        "profit": 5555000000,
         "interest": 463000000,
         "netIncome": 2638000000,
         "cfo": 4866000000,
@@ -8164,7 +8158,6 @@
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000066/dis-20261003.htm",
         "sourceName": "SEC Form 10-K",
         "revenue": 25947000000,
-        "profit": 4970000000,
         "netIncome": 2612000000,
         "cfo": 6755000000,
         "capex": 1918000000,
@@ -8176,7 +8169,6 @@
         "currentLiabilities": 34907000000,
         "derived": [
           "revenue",
-          "profit",
           "netIncome",
           "cfo",
           "capex"

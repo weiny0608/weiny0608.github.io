@@ -66,6 +66,11 @@ def history(client, symbol, cik, today):
             current[tag] = (end, amounts)
             return standalone(amounts, previous.get(tag), end, item['form'] == '10-K')
         for field, tags in INCOME.items():
+            # Disney's dimensionless OperatingIncomeLoss facts in the FY2026 10-K
+            # and its interim filings are total segment operating income, not
+            # consolidated operating income. Do not use them for margin/coverage.
+            if symbol == 'DIS' and field == 'profit':
+                continue
             candidates = {}
             for tag in tags:
                 value, diff = one(tag, exact_duration_facts(facts, tag, 'USD', item))

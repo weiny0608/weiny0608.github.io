@@ -261,6 +261,32 @@ class ReportedEarningsTest(unittest.TestCase):
                 result = collector.press_metrics(report, date(2026, 11, 17), 'USD')
                 self.assertEqual(result[1:], ('Q4 FY2026', *expected, 'USD', 'GAAP', 'share'))
 
+    def test_disney_credit_history_does_not_label_segment_profit_as_gaap(self):
+        from credit_history import history
+
+        accession = '0001744489-26-000057'
+        quarter = {'accn': accession, 'start': '2026-03-29', 'end': '2026-06-27',
+                   'fy': 2026, 'fp': 'Q3', 'form': '10-Q'}
+        submissions = {'filings': {'recent': {
+            'form': ['10-Q'], 'accessionNumber': [accession], 'filingDate': ['2026-08-05'],
+            'reportDate': ['2026-06-27'], 'primaryDocument': ['dis-20260627.htm'],
+        }}}
+        concepts = {'RevenueFromContractWithCustomerExcludingAssessedTax': 25248000000,
+                    'OperatingIncomeLoss': 5555000000}
+
+        class Client:
+            def json(self, url):
+                return submissions if '/submissions/' in url else {'facts': {'us-gaap': {
+                    tag: {'units': {'USD': [{**quarter, 'val': value}]}}
+                    for tag, value in concepts.items()
+                }}}
+
+        row, = history(Client(), 'DIS', 1744489, date(2026, 12, 20))
+        self.assertEqual(row['revenue'], 25248000000)
+        self.assertNotIn('profit', row)
+        control, = history(Client(), 'EXAMPLE', 1744489, date(2026, 12, 20))
+        self.assertEqual(control['profit'], 5555000000)
+
     def test_xbrl_accepts_sixteen_week_fourth_quarter_but_not_full_year(self):
         quarter = {'accn': 'costco', 'start': '2026-05-11', 'end': '2026-08-30', 'fy': 2026, 'fp': 'FY'}
         annual = {**quarter, 'start': '2025-09-01'}
