@@ -1,6 +1,6 @@
 {
   "schema": "company-comparison-feed.v1",
-  "checkedAt": "2026-12-20T01:08:14.009Z",
+  "checkedAt": "2026-12-20T05:08:31.323Z",
   "companies": [
     {
       "ticker": "MSFT",
@@ -4157,16 +4157,16 @@
       "officialFinancials": {
         "quarterly": {
           "symbol": "DIS",
-          "reportDate": "2026-08-05",
-          "periodEnd": "2026-06-27",
-          "quarter": "Q3 FY2026",
-          "revenue": 25248000000,
+          "reportDate": "2026-11-17",
+          "periodEnd": "2026-10-03",
+          "quarter": "Q4 FY2026",
+          "revenue": 25947000000,
           "eps": 1.51,
           "currency": "USD",
           "accounting": "GAAP",
           "epsBasis": "share",
-          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000057/dis-20260627.htm",
-          "sourceName": "SEC Form 10-Q"
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000065/fy2026_q4xerxex991.htm",
+          "sourceName": "SEC Form 8-K"
         },
         "balanceSheet": {
           "symbol": "DIS",
