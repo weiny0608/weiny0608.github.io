@@ -1,6 +1,6 @@
 {
   "schema": "company-comparison-feed.v1",
-  "checkedAt": "2026-12-22T01:33:35.309Z",
+  "checkedAt": "2026-12-22T09:04:41.876Z",
   "companies": [
     {
       "ticker": "MSFT",
@@ -20,7 +20,7 @@
       "interestB": 2.1,
       "rating": "Aaa / AAA",
       "asOf": null,
-      "modelAsOf": "2026-12-19T09:21:21+08:00",
+      "modelAsOf": "2026-12-22T11:21:14+08:00",
       "earningsDate": "2027-01-27",
       "sourceNotes": [
         "股價依 CNBC 回傳報價時間顯示，可能含供應商延遲。",
@@ -728,7 +728,7 @@
       "interestB": 0.4,
       "rating": "Aa2 / AA+",
       "asOf": null,
-      "modelAsOf": "2026-12-19T09:21:21+08:00",
+      "modelAsOf": "2026-12-22T11:21:14+08:00",
       "earningsDate": "2027-01-26",
       "sourceNotes": [
         "股價依 CNBC 回傳報價時間顯示，可能含供應商延遲。",
@@ -1190,7 +1190,7 @@
       "interestB": 0.8,
       "rating": "Aa3 / AA-",
       "asOf": null,
-      "modelAsOf": "2026-12-19T09:21:21+08:00",
+      "modelAsOf": "2026-12-22T11:21:14+08:00",
       "earningsDate": "2027-01-14",
       "sourceNotes": [
         "股價依 CNBC 回傳報價時間顯示，可能含供應商延遲。",
@@ -1747,7 +1747,7 @@
       "interestB": 0.4,
       "rating": "Aa3 / A+",
       "asOf": null,
-      "modelAsOf": "2026-12-19T09:21:21+08:00",
+      "modelAsOf": "2026-12-22T11:21:14+08:00",
       "earningsDate": "2027-01-21",
       "sourceNotes": [
         "股價依 CNBC 回傳報價時間顯示，可能含供應商延遲。",
@@ -5171,18 +5171,39 @@
     ]
   },
   "earnings": {
-    "updatedAt": "2026-12-19T09:21:21+08:00"
+    "updatedAt": "2026-12-22T11:21:14+08:00"
   },
   "treasury": {
-    "yieldPct": 5.018,
-    "observedAt": "2026-12-21T20:32:18.000-0500"
+    "yieldPct": 5.011,
+    "observedAt": "2026-12-22T04:04:30.000-0500"
   },
   "sourceStatus": {
     "valuation": "來源模型，資料期間未提供",
     "financials": "officialFinancials 為 SEC 申報（各欄獨立期間）；原模型財務欄位仍未提供期間",
     "quotes": "20/20 檔取得帶時間報價",
-    "earnings": "2026-12-19T09:21:21+08:00",
+    "earnings": "2026-12-22T11:21:14+08:00",
     "macro": "2026-12-17T09:28:18+08:00"
   },
-  "syncWarnings": []
+  "syncWarnings": [
+    "MSFT 沿用上一筆帶時間報價",
+    "AAPL 沿用上一筆帶時間報價",
+    "NVDA 沿用上一筆帶時間報價",
+    "GOOGL 沿用上一筆帶時間報價",
+    "AMZN 沿用上一筆帶時間報價",
+    "TSM 沿用上一筆帶時間報價",
+    "ORCL 沿用上一筆帶時間報價",
+    "QCOM 沿用上一筆帶時間報價",
+    "TXN 沿用上一筆帶時間報價",
+    "INTC 沿用上一筆帶時間報價",
+    "IBM 沿用上一筆帶時間報價",
+    "VZ 沿用上一筆帶時間報價",
+    "JNJ 沿用上一筆帶時間報價",
+    "WMT 沿用上一筆帶時間報價",
+    "MRK 沿用上一筆帶時間報價",
+    "ABBV 沿用上一筆帶時間報價",
+    "MCD 沿用上一筆帶時間報價",
+    "PEP 沿用上一筆帶時間報價",
+    "DIS 沿用上一筆帶時間報價",
+    "XOM 沿用上一筆帶時間報價"
+  ]
 }
