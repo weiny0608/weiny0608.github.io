@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T09:28:18+08:00",
+  "updatedAt": "2026-12-24T03:43:18+08:00",
   "source": "BEA / BLS / ADP Official Releases & FRED Auto-Sync Engine",
   "indicators": [
     {
@@ -7,14 +7,13 @@
       "name": "核心 PCE 年增率 (Core PCE)",
       "fredSeries": "PCEPILFE",
       "calcType": "yoy_pct",
-      "value": "3.3%",
-      "numericValue": 3.3,
-      "prevValue": "3.1%",
-      "consensus": "3.0%",
-      "metaLeft": "前期: 3.1% ｜ 預期: 3.0%",
-      "releaseDate": "11/25",
-      "referencePeriod": "2026-10",
-      "nextReleaseDate": "2026-12-23",
+      "value": "3.4%",
+      "numericValue": 3.4,
+      "prevValue": "3.3%",
+      "metaLeft": "前期: 3.3%",
+      "releaseDate": "12/23",
+      "referencePeriod": "2026-11",
+      "nextReleaseDate": "2027-01-29",
       "releaseSchedule": [
         "2026-09-30",
         "2026-10-29",
@@ -30,8 +29,8 @@
       "badgeText": "年增率走高",
       "badgeClass": "status-sticky",
       "sourceName": "BEA Personal Income & Outlays",
-      "sourceUrl": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
-      "releaseDateISO": "2026-11-25"
+      "sourceUrl": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
+      "releaseDateISO": "2026-12-23"
     },
     {
       "id": "headline_pce",
@@ -40,12 +39,11 @@
       "calcType": "yoy_pct",
       "value": "3.8%",
       "numericValue": 3.8,
-      "prevValue": "3.7%",
-      "consensus": "3.5%",
-      "metaLeft": "前期: 3.7% ｜ 預期: 3.5%",
-      "releaseDate": "11/25",
-      "referencePeriod": "2026-10",
-      "nextReleaseDate": "2026-12-23",
+      "prevValue": "3.9%",
+      "metaLeft": "前期: 3.9%",
+      "releaseDate": "12/23",
+      "referencePeriod": "2026-11",
+      "nextReleaseDate": "2027-01-29",
       "releaseSchedule": [
         "2026-09-30",
         "2026-10-29",
@@ -58,11 +56,11 @@
         "2027-05-28",
         "2027-06-25"
       ],
-      "badgeText": "年增率走高",
-      "badgeClass": "status-sticky",
+      "badgeText": "年增率趨緩",
+      "badgeClass": "status-easing",
       "sourceName": "BEA Personal Income & Outlays",
-      "sourceUrl": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
-      "releaseDateISO": "2026-11-25"
+      "sourceUrl": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
+      "releaseDateISO": "2026-12-23"
     },
     {
       "id": "nfp",
