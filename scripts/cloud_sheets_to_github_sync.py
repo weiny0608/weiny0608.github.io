@@ -1,14 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-GitHub Actions 雲端全自動同步引擎 (Zero-Mac Dependency)
-每日由 GitHub 官方雲端伺服器直接連線讀取：
-1. 主估值試算表 (1czITJdQ-NGsymNMc9DB2M1Enmxopg644XQb9_seGph8) B1:B4 與 A6:O36
-2. LiveQuotes 雲端即時股價中樞 (14F4q5WvvjQRlGSSDcnK7QWBTxDZkT51RzN0bXo5vRYk)
-3. St. Louis Fed FRED 官方公開數據端點與 BEA/BLS/ADP 官方發布排程表
-自動更新 earnings_hub.json、macro_indicators.json、livequotes_hub.js、index.html 與 nasdaq/index.html，
-確保個人 Mac 休眠或關機時，六大總經指標數值、發布日與下期排程仍 100% 即時推進。
-"""
+"""Verified macro releases and read-only dashboard data sync."""
+from dashboard_sources import sync_sources, TW
 import argparse
 import calendar
 import html
@@ -17,18 +10,12 @@ import math
 import os
 import re
 import subprocess
-import urllib.parse
 import urllib.request
 from datetime import date, datetime, time, timezone, timedelta
 from zoneinfo import ZoneInfo
 
-MAIN_SHEET_ID = "1czITJdQ-NGsymNMc9DB2M1Enmxopg644XQb9_seGph8"
-LIVE_SHEET_ID = "14F4q5WvvjQRlGSSDcnK7QWBTxDZkT51RzN0bXo5vRYk"
-
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-EARNINGS_JSON_PATH = os.path.join(BASE_DIR, "earnings_hub.json")
 MACRO_JSON_PATH = os.path.join(BASE_DIR, "macro_indicators.json")
-LIVEQUOTES_JS_PATH = os.path.join(BASE_DIR, "livequotes_hub.js")
 
 OFFICIAL_RELEASE_SCHEDULES = {
     "core_pce": [
@@ -62,26 +49,6 @@ OFFICIAL_RELEASE_SCHEDULES = {
         "2027-06-11"
     ],
 }
-
-
-def fetch_gviz_json(sheet_id, sheet_name=None):
-    url = f"https://docs.google.com/spreadsheets/d/{sheet_id}/gviz/tq?tqx=out:json"
-    if sheet_name:
-        url += f"&sheet={urllib.parse.quote(sheet_name)}"
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=15) as resp:
-        text = resp.read().decode("utf-8")
-    match = re.search(r"google\.visualization\.Query\.setResponse\(([\s\S]+)\);?", text)
-    if not match:
-        raise ValueError(f"Invalid gviz response from {sheet_id}")
-    return json.loads(match.group(1))
-
-
-def cell_val(c, idx):
-    if idx >= len(c) or c[idx] is None:
-        return ""
-    v = c[idx].get("f") if c[idx].get("f") is not None else c[idx].get("v")
-    return str(v).strip() if v is not None else ""
 
 
 def fetch_fred_series(series_id, count=18):
@@ -248,7 +215,7 @@ def employment_observation(item, observations, now):
                 sourceUrl=source_url, badgeText=badge_text, badgeClass=badge_class)
 
 
-def sync_employment_indicator(item, now):
+def sync_employment_indicator(item, now, failed=None):
     ind_id = item["id"]
     series, _, bls_series = EMPLOYMENT[ind_id]
     before = dict(item)
@@ -276,6 +243,8 @@ def sync_employment_indicator(item, now):
                 candidate = fallback
         except (OSError, ValueError) as exc:
             print(f"[WARN] ADP release: {exc}")
+    if failed is not None and not candidate:
+        failed.append(ind_id)
     if candidate:
         item.update(candidate)
     if expected > item.get("referencePeriod", ""):
@@ -366,13 +335,15 @@ def inflation_observation(item, series, now, resolver=inflation_release):
                    metaLeft=f"整體前期: {prior:.1f}% ｜ 核心不含食品及能源")
     return out
 
-def sync_inflation_indicator(item, now, observations, resolver=inflation_release):
+def sync_inflation_indicator(item, now, observations, resolver=inflation_release, failed=None):
     before = dict(item)
     key = item["id"]
     schedule = sorted(set(OFFICIAL_RELEASE_SCHEDULES[key]) | set(item.get("releaseSchedule", [])))
     due = [d for d in schedule if release_visible(key, d, now)]
     item["releaseSchedule"] = schedule
     candidate = inflation_observation(item, observations, now, resolver)
+    if failed is not None and not candidate:
+        failed.append(key)
     if candidate:
         if candidate["referencePeriod"] != item.get("referencePeriod"):
             item.pop("consensus", None)
@@ -394,10 +365,13 @@ def sync_macro_indicators(now_tpe, employment_only=False):
     with open(MACRO_JSON_PATH, "r", encoding="utf-8") as f:
         macro_data = json.load(f)
     indicators = {item["id"]: item for item in macro_data.get("indicators", [])}
+    if not (set(EMPLOYMENT) | set(INFLATION_SERIES)) <= indicators.keys():
+        raise ValueError("incomplete macro snapshot")
     updated = False
+    failed = []
     for ind_id in EMPLOYMENT:
         if ind_id in indicators:
-            updated = sync_employment_indicator(indicators[ind_id], now_tpe) or updated
+            updated = sync_employment_indicator(indicators[ind_id], now_tpe, failed) or updated
     if not employment_only:
         from functools import lru_cache
         read = lru_cache(maxsize=5)(read_public_text)
@@ -410,7 +384,7 @@ def sync_macro_indicators(now_tpe, employment_only=False):
             except (OSError, ValueError) as exc:
                 print(f"::warning::{ind_id}: {exc}; retaining last verified observation")
                 obs = [[] for _ in series]
-            updated = sync_inflation_indicator(indicators[ind_id], now_tpe, obs, release) or updated
+            updated = sync_inflation_indicator(indicators[ind_id], now_tpe, obs, release, failed) or updated
 
     if updated:
         macro_data["updatedAt"] = now_tpe.isoformat(timespec="seconds")
@@ -468,60 +442,11 @@ def sync_macro_indicators(now_tpe, employment_only=False):
             with open(html_path, "w", encoding="utf-8") as f:
                 f.write(html)
 
-    print("Successfully synced macro_indicators.json and static HTML snapshots.")
+    pending = [k for k, v in indicators.items() if v.get("pendingReferencePeriod")]
+    if failed or pending:
+        print("Macro sources not yet verified:", ", ".join(sorted(set(failed + pending))))
+        raise ValueError("pending macro confirmation")
     return updated
-
-
-def main():
-    tz_tpe = timezone(timedelta(hours=8))
-    now_tpe = datetime.now(tz_tpe)
-    with open(EARNINGS_JSON_PATH, "r", encoding="utf-8") as f:
-        hub = json.load(f)
-
-    try:
-        main_data = fetch_gviz_json(MAIN_SHEET_ID)
-        rows = main_data.get("table", {}).get("rows", [])
-        for r in rows:
-            c = r.get("c") or []
-            k = cell_val(c, 0)
-            v = cell_val(c, 1)
-            if "Baseline Date" in k and v:
-                hub["baselineDate"] = v
-            elif "Treasury Yield" in k and v:
-                m = re.search(r"([0-9]+\.[0-9]+)", v)
-                if m:
-                    hub["us10yYield"] = float(m.group(1))
-            elif "FOMC" in k and v:
-                m = re.search(r"(\d{4}-\d{2}-\d{2})", v)
-                if m:
-                    hub["fomcNextMeeting"] = m.group(1)
-
-            # A6:O36 標的列
-            sym = cell_val(c, 1)
-            if re.match(r"^[A-Z.]{1,6}$", sym) and sym != "代號":
-                next_ed = cell_val(c, 5)
-                diag_raw = cell_val(c, 14)
-                m_ed = re.search(r"(\d{4}-\d{2}-\d{2})", next_ed)
-                if m_ed:
-                    hub.setdefault("earningsDates", {})[sym] = m_ed.group(1)
-                if diag_raw and "|" in diag_raw:
-                    parts = [p.strip() for p in diag_raw.split("|", 1)]
-                    summary_txt, url_txt = parts[0], parts[1]
-                    for d in hub.get("recentDiagnostics", []):
-                        if d.get("symbol") == sym:
-                            d["actualSummary"] = summary_txt
-                            if url_txt.startswith("http"):
-                                d["sourceUrl"] = url_txt
-    except Exception as e:
-        print(f"Warning syncing Main Sheet: {e}")
-
-    hub["updatedAt"] = now_tpe.isoformat(timespec="seconds")
-    with open(EARNINGS_JSON_PATH, "w", encoding="utf-8") as f:
-        json.dump(hub, f, ensure_ascii=False, indent=2)
-    print("Successfully synced earnings_hub.json from Google Sheets.")
-
-    # 同步六大核心總經指標與排程日期推進
-    sync_macro_indicators(now_tpe)
 
 
 if __name__ == "__main__":
@@ -529,9 +454,9 @@ if __name__ == "__main__":
     parser.add_argument("--employment-only", action="store_true")
     parser.add_argument("--macro-only", action="store_true")
     args = parser.parse_args()
-    if args.macro_only:
-        sync_macro_indicators(datetime.now(timezone(timedelta(hours=8))))
-    elif args.employment_only:
-        sync_macro_indicators(datetime.now(timezone(timedelta(hours=8))), employment_only=True)
+    now = datetime.now(TW)
+    if args.employment_only or args.macro_only:
+        sync_macro_indicators(now, employment_only=args.employment_only)
     else:
-        main()
+        token = os.environ.pop("SHEETS_READ_TOKEN", "")
+        sync_sources(now, read_public_text, sync_macro_indicators, token)

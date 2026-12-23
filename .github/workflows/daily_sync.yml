@@ -2,9 +2,9 @@ name: Daily Cloud Sync from Google Sheets & FRED
 
 on:
   schedule:
-    # 台北週二至週六 06:15：保留原有 Google Sheets 與總經同步。
+    # 台北週二至週六 06:15。
     - cron: '15 22 * * 1-5'
-    # 覆蓋美東發布時間（含冬夏令）並在稍晚重試，只同步總經，不讀 Google Sheets。
+    # 覆蓋美東發布時間（含冬夏令）並在稍晚重試，各來源獨立更新。
     - cron: '47 13,14,16,19 * * 1-5'
   workflow_dispatch:
   push:
@@ -13,10 +13,13 @@ on:
       - '.github/workflows/daily_sync.yml'
       - 'scripts/cloud_sheets_to_github_sync.py'
       - 'scripts/test_cloud_macro_sync.py'
+      - 'scripts/dashboard_sources.py'
+      - 'scripts/test_dashboard_sources.py'
 
 permissions:
   contents: write
   pages: write
+  id-token: write
 
 concurrency:
   group: daily-cloud-sync
@@ -28,34 +31,46 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: main
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.11'
-      - name: Verify macro freshness and release-date rules
-        run: python3 -B -m unittest discover -s scripts -p 'test_cloud_macro_sync.py'
-
-      - name: Sync official macro data and scheduled Sheets data
-        env:
-          SCHEDULE: ${{ github.event.schedule }}
-          EVENT: ${{ github.event_name }}
+      - name: Verify dates, permissions failure and partial updates
         run: |
-          if [ "$EVENT" = "workflow_dispatch" ] || [ "$SCHEDULE" = "15 22 * * 1-5" ]; then
-            python3 scripts/cloud_sheets_to_github_sync.py
-          else
-            python3 scripts/cloud_sheets_to_github_sync.py --macro-only
-          fi
+          python3 -B -m unittest discover -s scripts -p 'test_cloud_macro_sync.py'
+          python3 -B -m unittest discover -s scripts -p 'test_dashboard_sources.py'
+
+      - name: Obtain short-lived, read-only Sheets access
+        id: sheets
+        continue-on-error: true
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          project_id: market-dashboard-readonly
+          workload_identity_provider: projects/129405429906/locations/global/workloadIdentityPools/dashboard-github/providers/main-sync
+          service_account: dashboard-reader@market-dashboard-readonly.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/spreadsheets.readonly
+          access_token_lifetime: 600s
+          create_credentials_file: false
+          export_environment_variables: false
+
+      - name: Sync sources independently
+        id: collect
+        continue-on-error: true
+        env:
+          SHEETS_READ_TOKEN: ${{ steps.sheets.outputs.access_token }}
+        run: python3 -B scripts/cloud_sheets_to_github_sync.py
 
       - name: Commit and push if updated
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add earnings_hub.json macro_indicators.json index.html nasdaq/index.html
+          git add sync_health.json earnings_hub.json macro_indicators.json index.html nasdaq/index.html
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "chore(cloud-sync): sync verified data ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+          git commit -m "chore(cloud-sync): publish source status and available updates ($(date -u +'%Y-%m-%d %H:%M UTC'))"
           for attempt in 1 2 3; do
             git pull --rebase origin main
             if git push origin HEAD:main; then exit 0; fi
@@ -67,3 +82,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+
+      - name: Fail if any source was not verified
+        if: always() && (steps.sheets.outcome != 'success' || steps.collect.outcome != 'success')
+        run: |
+          echo "::error::One or more sources failed. Check source status before using cached data."
+          exit 1
