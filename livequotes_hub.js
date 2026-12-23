@@ -300,7 +300,7 @@
     "baselineDate": "2026-10-28 收盤 (台北時間 2026-10-29 即時同步)",
     "us10yYield": 5.05,
     "fomcNextMeeting": "2026-12-09",
-    "source": "Google Sheets LiveQuotes Hub + Main Valuation Sheet (gviz/tq Direct Cloud Sync) + SEC/IR Releases",
+    "source": "Embedded fallback data",
     "recentDiagnostics": [
         {
             "symbol": "MSFT",
@@ -681,13 +681,100 @@
   window.MACRO_INDICATORS_HUB = MACRO_INDICATORS_SNAPSHOT.map(item => Object.assign({}, item));
   window.EARNINGS_HUB = JSON.parse(JSON.stringify(EARNINGS_HUB_SNAPSHOT));
 
-  // 自動檢核並推進六大總經指標之發布日 (releaseDate) 與下次發布日 (nextReleaseDate)
+  const SYNC_URL = new URL('sync_health.json', document.currentScript.src);
+  const CALENDAR_URL = new URL('earnings_hub.json', document.currentScript.src);
+  const SOURCES = {
+    calendar: '主表財報日', liveQuotes: '試算表報價', fed: '聯準會會議',
+    treasury: '美國財政部 10 年期', macro: '六大總經指標'
+  };
+  let health, healthRequest, healthFailed = false, calendarFailed = false, macroFailed = false;
+  let quoteMessage = '';
+  function checkSource(record) {
+    if (!record) return '未確認';
+    if (record.status !== 'ok') return '同步失敗' + (/^HTTP [45]\d\d$/.test(record.error) ? '（' + record.error + '）' : '');
+    const age = Date.now() - Date.parse(record.lastSuccessAt);
+    if (!Number.isFinite(age) || age < -300000) return '時間異常';
+    const day = new Date().getUTCDay();
+    if (age > (day === 0 || day === 6 || day === 1 ? 88 : 30) * 3600000) return '逾時未更新';
+    return '';
+  }
+
+  function renderSourceHealth() {
+    const target = document.getElementById('source-health');
+    if (!target) return;
+    const concerns = [];
+    const rows = document.createDocumentFragment();
+    for (const [id, name] of Object.entries(SOURCES)) {
+      const record = health?.sources?.[id];
+      const issue = (healthFailed ? '狀態讀取失敗' :
+        (calendarFailed && id === 'calendar') || (macroFailed && id === 'macro') ? '資料檔讀取失敗' :
+        checkSource(record));
+      if (issue) concerns.push(name + ' ' + issue);
+      const row = document.createElement('div');
+      const stamp = record?.lastSuccessAt;
+      const time = Number.isFinite(Date.parse(stamp)) ? SYNC_TIME.format(new Date(stamp)) : '尚無成功紀錄';
+      const extra = id === 'fed' && health?.nextMeeting ? ' · 會議日 ' + health.nextMeeting :
+        id === 'treasury' && health?.treasury?.length ? ' · 觀察日 ' + health.treasury.at(-1).date :
+        id === 'calendar' && window.EARNINGS_HUB?.sheetSymbols ? ' · 基準日 ' + window.EARNINGS_HUB.baselineDate :
+        id === 'liveQuotes' ? ' · 非成交時間' : '';
+      row.textContent = name + '　' + (issue || '已核對') + ' ｜ ' + time + extra;
+      row.style.color = issue ? '#9a4511' : '#285449';
+      rows.append(row);
+    }
+    const summary = target.querySelector('summary');
+    summary.textContent = healthFailed ? '⚠ 暫時無法讀取同步狀態，請留意資料日期' : concerns.length ? '⚠ ' + concerns.join('、') + '，沿用可用資料' : '資料來源與最後成功時間（台北）';
+    summary.style.color = concerns.length ? '#9a4511' : '#08715c';
+    target.querySelector('div').replaceChildren(rows);
+    const banner = document.getElementById('livequotes-hub-status');
+    if (banner) {
+      const warning = concerns.length ? '部分資料未確認，請查看來源狀態。' : '';
+      banner.textContent = warning + (quoteMessage || '各來源的核對時間見上方。');
+    }
+  }
+
+  function loadHealth() {
+    if (!healthRequest) {
+      healthRequest = (async () => {
+        try {
+          const res = await fetch(SYNC_URL, {cache:'no-store', signal:AbortSignal.timeout(9000)});
+          if (!res.ok) throw new Error();
+          const data = await res.json();
+          if (!data?.sources || !Object.keys(SOURCES).every(k => data.sources[k]) || (data.sources.liveQuotes.status === 'ok' && !Object.keys(data.quotes || {}).length)) throw new Error();
+          health = data;
+          healthFailed = false;
+          return data;
+        } catch {
+          healthFailed = true;
+          return null;
+        } finally {
+          renderSourceHealth();
+        }
+      })().finally(() => { healthRequest = null; });
+    }
+    return healthRequest;
+  }
+  // The release date is in New York. Taiwan remains on UTC+8 through US DST changes.
+  function releaseNotice(ind, now) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(ind.nextReleaseDate)) return '';
+    const day = ind.nextReleaseDate;
+    const clock = {timeZone:'America/New_York', hourCycle:'h23',hour:'2-digit'};
+    const probe = Date.parse(day + 'T12:00:00Z');
+    const hour = Number(new Intl.DateTimeFormat('en-GB', clock).format(probe));
+    const release = probe + (8 - hour) * 3600000 + (ind.id === 'adp' ? 15 : 30) * 60000;
+    const localDay = ms => new Date(ms + 8 * 3600000).toISOString().slice(0,10);
+    const time = new Date(release + 8 * 3600000).toISOString().slice(11,16);
+    if (now.getTime() >= release) return '已到預定時間，待核對';
+    if (localDay(now.getTime()) === localDay(release)) return '今日 ' + time + ' 公布（台北）';
+    if (ind.releaseDateISO === localDay(now.getTime())) return '今日已更新';
+    return '下期 ' + day.slice(5).replace('-', '/');
+  }
+
   // 將六大總經指標渲染至網頁 DOM (支援 index.html 與 nasdaq/index.html)
   function applyMacroIndicatorsToPage(indicatorsList, sourceLabel) {
     if (!Array.isArray(indicatorsList) || indicatorsList.length === 0) return;
 
     const now = new Date();
-    const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    let awaitingRelease = false;
     indicatorsList.forEach(ind => {
       if (!ind || !ind.id) return;
 
@@ -722,23 +809,17 @@
       }
 
       if (metaRightEl && ind.releaseDate) {
-        let releaseHtml = `發布: ${ind.releaseDate}`;
-        if (ind.nextReleaseDate) {
-          const parts = String(ind.nextReleaseDate).split('-').map(Number);
-          if (parts.length === 3) {
-            const nextDt = new Date(parts[0], parts[1] - 1, parts[2]);
-            const diffDays = Math.round((nextDt - todayMidnight) / 86400000);
-            const nextShort = `${String(parts[1]).padStart(2, '0')}/${String(parts[2]).padStart(2, '0')}`;
-            if (diffDays === 0) {
-              releaseHtml = `發布: ${ind.releaseDate} <span style="color:#d97706; font-weight:800;" title="下次官方發布日：今日 (${nextShort}) 美東 08:30">· 🔔今日開獎</span>`;
-            } else if (diffDays > 0 && diffDays <= 5) {
-              releaseHtml = `發布: ${ind.releaseDate} <span style="color:#059669; font-weight:700;" title="下次官方發布日：${ind.nextReleaseDate} (倒數 ${diffDays} 天)">· 下期 ${nextShort}</span>`;
-            } else if (diffDays > 5) {
-              releaseHtml = `發布: ${ind.releaseDate} <span style="color:#6c8370; font-weight:600;" title="下次官方發布日：${ind.nextReleaseDate} (倒數 ${diffDays} 天)">· 下期 ${nextShort}</span>`;
-            }
-          }
+        metaRightEl.textContent = '發布 ' + ind.releaseDate;
+        const notice = releaseNotice(ind, now);
+        if (notice && !ind.pendingReferencePeriod) {
+          const tag = document.createElement('span');
+          tag.textContent = ' · ' + notice;
+          const waiting = notice.startsWith('已到');
+          awaitingRelease ||= waiting;
+          tag.style.color = waiting || notice.startsWith('今日 ') ? '#ab5408' : '#08715c';
+          tag.style.fontWeight = '700';
+          metaRightEl.append(tag);
         }
-        metaRightEl.innerHTML = releaseHtml;
         if (/^\d{4}-\d{2}$/.test(ind.referencePeriod)) {
           metaRightEl.prepend(document.createTextNode(`${ind.referencePeriod} · `));
         }
@@ -785,10 +866,8 @@
 
     const syncStatusEl = document.getElementById('macro-indicators-sync-status');
     if (syncStatusEl && sourceLabel) {
-      const hasPending = indicatorsList.some(ind => ind.pendingReferencePeriod);
-      syncStatusEl.textContent = hasPending
-        ? `🟠 部分總經數據待更新 ｜ ${sourceLabel}`
-        : `🟢 已載入總經資料 ｜ ${sourceLabel}`;
+      const hasPending = awaitingRelease || indicatorsList.some(ind => ind.pendingReferencePeriod);
+      syncStatusEl.textContent = hasPending ? '部分指標待核對 ｜ ' + sourceLabel : sourceLabel;
     }
   }
 
@@ -808,9 +887,13 @@
       window.MACRO_INDICATORS_HUB = data.indicators;
       const stamp = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(data.updatedAt || '')
         ? `（${data.updatedAt.slice(0, 16).replace('T', ' ')} 台北）` : '';
-      applyMacroIndicatorsToPage(data.indicators, `資料檔更新${stamp}`);
+      macroFailed = false;
+      renderSourceHealth();
+      applyMacroIndicatorsToPage(data.indicators, `總經資料異動${stamp}`);
       return true;
     } catch (error) {
+      macroFailed = true;
+      renderSourceHealth();
       const status = document.getElementById('macro-indicators-sync-status');
       if (status) status.textContent = '🟠 暫時無法讀取最新總經資料，顯示上次資料';
       console.warn('Macro snapshot unavailable:', error);
@@ -950,6 +1033,9 @@
       };
     }
     if (rawDiff < -3) {
+      if (window.EARNINGS_HUB?.sheetSymbols?.includes(sym)) {
+        return {days:9999, displayDate:'—', badgeText:'下期日期待確認'};
+      }
       const explicitNext = window.EARNINGS_HUB?.recentDiagnostics?.find(item =>
         item.symbol === sym && item.reportDate === targetDateStr)?.nextReportDate;
       const nextDay = earningsDay(explicitNext);
@@ -963,7 +1049,7 @@
         isRolled: true
       };
     }
-    return { days: rawDiff, displayDate: targetDateStr };
+    return { days: rawDiff, displayDate: targetDateStr, isRolled: true };
   }
 
   window.resolveEarningsStatus = resolveEarningsStatus;
@@ -1029,7 +1115,7 @@
       const company = companies.get(symbol)?.n || previews.get(symbol)?.name;
       const name = escapeEarningsText(company ? `${symbol}（${company}）` : symbol);
       const timing = days ? `預計 ${days} 天後` : '今日預計公布';
-      return `<li style="margin:0 0 5px;"><strong>${name}</strong> · ${date} · ${timing}</li>`;
+      return `<li style="margin:0 0 5px;"><strong>${name}</strong> · ${date}（估） · ${timing}</li>`;
     }).join('');
 
     // EPS 校準僅使用既有估值假設，官方單季數字不直接代入模型。
@@ -1082,12 +1168,6 @@
   window.renderDynamicEarningsPanel = renderDynamicEarningsPanel;
 
   // 將報價與財報日期字典套用至頁面上的 stocks / GOOGLE_FINANCE_LATEST_CLOSES / FCN 模擬器並重繪
-  function setValuationQuoteStatus(message) {
-    if (!document.getElementById('valuation-section')) return;
-    const status = document.getElementById('livequotes-hub-status');
-    if (status) status.textContent = message;
-  }
-
   function applyModelCalibration(stock, calibration) {
     const fields = MODEL_EPS_FIELDS.filter(field => Number.isFinite(calibration?.[field]));
     if (!fields.length) return false;
@@ -1108,19 +1188,8 @@
     return quote && elapsed >= -300_000 && elapsed <= 7 * DAY_MS ? quote : null;
   }
 
-  function applyQuotesToPage(quotesMap, sourceLabel) {
+  function applyQuotesToPage(quotesMap) {
     if (!quotesMap) return;
-    const isValuationPage = !!document.getElementById('valuation-section');
-
-    if (!isValuationPage) {
-      const now = new Date();
-      const todayStr = `${now.getFullYear()} 年 ${now.getMonth() + 1} 月 ${now.getDate()} 日`;
-      document.querySelectorAll('.header p').forEach(pEl => {
-        if (pEl.textContent.includes('基準日：')) {
-          pEl.textContent = pEl.textContent.replace(/基準日：[^｜]+/, `基準日：${todayStr} (雲端即時同步) `);
-        }
-      });
-    }
 
     if (typeof GOOGLE_FINANCE_LATEST_CLOSES !== 'undefined') {
       Object.keys(quotesMap).forEach(sym => {
@@ -1163,9 +1232,7 @@
           if (q.chgPct !== undefined) s.chg = q.chgPct;
           if (q.high52) s.high52 = q.high52;
           if (q.low52) s.low52 = q.low52;
-          if (q.sheetEd && /^\d{4}-\d{2}-\d{2}$/.test(q.sheetEd)) {
-            s._origEd = q.sheetEd;
-          }
+
         }
 
         const status = resolveEarningsStatus(s._origEd, s.t);
@@ -1192,10 +1259,6 @@
 
     renderDynamicEarningsPanel();
 
-    const statusEl = document.getElementById('livequotes-hub-status');
-    if (statusEl && sourceLabel && !isValuationPage) {
-      statusEl.innerHTML = `🟢 <strong>LiveQuotes 雲端報價與財報排程中樞已同步</strong> (${sourceLabel}) ｜ 已即時更新 ${Object.keys(quotesMap).length} 檔美股現價、六大總經指標與財報倒數`;
-    }
   }
 
   function decorateEarningsAndQuotesCells() {
@@ -1279,7 +1342,7 @@
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #e2e8f0;">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <span style="background:#059669; color:#fff; font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px;">股價、財報與總經資料</span>
-            <span id="livequotes-hub-status" style="font-size:12.5px; color:#132a18;">🟢 <strong>LiveQuotes 雲端報價與財報排程中樞連線中...</strong></span>
+            <span id="livequotes-hub-status" style="font-size:12.5px; color:#132a18;">正在核對來源…</span>
           </div>
           <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
             <a href="https://docs.google.com/spreadsheets/d/${LIVE_QUOTES_SHEET_ID}/edit" target="_blank" style="font-size:11.5px; font-weight:700; color:#059669; background:#ecfdf5; border:1px solid #a7f3d0; padding:4px 10px; border-radius:6px; text-decoration:none;">📊 開啟 LiveQuotes 雲端表 ↗</a>
@@ -1304,10 +1367,10 @@
           <div>
             <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
               <span style="background:#059669; color:#fff; font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:999px;">LIVE CLOUD HUB</span>
-              <strong style="font-size:14.5px; color:#132a18;">GOOGLEFINANCE 雲端即時股價、六大總經指標 (FRED) ＆ Q3 財報季動態校準雷達</strong>
+              <strong style="font-size:14.5px; color:#132a18;">報價、總經指標與財報日程</strong>
             </div>
             <div id="livequotes-hub-status" style="font-size:12px; color:#556d59;">
-              🟢 已直連 Google Sheets 雙雲端中樞 ｜ MSFT / META / GOOGL / KLAC / CDNS / TSLA / TXN 已開獎・今晚 AAPL ＆ AMZN 壓軸登場
+              正在核對來源…
             </div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -1473,158 +1536,57 @@
     return reportedEarningsRequest;
   }
 
+  // Only read published, field-filtered snapshots. Private Sheets never reach the browser.
+  let calendarRequest;
   async function syncEarningsCalendarFromCloud() {
-    const jsonPaths = ['./earnings_hub.json', '../earnings_hub.json'];
-    for (const path of jsonPaths) {
+    if (calendarRequest) return calendarRequest;
+    calendarRequest = (async () => {
       try {
-        const res = await fetch(`${path}?t=${Date.now()}`, { signal: AbortSignal.timeout(3500) });
-        if (!res.ok) continue;
-        const data = await res.json();
-        if (data && (Array.isArray(data.recentDiagnostics) || data.earningsDates)) {
-          window.EARNINGS_HUB = data;
-          applyQuotesToPage(window.LIVE_QUOTES_HUB, '雲端財報排程 JSON 即時同步');
-          return true;
-        }
-      } catch (e) {}
-    }
-    return false;
+        const response = await fetch(CALENDAR_URL, {cache:'no-store',signal:AbortSignal.timeout(9000)});
+        if (!response.ok) throw new Error();
+        const data = await response.json();
+        if (!data?.sheetSymbols?.length || !data.sheetSymbols.every(t =>
+          EARNINGS_SYMBOL.test(t) && Number.isFinite(earningsDay(data.earningsDates?.[t])))) throw new Error();
+        window.EARNINGS_HUB = data;
+        calendarFailed = false;
+        const label = document.getElementById('sheet-baseline');
+        if (label) label.textContent = '主表基準日 ' + data.baselineDate;
+        applyQuotesToPage(window.LIVE_QUOTES_HUB);
+        return true;
+      } catch {
+        calendarFailed = true;
+        const label = document.getElementById('sheet-baseline');
+        if (label) label.textContent = '主表讀取失敗';
+        return false;
+      } finally {
+        renderSourceHealth();
+      }
+    })().finally(() => { calendarRequest = null; });
+    return calendarRequest;
   }
 
   async function syncEarningsHubFromCloud() {
     const results = await Promise.all([syncReportedEarningsFromCloud(), syncEarningsCalendarFromCloud()]);
-    return results.some(Boolean);
+    return results[1] && (!document.getElementById('lq-dynamic-cards-grid') || results[0]);
   }
-
   window.syncEarningsHubFromCloud = syncEarningsHubFromCloud;
 
-  // 從 Google Sheets LiveQuotes 雲端工作表與主估值表拉取最新 GOOGLEFINANCE 報價與財報日期 (支援 fetch 與 JSONP 雙重通道)
-  async function syncLiveQuotesFromCloud(manualTrigger) {
-    const datedQuotes = window.refreshValuationQuotes?.();
-    const sheetUrls = [
-      `https://docs.google.com/spreadsheets/d/${LIVE_QUOTES_SHEET_ID}/gviz/tq?tqx=out:json&t=${Date.now()}`,
-      `https://docs.google.com/spreadsheets/d/${MAIN_VALUATION_SHEET_ID}/gviz/tq?tqx=out:json&t=${Date.now()}`
-    ];
-
-    let anySynced = false;
-    let pricesRetrievedAt = null;
-
-    for (const url of sheetUrls) {
-      try {
-        const res = await fetch(url, { signal: AbortSignal.timeout(4500) });
-        if (!res.ok) continue;
-        const txt = await res.text();
-        const match = txt.match(/google\.visualization\.Query\.setResponse\(([\s\S]+)\);?/);
-        if (!match) continue;
-        const json = JSON.parse(match[1]);
-        const rows = (json.table && json.table.rows) || [];
-        let updatedCount = 0;
-
-        rows.forEach(r => {
-          const c = r.c || [];
-          const c0 = c[0] && c[0].v !== null ? String(c[0].v).trim() : '';
-          const c1 = c[1] && c[1].v !== null ? String(c[1].v).trim() : '';
-
-          // 支援 LiveQuotes 與主估值表的報價及財報日期欄位。
-          let sym = '';
-          let isMainSheetRow = false;
-          if (/^[A-Z.]{1,6}$/.test(c0) && c0 !== 'TICKER') {
-            sym = c0;
-          } else if (/^[A-Z.]{1,6}$/.test(c1) && c1 !== 'TICKER') {
-            sym = c1;
-            isMainSheetRow = true;
-          }
-          // 讀取主估值表 B1:B4 頂部總經定錨列 (Data Baseline Date / 10-Year US Treasury Yield / Next FOMC countdown)
-          if (!sym) {
-            if (c0.includes("Baseline Date") && c1) {
-              if (window.EARNINGS_HUB) window.EARNINGS_HUB.baselineDate = c1;
-            } else if ((c0.includes("Treasury Yield") || c0.includes("10年期美債")) && c1) {
-              const mY = c1.match(/([0-9]+\.[0-9]+)/);
-              if (mY && window.EARNINGS_HUB) window.EARNINGS_HUB.us10yYield = parseFloat(mY[1]);
-            } else if (c0.includes("FOMC") && c1) {
-              const mF = c1.match(/(\d{4}-\d{2}-\d{2})/);
-              if (mF && window.EARNINGS_HUB) window.EARNINGS_HUB.fomcNextMeeting = mF[1];
-            }
-            return;
-          }
-
-          if (!isMainSheetRow) {
-            const v1 = c[1] && c[1].v !== null ? c[1].v : null;
-            const v2 = c[2] && c[2].v !== null ? c[2].v : null;
-            const v3 = c[3] && c[3].v !== null ? c[3].v : null;
-            const v4 = c[4] && c[4].v !== null ? c[4].v : null;
-            const v5 = c[5] && c[5].v !== null ? c[5].v : null;
-            const v7 = c[7] && (c[7].f || c[7].v) ? String(c[7].f || c[7].v).trim() : '';
-
-            let price = null, chgPct = 0, high52 = null, low52 = null;
-            if (typeof v1 === 'number' && v1 > 0) {
-              price = v1;
-              chgPct = typeof v2 === 'number' ? v2 : 0;
-              high52 = typeof v3 === 'number' ? v3 : null;
-              low52  = typeof v4 === 'number' ? v4 : null;
-            } else if (typeof v2 === 'number' && v2 > 0) {
-              price = v2;
-              chgPct = typeof v3 === 'number' ? v3 : 0;
-              high52 = typeof v4 === 'number' ? v4 : null;
-              low52  = typeof v5 === 'number' ? v5 : null;
-            }
-
-            if (price && price > 0) {
-              pricesRetrievedAt = new Date();
-              const prev = window.LIVE_QUOTES_HUB[sym] || {};
-              const dateMatch = v7.match(/(\d{4}-\d{2}-\d{2})/);
-              window.LIVE_QUOTES_HUB[sym] = {
-                price: Math.round(price * 100) / 100,
-                chgPct: !isNaN(chgPct) ? Math.round(chgPct * 100) / 100 : (prev.chgPct || 0),
-                high52: !isNaN(high52) && high52 > 0 ? Math.round(high52 * 100) / 100 : (prev.high52 || null),
-                low52:  !isNaN(low52)  && low52 > 0  ? Math.round(low52 * 100) / 100  : (prev.low52 || null),
-                sheetEd: dateMatch ? dateMatch[1] : prev.sheetEd
-              };
-              updatedCount++;
-            }
-          } else {
-            // 主估值表欄位：E 現價、F 下次財報日。
-            const pRaw = c[4] && (c[4].f || c[4].v) ? String(c[4].f || c[4].v).replace(/[^0-9.]/g, '') : '';
-            const edRaw = c[5] && (c[5].f || c[5].v) ? String(c[5].f || c[5].v).trim() : '';
-            const dateMatch = edRaw.match(/(\d{4}-\d{2}-\d{2})/);
-            if (dateMatch && window.EARNINGS_HUB && window.EARNINGS_HUB.earningsDates) {
-              window.EARNINGS_HUB.earningsDates[sym] = dateMatch[1];
-            }
-            if (!window.LIVE_QUOTES_HUB[sym]) window.LIVE_QUOTES_HUB[sym] = {};
-            const parsedP = parseFloat(pRaw);
-            if (!isNaN(parsedP) && parsedP > 0 && !window.LIVE_QUOTES_HUB[sym].price) {
-              window.LIVE_QUOTES_HUB[sym].price = parsedP;
-              pricesRetrievedAt = new Date();
-            }
-            if (dateMatch) window.LIVE_QUOTES_HUB[sym].sheetEd = dateMatch[1];
-            updatedCount++;
-          }
-        });
-
-        if (updatedCount >= 10) {
-          anySynced = true;
-          try {
-            localStorage.setItem('LIVE_QUOTES_HUB_CACHE', JSON.stringify({
-              updatedAt: new Date().toISOString(),
-              quotes: window.LIVE_QUOTES_HUB
-            }));
-          } catch (e) {}
-          applyQuotesToPage(window.LIVE_QUOTES_HUB, 'Google Sheets LiveQuotes 即時連線');
-        }
-      } catch (err) {}
+  async function syncLiveQuotesFromCloud() {
+    const dated = Promise.resolve().then(() => window.refreshValuationQuotes?.()).catch(() => false);
+    const data = await loadHealth();
+    const received = Object.entries(data?.quotes || {}).filter(([symbol,q]) =>
+      EARNINGS_SYMBOL.test(symbol) && Number.isFinite(q?.price) && q.price > 0);
+    if (received.length && !checkSource(data.sources.liveQuotes)) {
+      window.LIVE_QUOTES_HUB = Object.assign({}, LIVE_QUOTES_SNAPSHOT, Object.fromEntries(received));
+      applyQuotesToPage(window.LIVE_QUOTES_HUB);
     }
-
-    if (!anySynced && manualTrigger) {
-      applyQuotesToPage(window.LIVE_QUOTES_HUB, 'Google Finance 雲端快照基準 (2026-10-21)');
-    }
-    const didSyncDated = await datedQuotes;
-    if (didSyncDated) {
-      setValuationQuoteStatus('有日期的 CNBC 美股報價已更新，個別報價日列於估值表。');
-    } else if (pricesRetrievedAt) {
-      setValuationQuoteStatus(`Google 試算表報價讀取時間（台北）${SYNC_TIME.format(pricesRetrievedAt)}。個別市場報價時間未提供，部分標的可能沿用備援資料。`);
-    } else if (manualTrigger) {
-      setValuationQuoteStatus('此次未讀到 Google 試算表報價，可能顯示先前報價或內建快照。');
-    }
-    return anySynced || Boolean(didSyncDated);
+    const ok = await dated;
+    quoteMessage = ok ? 'CNBC 報價日期見各股，其他標的使用備援。' :
+      received.length && !checkSource(data.sources.liveQuotes)
+        ? '試算表備援報價 ' + received.length + ' 檔，時間代表讀取時間。'
+        : '報價未核對，可能沿用舊值。';
+    renderSourceHealth();
+    return Boolean(ok || (received.length && !checkSource(data?.sources.liveQuotes)));
   }
 
   window.syncLiveQuotesFromCloud = syncLiveQuotesFromCloud;
@@ -1685,9 +1647,8 @@
   function initLiveQuotesAndEarningsEngine() {
     hookRenderTable();
     injectUpgradePanels();
-    setValuationQuoteStatus('內建報價備援為美東 2026-10-20 收盤基準。財報依個別官方來源更新。');
-    applyMacroIndicatorsToPage(window.MACRO_INDICATORS_HUB, 'BEA/BLS/ADP 官方快照 (11/05)');
-    applyQuotesToPage(window.LIVE_QUOTES_HUB, 'GOOGLEFINANCE 雲端快照 (10/21)');
+    applyMacroIndicatorsToPage(window.MACRO_INDICATORS_HUB, '讀取中，暫示內建資料');
+    applyQuotesToPage(window.LIVE_QUOTES_HUB);
     syncEarningsHubFromCloud(false);
     syncMacroIndicatorsFromCloud(false);
     syncLiveQuotesFromCloud(false);

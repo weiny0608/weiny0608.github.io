@@ -442,10 +442,10 @@
       <div>
         <div class="badge-live">美股與全球金融觀測中樞 ｜ 全天候即時定錨</div>
         <h1>全球金融市場與結構型商品觀測首頁 (Global Markets Hub)</h1>
-        <p>基準日：2026 年 10 月 ｜ 即時總經公債利率定錨 ｜ 整合美股估值、全球債券體質與 FCN 結構型商品雙核心實驗室</p>
+        <p><span id="sheet-baseline">主表讀取中</span> ｜ 總經與公債利率 ｜ 整合美股估值、全球債券體質與 FCN 結構型商品雙核心實驗室</p>
       </div>
       <div style="text-align: right;">
-        <div class="mono" style="font-size: 20px; font-weight: 800; color: var(--accent);" id="header-us10y">US10Y: 5.05% <span style="font-size: 12px; color: var(--green); font-weight: 600;">(-2 bps)</span></div>
+        <div class="mono" style="font-size: 20px; font-weight: 800; color: var(--accent);" id="header-us10y">US10Y 讀取中</div>
         <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;" id="header-fomc-pce"><span id="fedwatch-next-meeting">下次 FOMC：讀取中</span> ｜ 核心 PCE：<span id="header-core-pce-val">3.3%</span></div>
       </div>
     </div>
@@ -453,9 +453,14 @@
     <!-- MODULE: Macro Yield & Indicators -->
     <div class="section-title">
       <div class="section-title-left">宏觀無風險公債殖利率與關鍵總經指標</div>
-      <div class="section-subtitle" id="macro-indicators-sync-status">🟢 殖利率每日即時連線 ｜ 六大總經指標已啟用 FRED / 官方排程自動同步</div>
+      <div class="section-subtitle" id="macro-indicators-sync-status">總經資料讀取中…</div>
     </div>
 
+  <details id="source-health" style="margin:0 0 14px;padding:9px 14px;background:#fff;border:1px solid #d6e5df;border-radius:10px;line-height:1.7;font-size:13px;">
+    <summary style="cursor:pointer;color:#33554b;font-weight:700">核對資料來源中…</summary>
+    <p style="margin:6px 0;color:#59665f">以下為台北時間。核對時間表示成功讀取資料的時間，報價可能延遲。財報預告皆為估計，實績以已收錄的官方公告為準。</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:4px 12px;font-variant-numeric:tabular-nums"></div>
+  </details>
     <!-- Macro Grid (10Y Yield Card + CME FedWatch Card) -->
     <div class="macro-grid">
       <!-- Left: 10Y Yield Daily Closes Card -->
@@ -465,7 +470,7 @@
             <h3>美國 10 年期公債殖利率走勢面板</h3>
             <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">近 1 個月每日收盤趨勢 ｜ 定錨點 5.28%</div>
           </div>
-          <div class="card-stat-pill mono" id="macro-latest-pill">最新收盤: 5.05%</div>
+          <div class="card-stat-pill mono" id="macro-latest-pill">讀取中</div>
         </div>
 
         <div class="chart-container">
@@ -841,14 +846,13 @@ function renderRollingYieldChart(historyArray) {
 }
 
 (async function robustLiveYieldAndChartSync() {
-  const SPREADSHEET_ID = '1czITJdQ-NGsymNMc9DB2M1Enmxopg644XQb9_seGph8';
   const now = new Date();
   // First immediately render chart with embedded rolling 22-day history (0ms latency)
   let currentHistory = [...INITIAL_DAILY_YIELD_HISTORY];
   renderRollingYieldChart(currentHistory);
 
   let liveYield = null;
-  let sourceTag = "直連即時";
+  let sourceTag = "內建歷史資料";
 
   // 通道 1: CNBC 官方無跨域限制歷史日線 API (Access-Control-Allow-Origin: *)
   // 直接抓取最新 22 個交易日收盤序列並自動淘汰舊數據
@@ -872,7 +876,7 @@ function renderRollingYieldChart(historyArray) {
       if (parsedBars.length >= 15) {
         currentHistory = parsedBars.slice(-22); // 自動保留最新 22 個交易日並淘汰最舊數據
         liveYield = currentHistory[currentHistory.length - 1].r;
-        sourceTag = "CNBC直連同步";
+        sourceTag = "CNBC 日線";
       }
     }
   } catch (e) {
@@ -890,7 +894,7 @@ function renderRollingYieldChart(historyArray) {
         const parsedLast = parseFloat(String(qObj.last).replace('%', ''));
         if (!isNaN(parsedLast) && parsedLast > 2.0 && parsedLast < 10.0) {
           liveYield = Math.round(parsedLast * 100) / 100;
-          sourceTag = "CNBC即時報價";
+          sourceTag = "CNBC 報價";
           const lastTimeStr = String(qObj.last_time || '');
           const mDate = lastTimeStr.match(/^\d{4}-(\d{2})-(\d{2})/);
           const dLabel = mDate ? `${mDate[1]}/${mDate[2]}` : `${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')}`;
@@ -907,44 +911,33 @@ function renderRollingYieldChart(historyArray) {
     console.warn("CNBC Quote API fallback:", e);
   }
 
-  // 通道 3: Google Sheets 官方 CDN (當試算表開啟公開檢視時可作為備援)
+  // Official daily rates are observations, not intraday quotes.
+  let usingCache = !liveYield;
   if (!liveYield) {
     try {
-      const gvizUrl = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=out:json&tq=select%20B%20limit%203&t=` + Date.now();
-      const resG = await fetch(gvizUrl, { signal: AbortSignal.timeout(3500) });
-      if (resG.ok) {
-        const text = await resG.text();
-        const m = text.match(/setResponse\((.*)\);/s);
-        if (m) {
-          const json = JSON.parse(m[1]);
-          const rows = json.table.rows;
-          if (rows && rows.length > 1 && rows[1].c && rows[1].c[0]) {
-            const valStr = String(rows[1].c[0].v || rows[1].c[0].f || "");
-            const matchNum = valStr.match(/([0-9]+\.[0-9]+)/);
-            if (matchNum) {
-              liveYield = parseFloat(matchNum[1]);
-              sourceTag = "Google雲端試算表";
-            }
-          }
-        }
+      const response = await fetch('/sync_health.json', {cache:'no-store',signal:AbortSignal.timeout(6500)});
+      if (!response.ok) throw new Error();
+      const data = await response.json();
+      const rows = data.treasury?.filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x.date) && Number.isFinite(x.rate) && x.rate > 0);
+      if (rows?.length >= 15) {
+        currentHistory = rows.map(x => ({d:x.date.slice(5).replace('-','/'), r:x.rate}));
+        liveYield = rows.at(-1).rate;
+        sourceTag = '美國財政部 ' + rows.at(-1).date;
+        usingCache = data.sources?.treasury?.status !== 'ok' || Date.now() - Date.parse(rows.at(-1).date) > 7*86400000;
       }
-    } catch (e) {}
+    } catch { /* Use the explicitly labelled historical series below. */ }
   }
-
-  const finalYield = liveYield ? liveYield.toFixed(2) : currentHistory[currentHistory.length - 1].r.toFixed(2);
-  const statusHtml = `<span style="font-size: 11px; color: var(--green); font-weight: 700; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 1px 6px; border-radius: 4px; margin-left: 6px;">🟢 ${sourceTag}: ${finalYield}%</span>`;
-
-  const headerYieldEl = document.getElementById("header-us10y") || document.querySelector(".header div[style*='text-align: right'] .mono");
-  if (headerYieldEl) {
-    headerYieldEl.innerHTML = `US10Y: ${finalYield}% ${statusHtml}`;
+  const yieldLabel = (liveYield || currentHistory.at(-1).r).toFixed(2) + '%';
+  const header = document.getElementById('header-us10y');
+  const tag = document.createElement('span');
+  tag.style.cssText = 'font-size:12px;font-weight:600;color:' + (usingCache ? '#9a4511' : '#0b755b');
+  tag.textContent = (usingCache ? '備援 · ' : '') + sourceTag;
+  if (header) header.replaceChildren('US10Y ' + yieldLabel + '  ', tag);
+  const pill = document.getElementById('macro-latest-pill');
+  if (pill) {
+    pill.textContent = (usingCache ? '備援 ' : '') + yieldLabel;
+    pill.title = tag.textContent;
   }
-
-  const pillEl = document.getElementById("macro-latest-pill") || document.querySelector(".card-stat-pill.mono");
-  if (pillEl) {
-    pillEl.innerHTML = `最新: ${finalYield}% <span style="color:#059669;">●</span>`;
-  }
-
-  // 重新繪製滾動 22 日折線圖與底部橫向數據條
   renderRollingYieldChart(currentHistory);
 
   // 若當前頁面為美股儀表板 (具備 stocks 陣列與 renderTable 函數)，同步透過 CNBC 無跨域接口更新全數美股最新現價！
@@ -983,7 +976,7 @@ function renderRollingYieldChart(historyArray) {
 
 
 
-<script src="./livequotes_hub.js?v=macro-20261208"></script>
+<script src="./livequotes_hub.js?v=verified-20261223"></script>
 <script src="./fedwatch-data/fedwatch.js"></script>
 </body>
 </html>
