@@ -1,6 +1,6 @@
 {
   "schema": "company-comparison-feed.v1",
-  "checkedAt": "2026-12-25T20:36:49.414Z",
+  "checkedAt": "2026-12-26T01:16:34.904Z",
   "companies": [
     {
       "ticker": "MSFT",
@@ -20,7 +20,7 @@
       "interestB": 2.1,
       "rating": "Aaa / AAA",
       "asOf": null,
-      "modelAsOf": "2026-12-25T07:48:27+08:00",
+      "modelAsOf": "2026-12-26T07:34:42+08:00",
       "earningsDate": "2027-01-27",
       "sourceNotes": [
         "股價依 CNBC 回傳報價時間顯示，可能含供應商延遲。",
@@ -728,7 +728,7 @@
       "interestB": 0.4,
       "rating": "Aa2 / AA+",
       "asOf": null,
-      "modelAsOf": "2026-12-25T07:48:27+08:00",
+      "modelAsOf": "2026-12-26T07:34:42+08:00",
       "earningsDate": "2027-01-26",
       "sourceNotes": [
         "股價依 CNBC 回傳報價時間顯示，可能含供應商延遲。",
@@ -1190,7 +1190,7 @@
       "interestB": 0.8,
       "rating": "Aa3 / AA-",
       "asOf": null,
-      "modelAsOf": "2026-12-25T07:48:27+08:00",
+      "modelAsOf": "2026-12-26T07:34:42+08:00",
       "earningsDate": "2027-01-14",
       "sourceNotes": [
         "股價依 CNBC 回傳報價時間顯示，可能含供應商延遲。",
@@ -1747,7 +1747,7 @@
       "interestB": 0.4,
       "rating": "Aa3 / A+",
       "asOf": null,
-      "modelAsOf": "2026-12-25T07:48:27+08:00",
+      "modelAsOf": "2026-12-26T07:34:42+08:00",
       "earningsDate": "2027-01-21",
       "sourceNotes": [
         "股價依 CNBC 回傳報價時間顯示，可能含供應商延遲。",
@@ -5169,7 +5169,7 @@
     ]
   },
   "earnings": {
-    "updatedAt": "2026-12-25T07:48:27+08:00"
+    "updatedAt": "2026-12-26T07:34:42+08:00"
   },
   "treasury": {
     "yieldPct": 5.028,
@@ -5179,7 +5179,7 @@
     "valuation": "來源模型，資料期間未提供",
     "financials": "officialFinancials 為 SEC 申報（各欄獨立期間）；原模型財務欄位仍未提供期間",
     "quotes": "20/20 檔取得帶時間報價",
-    "earnings": "2026-12-25T07:48:27+08:00",
+    "earnings": "2026-12-26T07:34:42+08:00",
     "macro": "2026-12-24T03:43:18+08:00"
   },
   "syncWarnings": [
