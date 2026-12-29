@@ -1,524 +1,520 @@
 {
   "sources": {
     "calendar": {
-      "attemptAt": "2026-12-29T12:14:00+08:00",
-      "lastSuccessAt": "2026-12-29T12:14:00+08:00",
+      "attemptAt": "2026-12-30T04:58:06+08:00",
+      "lastSuccessAt": "2026-12-30T04:58:06+08:00",
       "status": "ok"
     },
     "liveQuotes": {
-      "attemptAt": "2026-12-29T12:14:00+08:00",
-      "lastSuccessAt": "2026-12-29T12:14:00+08:00",
+      "attemptAt": "2026-12-30T04:58:06+08:00",
+      "lastSuccessAt": "2026-12-30T04:58:06+08:00",
       "status": "ok"
     },
     "treasury": {
-      "attemptAt": "2026-12-29T12:14:00+08:00",
-      "lastSuccessAt": "2026-12-29T12:14:00+08:00",
+      "attemptAt": "2026-12-30T04:58:06+08:00",
+      "lastSuccessAt": "2026-12-30T04:58:06+08:00",
       "status": "ok"
     },
     "fed": {
-      "attemptAt": "2026-12-29T12:14:00+08:00",
-      "lastSuccessAt": "2026-12-29T12:14:00+08:00",
+      "attemptAt": "2026-12-30T04:58:06+08:00",
+      "lastSuccessAt": "2026-12-30T04:58:06+08:00",
       "status": "ok"
     },
     "macro": {
-      "attemptAt": "2026-12-29T12:14:00+08:00",
-      "lastSuccessAt": "2026-12-29T12:14:00+08:00",
+      "attemptAt": "2026-12-30T04:58:06+08:00",
+      "lastSuccessAt": "2026-12-30T04:58:06+08:00",
       "status": "ok"
     }
   },
   "quotes": {
     "NVDA": {
-      "price": 141.85,
-      "chgPct": 0.01,
+      "price": 139.92,
+      "chgPct": -1.36,
       "high52": 243.37,
       "low52": 118.25
     },
     "MSFT": {
-      "price": 463.73,
-      "chgPct": -0.62,
+      "price": 461.57,
+      "chgPct": -0.47,
       "high52": 559.15,
       "low52": 349.2
     },
     "AAPL": {
-      "price": 343.76,
-      "chgPct": -0.55,
+      "price": 343.36,
+      "chgPct": -0.12,
       "high52": 360.83,
       "low52": 243.42
     },
     "AMZN": {
-      "price": 274.04,
-      "chgPct": -0.06,
+      "price": 273.99,
+      "chgPct": -0.02,
       "high52": 287.16,
       "low52": 196.0
     },
     "GOOGL": {
-      "price": 290.16,
-      "chgPct": -0.94,
+      "price": 285.7,
+      "chgPct": -1.54,
       "high52": 408.61,
       "low52": 259.0
     },
     "META": {
-      "price": 729.11,
-      "chgPct": -1.06,
+      "price": 721.78,
+      "chgPct": -1.0,
       "high52": 779.82,
       "low52": 520.26
     },
     "TSLA": {
-      "price": 385.83,
-      "chgPct": -1.95,
-      "high52": 469.4,
+      "price": 384.09,
+      "chgPct": -0.45,
+      "high52": 463.12,
       "low52": 297.38
     },
     "AVGO": {
-      "price": 404.12,
-      "chgPct": 1.44,
+      "price": 398.22,
+      "chgPct": -1.46,
       "high52": 495.0,
       "low52": 278.0
     },
     "TSM": {
-      "price": 348.03,
-      "chgPct": -0.05,
+      "price": 343.41,
+      "chgPct": -1.34,
       "high52": 487.47,
-      "low52": 298.65
+      "low52": 299.45
     },
     "ASML": {
-      "price": 1402.11,
-      "chgPct": 4.28,
+      "price": 1374.27,
+      "chgPct": -1.99,
       "high52": 1999.96,
-      "low52": 1061.07
+      "low52": 1068.92
     },
     "AMD": {
-      "price": 484.13,
-      "chgPct": 0.63,
+      "price": 475.47,
+      "chgPct": -1.79,
       "high52": 658.52,
       "low52": 188.22
     },
     "QCOM": {
-      "price": 164.41,
-      "chgPct": -0.27,
+      "price": 162.76,
+      "chgPct": -1.0,
       "high52": 259.92,
       "low52": 121.99
     },
     "TXN": {
-      "price": 295.19,
-      "chgPct": 0.51,
+      "price": 291.73,
+      "chgPct": -1.17,
       "high52": 334.03,
       "low52": 173.44
     },
     "AMAT": {
-      "price": 303.99,
-      "chgPct": 2.17,
+      "price": 296.98,
+      "chgPct": -2.31,
       "high52": 739.67,
       "low52": 255.96
     },
     "LRCX": {
-      "price": 185.93,
-      "chgPct": 3.84,
+      "price": 180.86,
+      "chgPct": -2.73,
       "high52": 438.5,
       "low52": 170.76
     },
     "KLAC": {
-      "price": 141.76,
-      "chgPct": 2.28,
+      "price": 139.2,
+      "chgPct": -1.81,
       "high52": 307.37,
       "low52": 121.41
     },
     "MU": {
-      "price": 746.26,
-      "chgPct": -1.81,
+      "price": 711.14,
+      "chgPct": -4.71,
       "high52": 1255.0,
-      "low52": 278.52
+      "low52": 284.18
     },
     "ARM": {
-      "price": 187.12,
-      "chgPct": 1.26,
+      "price": 179.96,
+      "chgPct": -3.83,
       "high52": 452.61,
       "low52": 100.02
     },
     "ADI": {
-      "price": 362.43,
-      "chgPct": 0.87,
+      "price": 358.8,
+      "chgPct": -1.0,
       "high52": 445.83,
       "low52": 270.46
     },
     "MRVL": {
-      "price": 161.91,
-      "chgPct": 0.81,
+      "price": 159.2,
+      "chgPct": -1.67,
       "high52": 329.88,
       "low52": 70.69
     },
     "NXPI": {
-      "price": 271.95,
-      "chgPct": 1.66,
+      "price": 269.49,
+      "chgPct": -0.91,
       "high52": 339.95,
       "low52": 184.68
     },
     "INTC": {
-      "price": 58.44,
-      "chgPct": 2.4,
+      "price": 57.36,
+      "chgPct": -1.85,
       "high52": 142.34,
-      "low52": 35.82
+      "low52": 36.82
     },
     "ORCL": {
-      "price": 117.71,
-      "chgPct": -1.89,
+      "price": 114.99,
+      "chgPct": -2.16,
       "high52": 250.25,
       "low52": 92.27
     },
     "CRM": {
-      "price": 156.03,
-      "chgPct": -0.35,
-      "high52": 269.11,
+      "price": 156.0,
+      "chgPct": -0.01,
+      "high52": 268.28,
       "low52": 146.32
     },
     "ADBE": {
-      "price": 207.25,
-      "chgPct": -0.98,
-      "high52": 356.66,
+      "price": 204.9,
+      "chgPct": -1.14,
+      "high52": 355.27,
       "low52": 190.12
     },
     "NOW": {
-      "price": 79.62,
-      "chgPct": -0.75,
+      "price": 80.23,
+      "chgPct": 0.79,
       "high52": 159.5,
       "low52": 74.24
     },
     "INTU": {
-      "price": 279.92,
-      "chgPct": -1.58,
-      "high52": 678.57,
+      "price": 277.75,
+      "chgPct": -0.78,
+      "high52": 674.27,
       "low52": 252.84
     },
     "PANW": {
-      "price": 500.11,
-      "chgPct": -0.17,
-      "high52": 506.91,
+      "price": 507.33,
+      "chgPct": 1.44,
+      "high52": 513.68,
       "low52": 139.57
     },
     "CRWD": {
-      "price": 259.28,
-      "chgPct": -0.14,
+      "price": 262.3,
+      "chgPct": 1.16,
       "high52": 286.99,
       "low52": 85.68
     },
     "PLTR": {
-      "price": 206.82,
-      "chgPct": -0.64,
+      "price": 208.47,
+      "chgPct": 0.8,
       "high52": 212.94,
       "low52": 106.38
     },
     "IBM": {
-      "price": 281.79,
-      "chgPct": -0.98,
+      "price": 284.63,
+      "chgPct": 1.04,
       "high52": 332.46,
       "low52": 199.19
     },
     "CSCO": {
-      "price": 132.2,
-      "chgPct": -0.77,
-      "high52": 133.97,
+      "price": 134.88,
+      "chgPct": 2.03,
+      "high52": 135.28,
       "low52": 72.8
     },
     "SNPS": {
-      "price": 420.43,
-      "chgPct": -1.24,
+      "price": 419.58,
+      "chgPct": -0.2,
       "high52": 539.48,
       "low52": 362.55
     },
     "CDNS": {
-      "price": 278.42,
-      "chgPct": -0.43,
+      "price": 278.65,
+      "chgPct": 0.08,
       "high52": 416.69,
       "low52": 262.75
     },
     "FTNT": {
-      "price": 202.79,
-      "chgPct": 0.32,
-      "high52": 204.5,
+      "price": 208.1,
+      "chgPct": 2.62,
+      "high52": 209.69,
       "low52": 73.55
     },
     "WDAY": {
-      "price": 166.35,
-      "chgPct": -0.41,
+      "price": 167.8,
+      "chgPct": 0.87,
       "high52": 227.49,
       "low52": 110.36
     },
     "UBER": {
-      "price": 60.86,
-      "chgPct": -1.33,
+      "price": 58.97,
+      "chgPct": -3.11,
       "high52": 88.24,
       "low52": 56.13
     },
     "NFLX": {
-      "price": 64.6,
-      "chgPct": -1.51,
+      "price": 63.07,
+      "chgPct": -2.37,
       "high52": 108.94,
       "low52": 56.56
     },
     "BRK.B": {
-      "price": 589.19,
-      "chgPct": 0.12,
+      "price": 591.0,
+      "chgPct": 0.3,
       "high52": 596.92,
       "low52": 464.01
     },
     "JPM": {
-      "price": 311.42,
-      "chgPct": -0.04,
+      "price": 311.36,
+      "chgPct": -0.03,
       "high52": 366.5,
       "low52": 279.1
     },
     "V": {
-      "price": 447.08,
-      "chgPct": -0.03,
+      "price": 446.91,
+      "chgPct": 0.0,
       "high52": 448.63,
       "low52": 293.89
     },
     "MA": {
-      "price": 682.01,
-      "chgPct": -0.41,
+      "price": 683.82,
+      "chgPct": 0.28,
       "high52": 686.0,
       "low52": 464.52
     },
     "BAC": {
-      "price": 47.23,
-      "chgPct": -0.51,
+      "price": 47.18,
+      "chgPct": -0.08,
       "high52": 65.22,
       "low52": 43.55
     },
     "WFC": {
-      "price": 79.61,
-      "chgPct": -0.3,
+      "price": 79.31,
+      "chgPct": -0.38,
       "high52": 97.76,
       "low52": 72.52
     },
     "GS": {
-      "price": 817.37,
-      "chgPct": -0.23,
+      "price": 813.15,
+      "chgPct": -0.52,
       "high52": 1153.99,
       "low52": 770.09
     },
     "MS": {
-      "price": 167.95,
-      "chgPct": -0.45,
+      "price": 166.87,
+      "chgPct": -0.63,
       "high52": 232.25,
       "low52": 152.8
     },
     "AXP": {
-      "price": 306.86,
-      "chgPct": 0.09,
+      "price": 306.02,
+      "chgPct": -0.28,
       "high52": 386.26,
       "low52": 286.0
     },
     "TRV": {
-      "price": 386.66,
-      "chgPct": 0.22,
+      "price": 388.48,
+      "chgPct": 0.48,
       "high52": 415.29,
       "low52": 268.0
     },
     "LLY": {
-      "price": 1346.24,
-      "chgPct": -0.2,
+      "price": 1351.78,
+      "chgPct": 0.42,
       "high52": 1475.25,
       "low52": 850.51
     },
     "UNH": {
-      "price": 355.21,
-      "chgPct": 1.37,
+      "price": 354.09,
+      "chgPct": -0.31,
       "high52": 461.62,
       "low52": 255.97
     },
     "JNJ": {
-      "price": 259.13,
-      "chgPct": 0.56,
+      "price": 259.62,
+      "chgPct": 0.18,
       "high52": 290.25,
       "low52": 200.91
     },
     "ABBV": {
-      "price": 293.21,
-      "chgPct": 0.16,
+      "price": 295.15,
+      "chgPct": 0.67,
       "high52": 302.98,
       "low52": 190.75
     },
     "MRK": {
-      "price": 138.22,
-      "chgPct": -0.45,
+      "price": 138.07,
+      "chgPct": -0.14,
       "high52": 156.92,
       "low52": 104.43
     },
     "AMGN": {
-      "price": 474.83,
-      "chgPct": -0.34,
+      "price": 476.99,
+      "chgPct": 0.45,
       "high52": 488.53,
       "low52": 318.21
     },
     "TMO": {
-      "price": 727.25,
-      "chgPct": -0.08,
+      "price": 728.61,
+      "chgPct": 0.22,
       "high52": 729.68,
       "low52": 435.27
     },
     "WMT": {
-      "price": 124.33,
-      "chgPct": -0.3,
+      "price": 124.59,
+      "chgPct": 0.21,
       "high52": 135.16,
       "low52": 102.16
     },
     "COST": {
-      "price": 1053.08,
-      "chgPct": 0.12,
+      "price": 1056.46,
+      "chgPct": 0.32,
       "high52": 1123.67,
       "low52": 852.5
     },
     "PG": {
-      "price": 175.35,
-      "chgPct": -0.56,
+      "price": 175.32,
+      "chgPct": 0.0,
       "high52": 178.24,
       "low52": 137.62
     },
     "HD": {
-      "price": 331.55,
-      "chgPct": -0.26,
+      "price": 330.49,
+      "chgPct": -0.34,
       "high52": 397.63,
       "low52": 277.15
     },
     "MCD": {
-      "price": 287.81,
-      "chgPct": 0.24,
+      "price": 290.02,
+      "chgPct": 0.75,
       "high52": 341.75,
       "low52": 229.2
     },
     "KO": {
-      "price": 94.86,
-      "chgPct": 0.77,
+      "price": 94.78,
+      "chgPct": -0.06,
       "high52": 100.56,
       "low52": 67.27
     },
     "PEP": {
-      "price": 141.34,
-      "chgPct": -0.42,
+      "price": 141.89,
+      "chgPct": 0.39,
       "high52": 171.48,
       "low52": 123.47
     },
     "NKE": {
-      "price": 33.69,
-      "chgPct": 1.2,
+      "price": 33.47,
+      "chgPct": -0.64,
       "high52": 68.49,
       "low52": 31.33
     },
     "DIS": {
-      "price": 135.3,
-      "chgPct": -0.69,
+      "price": 135.57,
+      "chgPct": 0.22,
       "high52": 136.64,
       "low52": 92.19
     },
     "XOM": {
-      "price": 161.4,
-      "chgPct": 0.79,
+      "price": 162.87,
+      "chgPct": 0.91,
       "high52": 188.5,
       "low52": 118.27
     },
     "CVX": {
-      "price": 213.21,
-      "chgPct": 1.64,
+      "price": 215.18,
+      "chgPct": 0.93,
       "high52": 236.48,
-      "low52": 150.09
+      "low52": 151.25
     },
     "CAT": {
-      "price": 586.31,
-      "chgPct": -0.27,
+      "price": 584.79,
+      "chgPct": -0.23,
       "high52": 1073.46,
       "low52": 508.11
     },
     "GE": {
-      "price": 359.23,
-      "chgPct": -0.17,
+      "price": 353.94,
+      "chgPct": -1.49,
       "high52": 388.84,
       "low52": 268.91
     },
     "BA": {
-      "price": 161.74,
-      "chgPct": -0.22,
+      "price": 160.87,
+      "chgPct": -0.52,
       "high52": 254.35,
       "low52": 147.97
     },
     "HON": {
-      "price": 234.9,
-      "chgPct": 0.18,
+      "price": 236.35,
+      "chgPct": 0.62,
       "high52": 260.15,
       "low52": 196.98
     },
     "RTX": {
-      "price": 210.25,
-      "chgPct": -0.6,
+      "price": 209.27,
+      "chgPct": -0.47,
       "high52": 226.88,
       "low52": 170.78
     },
     "UNP": {
-      "price": 292.92,
-      "chgPct": 0.99,
+      "price": 293.59,
+      "chgPct": 0.21,
       "high52": 315.99,
       "low52": 219.98
     },
     "VZ": {
-      "price": 51.33,
-      "chgPct": 0.04,
+      "price": 51.5,
+      "chgPct": 0.33,
       "high52": 51.68,
       "low52": 38.68
     },
     "SHW": {
-      "price": 344.77,
-      "chgPct": -0.56,
+      "price": 344.15,
+      "chgPct": -0.18,
       "high52": 377.77,
       "low52": 289.86
     },
     "DOW": {
-      "price": 26.64,
-      "chgPct": 2.23,
+      "price": 26.92,
+      "chgPct": 1.07,
       "high52": 42.74,
-      "low52": 22.98
+      "low52": 23.24
     },
     "C": {
-      "price": 112.05,
-      "chgPct": -0.2,
+      "price": 111.65,
+      "chgPct": -0.36,
       "high52": 147.96,
       "low52": 102.01
     },
     "PFE": {
-      "price": 26.72,
-      "chgPct": 0.0,
+      "price": 26.68,
+      "chgPct": -0.15,
       "high52": 31.44,
       "low52": 23.62
     },
     "CVS": {
-      "price": 79.99,
-      "chgPct": -0.53,
+      "price": 80.49,
+      "chgPct": 0.64,
       "high52": 110.68,
       "low52": 69.51
     },
     "T": {
-      "price": 24.48,
-      "chgPct": 0.06,
+      "price": 24.46,
+      "chgPct": -0.16,
       "high52": 29.44,
       "low52": 19.89
     },
     "GM": {
-      "price": 90.83,
-      "chgPct": -0.92,
+      "price": 90.43,
+      "chgPct": -0.44,
       "high52": 93.7,
       "low52": 70.43
     },
     "TM": {
-      "price": 219.08,
-      "chgPct": -0.99,
+      "price": 219.88,
+      "chgPct": 0.4,
       "high52": 248.9,
       "low52": 166.1
     }
   },
   "treasury": [
-    {
-      "date": "2026-11-25",
-      "rate": 4.85
-    },
     {
       "date": "2026-11-27",
       "rate": 4.94
@@ -602,6 +598,10 @@
     {
       "date": "2026-12-28",
       "rate": 5.04
+    },
+    {
+      "date": "2026-12-29",
+      "rate": 5.07
     }
   ],
   "nextMeeting": "2027-01-27"
