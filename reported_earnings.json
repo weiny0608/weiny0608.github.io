@@ -1,6 +1,19 @@
 {
-  "updatedAt": "2026-12-20T05:10:45+00:00",
+  "updatedAt": "2026-12-30T21:59:44+00:00",
   "results": [
+    {
+      "symbol": "NKE",
+      "reportDate": "2026-12-30",
+      "periodEnd": "2026-11-30",
+      "quarter": "Q2 FY2027",
+      "revenue": 11023000000,
+      "eps": 0.37,
+      "currency": "USD",
+      "accounting": "GAAP",
+      "epsBasis": "share",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000235/nke-20261130.htm",
+      "sourceName": "SEC Form 10-Q"
+    },
     {
       "symbol": "MU",
       "reportDate": "2026-12-17",
@@ -1040,19 +1053,6 @@
       "epsBasis": "share",
       "sourceUrl": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000048/pep-20260905.htm",
       "sourceName": "SEC Form 10-Q"
-    },
-    {
-      "symbol": "NKE",
-      "reportDate": "2026-10-02",
-      "periodEnd": "2026-08-31",
-      "quarter": "Q1 FY2027",
-      "revenue": 11213000000,
-      "eps": 0.48,
-      "currency": "USD",
-      "accounting": "GAAP",
-      "epsBasis": "share",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000193/nke-20260831.htm",
-      "sourceName": "SEC Form 10-Q"
     }
   ],
   "coverage": {
@@ -1492,12 +1492,12 @@
     },
     {
       "symbol": "NKE",
-      "reportDate": "2026-10-02",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000193/nke-20260831.htm",
+      "reportDate": "2026-12-30",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000235/nke-20261130.htm",
       "sourceName": "SEC Form 10-Q",
-      "periodEnd": "2026-08-31",
+      "periodEnd": "2026-11-30",
       "currency": "USD",
-      "cashAndEquivalents": 6903000000,
+      "cashAndEquivalents": 5623000000,
       "borrowingsExcludingLeases": null
     },
     {
@@ -3079,19 +3079,19 @@
     },
     {
       "symbol": "NKE",
-      "reportDate": "2026-10-02",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000193/nke-20260831.htm",
+      "reportDate": "2026-12-30",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000235/nke-20261130.htm",
       "sourceName": "SEC Form 10-Q",
       "currency": "USD",
       "accounting": "GAAP",
       "capexBasis": "ppe",
       "reportedPeriod": {
         "periodStart": "2026-06-01",
-        "periodEnd": "2026-08-31",
-        "periodType": "quarter",
-        "operatingCashFlow": 135000000,
-        "capitalExpenditure": 199000000,
-        "value": -64000000
+        "periodEnd": "2026-11-30",
+        "periodType": "ytd",
+        "operatingCashFlow": 551000000,
+        "capitalExpenditure": 325000000,
+        "value": 226000000
       },
       "supportingSources": [
         {
@@ -3100,12 +3100,12 @@
           "sourceName": "SEC Form 10-K"
         }
       ],
-      "periodStart": "2025-09-01",
-      "periodEnd": "2026-08-31",
+      "periodStart": "2025-12-01",
+      "periodEnd": "2026-11-30",
       "periodType": "ttm",
-      "operatingCashFlow": 2781000000,
-      "capitalExpenditure": 676000000,
-      "value": 2105000000
+      "operatingCashFlow": 2618000000,
+      "capitalExpenditure": 609000000,
+      "value": 2009000000
     },
     {
       "symbol": "NOW",
@@ -4601,15 +4601,15 @@
       "currency": "USD",
       "epsBasis": "share",
       "accounting": "GAAP",
-      "periodEnd": "2026-08-31",
-      "reportDate": "2026-10-02",
-      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000193/nke-20260831.htm",
+      "periodEnd": "2026-11-30",
+      "reportDate": "2026-12-30",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000235/nke-20261130.htm",
       "sourceName": "SEC Form 10-Q",
-      "periodStart": "2025-09-01",
-      "eps": 2.0866,
+      "periodStart": "2025-12-01",
+      "eps": 1.9164,
       "method": "calculated_ttm",
-      "netIncome": 3093000000,
-      "weightedShares": 1482310685,
+      "netIncome": 2844000000,
+      "weightedShares": 1484058356,
       "supportingSources": [
         {
           "reportDate": "2026-07-15",
@@ -4617,8 +4617,8 @@
           "sourceName": "SEC Form 10-K"
         },
         {
-          "reportDate": "2025-10-01",
-          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320187/000032018725000097/nke-20250831.htm",
+          "reportDate": "2025-12-30",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320187/000032018725000151/nke-20251130.htm",
           "sourceName": "SEC Form 10-Q"
         }
       ]
@@ -11606,30 +11606,6 @@
     ],
     "NKE": [
       {
-        "periodEnd": "2025-05-31",
-        "currency": "USD",
-        "reportDate": "2025-07-17",
-        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320187/000032018725000047/nke-20250531.htm",
-        "sourceName": "SEC Form 10-K",
-        "revenue": 11097000000,
-        "netIncome": 211000000,
-        "cfo": 463000000,
-        "capex": 100000000,
-        "fcf": 363000000,
-        "capexBasis": "ppe",
-        "cash": 7464000000,
-        "assets": 36579000000,
-        "currentAssets": 23362000000,
-        "currentLiabilities": 10566000000,
-        "derived": [
-          "revenue",
-          "netIncome",
-          "cfo",
-          "capex"
-        ],
-        "priorSource": "https://www.sec.gov/Archives/edgar/data/320187/000032018725000016/nke-20250228.htm"
-      },
-      {
         "periodEnd": "2025-08-31",
         "currency": "USD",
         "reportDate": "2025-10-01",
@@ -11730,6 +11706,29 @@
         "assets": 37794000000,
         "currentAssets": 23673000000,
         "currentLiabilities": 11409000000
+      },
+      {
+        "periodEnd": "2026-11-30",
+        "currency": "USD",
+        "reportDate": "2026-12-30",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000235/nke-20261130.htm",
+        "sourceName": "SEC Form 10-Q",
+        "revenue": 11023000000,
+        "profit": 820000000,
+        "netIncome": 543000000,
+        "cfo": 416000000,
+        "capex": 126000000,
+        "fcf": 290000000,
+        "capexBasis": "ppe",
+        "cash": 5623000000,
+        "assets": 36878000000,
+        "currentAssets": 22914000000,
+        "currentLiabilities": 10348000000,
+        "derived": [
+          "cfo",
+          "capex"
+        ],
+        "priorSource": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000193/nke-20260831.htm"
       }
     ],
     "NOW": [
@@ -22359,33 +22358,33 @@
     },
     {
       "symbol": "NKE",
-      "periodEnd": "2026-08-31",
+      "periodEnd": "2026-11-30",
       "eps": {
         "symbol": "NKE",
         "currency": "USD",
         "epsBasis": "share",
         "accounting": "GAAP",
         "method": "historical_diluted_eps_growth",
-        "periodEnd": "2026-08-31",
-        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000193/nke-20260831.htm",
+        "periodEnd": "2026-11-30",
+        "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000235/nke-20261130.htm",
         "sourceName": "SEC Form 10-Q",
-        "reportDate": "2026-10-02",
-        "baseEps": 2.0866,
+        "reportDate": "2026-12-30",
+        "baseEps": 1.9164,
         "baseFiscalYear": 2026,
-        "basePeriodEnd": "2026-08-31",
+        "basePeriodEnd": "2026-11-30",
         "basePeriodType": "ttm",
-        "growthRate": -0.027797,
+        "growthRate": -0.166901,
         "annualChange": null,
         "years": {
-          "2027": 2.04,
-          "2028": 1.99,
-          "2029": 1.93
+          "2027": 1.75,
+          "2028": 1.46,
+          "2029": 1.21
         },
         "supportingSources": [
           {
-            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000193/nke-20260831.htm",
+            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000235/nke-20261130.htm",
             "sourceName": "SEC Form 10-Q",
-            "reportDate": "2026-10-02"
+            "reportDate": "2026-12-30"
           },
           {
             "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000088/nke-20260531.htm",
@@ -22393,9 +22392,9 @@
             "reportDate": "2026-07-15"
           },
           {
-            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320187/000032018725000097/nke-20250831.htm",
+            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320187/000032018725000151/nke-20251130.htm",
             "sourceName": "SEC Form 10-Q",
-            "reportDate": "2025-10-01"
+            "reportDate": "2025-12-30"
           }
         ],
         "history": [
@@ -22428,22 +22427,22 @@
       "revenue": {
         "currency": "USD",
         "accounting": "GAAP",
-        "periodEnd": "2026-08-31",
+        "periodEnd": "2026-11-30",
         "baseFiscalYear": 2026,
-        "basePeriodEnd": "2026-08-31",
+        "basePeriodEnd": "2026-11-30",
         "basePeriodType": "ttm",
         "reportDate": "2026-07-15",
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000088/nke-20260531.htm",
         "sourceName": "SEC Form 10-K",
         "supportingSources": [
           {
-            "reportDate": "2026-10-02",
-            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000193/nke-20260831.htm",
+            "reportDate": "2026-12-30",
+            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000235/nke-20261130.htm",
             "sourceName": "SEC Form 10-Q"
           }
         ],
-        "baseValue": 45891000000,
-        "growthRate": -0.042682350344717235,
+        "baseValue": 44487000000,
+        "growthRate": -0.08051779523233193,
         "method": "annual_revenue_growth",
         "history": [
           {
@@ -22463,32 +22462,32 @@
           }
         ],
         "years": {
-          "2027": 44417624309,
-          "2028": 42521775706,
-          "2029": 40706846378
+          "2027": 42662135337,
+          "2028": 39227074260,
+          "2029": 36068596727
         }
       },
       "fcf": {
         "currency": "USD",
         "accounting": "GAAP",
-        "periodEnd": "2026-08-31",
+        "periodEnd": "2026-11-30",
         "baseFiscalYear": 2026,
         "sourceName": "SEC Form 10-K",
         "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000088/nke-20260531.htm",
         "reportDate": "2026-07-15",
-        "basePeriodEnd": "2026-08-31",
+        "basePeriodEnd": "2026-11-30",
         "basePeriodType": "ttm",
-        "baseValue": 2105000000,
+        "baseValue": 2009000000,
         "supportingSources": [
           {
-            "reportDate": "2026-10-02",
-            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000193/nke-20260831.htm",
+            "reportDate": "2026-12-30",
+            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000235/nke-20261130.htm",
             "sourceName": "SEC Form 10-Q"
           },
           {
-            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000193/nke-20260831.htm",
+            "sourceUrl": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000235/nke-20261130.htm",
             "sourceName": "SEC Form 10-Q",
-            "reportDate": "2026-10-02"
+            "reportDate": "2026-12-30"
           }
         ],
         "capexBasis": "ppe",
@@ -22521,9 +22520,9 @@
           }
         ],
         "years": {
-          "2027": 2612654216,
-          "2028": 2501139993,
-          "2029": 2394385460
+          "2027": 2509395977,
+          "2028": 2307344945,
+          "2029": 2121562618
         }
       }
     },
